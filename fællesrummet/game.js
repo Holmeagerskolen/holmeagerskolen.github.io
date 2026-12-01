@@ -219,10 +219,12 @@ byId('stats-choice').addEventListener('change', drawChart);
 
 function showPage() {
   const showingStats = location.hash === '#statistik';
-  byId('spil').hidden = showingStats;
+  const showingDuel = location.hash === '#duel';
+  byId('spil').hidden = showingStats || showingDuel;
+  byId('duel').hidden = !showingDuel;
   byId('statistik').hidden = !showingStats;
   for (const link of document.querySelectorAll('.top nav a[href^="#"]')) {
-    if ((link.hash === '#statistik') === showingStats) link.setAttribute('aria-current', 'page');
+    if (!showingStats && !showingDuel) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   if (showingStats) renderStats();

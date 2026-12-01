@@ -288,3 +288,18 @@ h1 em { color:var(--berry); }
 .chess-square[aria-pressed="true"] { box-shadow:inset 0 0 0 3px #ffd55c; }
 .chess-square.chess-target::after { content:""; position:absolute; inset:39%; background:#902439a8; border-radius:50%; pointer-events:none; }
 #chess-promotion { display:block; margin-bottom:.5rem; }
+
+.duel-link { display:inline-block; margin-top:.75rem; }
+.duel { max-width:32rem; margin:2rem auto; padding:0 1rem; }
+.duel h1 { font-size:clamp(2rem,7vw,3.8rem); margin-bottom:.8rem; }
+#duel-status { margin-bottom:1rem; }
+#duel-lobby,#duel-join,#duel-answer-form { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }
+#duel-room { padding:1rem; margin-bottom:1rem; background:var(--white); border:1px solid var(--line); border-radius:1rem; }
+#duel-lobby { margin-bottom:1rem; }
+#duel-room label:not(.sr-only),#duel-join label { display:grid; gap:.3rem; margin:.5rem 0 0; }
+#duel-room progress { margin:0; }
+.duel button { padding:.45rem .7rem; border:0; border-radius:.45rem; color:#172e28; background:var(--yellow); font-weight:750; }
+.duel input { width:9ch; padding:.4rem; font:inherit; }
+#duel-code { letter-spacing:.12em; }
+#duel-answer-form { justify-content:center; margin:.6rem 0; }
+#duel-leave { margin-top:.75rem; }
