@@ -316,3 +316,15 @@ h1 em { color:var(--berry); }
 .duel-watch-boards .board span { font-size:clamp(.35rem,1.45vw,.8rem); }
 .duel-watch-boards .board .solved,#duel-board .solved { background:#9c253b; }
 #duel-watch-name { margin:.8rem 0 .45rem; }
+.duel-watch-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
+#duel-watch-match:fullscreen {
+  background:var(--paper); color:var(--ink); overflow:auto;
+  padding:clamp(.65rem,2vmin,1.5rem);
+}
+#duel-watch-match:fullscreen .duel-watch-heading,
+#duel-watch-match:fullscreen > p,
+#duel-watch-match:fullscreen .duel-watch-boards {
+  width:min(100%, max(36rem,calc(200dvh - 13rem)));
+  margin-inline:auto;
+}
+#duel-watch-match:fullscreen .board span { font-size:clamp(.45rem,2.4vmin,1.6rem); }

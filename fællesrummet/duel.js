@@ -60,10 +60,11 @@ async function connect() {
       button.setAttribute('aria-pressed', String(button.dataset.code === watchedCode));
     }
     if (!selected) return;
-    byId('duel-watch-name').textContent = 'Duel ' + selected.code +
-      (selected.winner ? ' · Spiller ' + selected.winner + ' vandt' : '');
-    byId('duel-watch-host-count').textContent = 'Spiller 1 · ' + selected.host_solved.length + '/81';
-    byId('duel-watch-guest-count').textContent = 'Spiller 2 · ' + selected.guest_solved.length + '/81';
+    const names = [selected.host_name, selected.guest_name];
+    byId('duel-watch-name').textContent = names.join(' vs. ');
+    byId('duel-watch-result').textContent = selected.winner ? names[selected.winner - 1] + ' vandt' : '';
+    byId('duel-watch-host-count').textContent = names[0] + ' · ' + selected.host_solved.length + '/81';
+    byId('duel-watch-guest-count').textContent = names[1] + ' · ' + selected.guest_solved.length + '/81';
     drawHost(selected.host_solved);
     drawGuest(selected.guest_solved);
   }
@@ -72,7 +73,7 @@ async function connect() {
     if (room || watchBusy || location.hash !== '#duel') return;
     watchBusy = true;
     try {
-      const {data, error} = await client.rpc('gangeklar_live_duels', {watched_code:watchedCode ?? null});
+      const {data, error} = await client.rpc('gangeklar_watch_duels', {watched_code:watchedCode ?? null});
       if (error) throw error;
       liveRooms = data;
       if (watchedCode && !data.some(item => item.code === watchedCode)) {
@@ -91,7 +92,7 @@ async function connect() {
           const button = document.createElement('button');
           button.type = 'button';
           button.dataset.code = item.code;
-          button.textContent = 'Følg ' + item.code;
+          button.textContent = item.host_name + ' vs. ' + item.guest_name;
           button.addEventListener('click', () => {
             watchedCode = item.code;
             renderWatched();
@@ -186,6 +187,21 @@ async function connect() {
     void refreshSpectators();
     status.textContent = 'Opret en duel, eller deltag med en holdkode.';
   });
+  const fullscreen = byId('duel-fullscreen');
+  fullscreen.hidden = typeof watchMatch.requestFullscreen !== 'function';
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement === watchMatch) await document.exitFullscreen();
+      else await watchMatch.requestFullscreen();
+    } catch {
+      byId('duel-fullscreen-status').textContent = 'Fuldskærm kunne ikke åbnes i denne browser.';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement === watchMatch ? 'Luk fuldskærm' : 'Fuldskærm';
+    byId('duel-fullscreen-status').textContent = '';
+  });
+
   lobby.hidden = false;
   watch.hidden = false;
   status.textContent = 'Opret en duel, eller deltag med en holdkode.';

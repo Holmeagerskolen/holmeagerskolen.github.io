@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#123d32">
   <title>Gangeklar · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=duel-fullscreen">
   <script defer src="game.js"></script>
   <script type="module" src="account.js"></script>
-  <script type="module" src="duel.js"></script>
+  <script type="module" src="duel.js?v=duel-fullscreen"></script>
 </head>
 <body>
   <header class="top">
@@ -74,7 +74,12 @@
         <p id="duel-watch-status"></p>
         <div id="duel-watch-list"></div>
         <section id="duel-watch-match" hidden aria-label="Valgt live-duel">
-          <h3 id="duel-watch-name"></h3>
+          <div class="duel-watch-heading">
+            <h3 id="duel-watch-name"></h3>
+            <button type="button" id="duel-fullscreen" hidden>Fuldskærm</button>
+          </div>
+          <p id="duel-watch-result" role="status"></p>
+          <p id="duel-fullscreen-status" role="status"></p>
           <div class="duel-watch-boards">
             <section aria-label="Spiller 1">
               <p id="duel-watch-host-count"></p>
