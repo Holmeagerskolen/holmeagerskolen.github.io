@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>Fællesrummet · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (location.hash === '#spil' || location.hash === '#statistik') {
+      location.replace('gangeklar.html' + location.hash);
+    }
+  </script>
+  <script type="module" src="account.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
+    <nav aria-label="Hovedmenu"><a href="gangeklar.html">Gangeklar</a></nav>
+    <p>Holmeagerskolen</p>
+    <div id="account-session" class="account-session" hidden>
+      <span id="account-user"></span>
+      <button id="account-logout" type="button">Log ud</button>
+      <span id="logout-status" role="status"></span>
+    </div>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <div class="christmas-decor" aria-hidden="true">
+    <span class="christmas-left">🎄</span>
+    <span class="christmas-right">🎁</span>
+  </div>
+  <main class="math-home">
+    <div class="christmas-home" aria-hidden="true">🎁 🎄 🎁</div>
+    <h1>Velkommen til <em>Fællesrummet</em></h1>
+    <p>Spil, lær og dyst sammen på Holmeagerskolen.</p>
+    <section id="account-panel" class="account" aria-labelledby="account-title">
+      <h2 id="account-title">Spillerkonto</h2>
+      <form id="account-form" method="post">
+        <label>Brugernavn <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_\-]{3,30}" autocomplete="username"></label>
+        <label>Adgangskode <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <p>Husk dit brugernavn og din adgangskode. Glemmer du dem, kan du miste adgangen til din konto og dine resultater. Kontoen kan ikke gendannes via e-mail.</p>
+        <div><button name="action" value="login">Log ind</button> <button name="action" value="register">Opret konto</button></div>
+      </form>
+      <p id="account-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

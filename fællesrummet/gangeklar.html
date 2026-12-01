@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>Gangeklar · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script type="module" src="account.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">×</span> Gangeklar</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="#spil" aria-current="page">Gangeklar</a></nav>
+    <p>Holmeagerskolen</p>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <div class="christmas-decor" aria-hidden="true">
+    <span class="christmas-left">🎄</span>
+    <span class="christmas-right">🔔</span>
+  </div>
+  <main>
+    <section id="spil" aria-labelledby="game-title">
+      <h1 id="game-title" class="sr-only">Gangeklar</h1>
+      <div class="layout">
+        <aside class="settings" aria-labelledby="tables-title">
+          <h2 id="tables-title">Vælg tabeller</h2>
+          <p class="table-hint">Klik på tabellerne for at vælge dem til eller fra.</p>
+          <div class="tables" id="tables"></div>
+          <button type="button" class="start" id="start">Start runde <span aria-hidden="true">↗</span></button>
+        </aside>
+        <section class="game" aria-labelledby="round-title">
+          <div class="round-top"><h2 id="round-title">Din runde</h2><span id="counter"></span><a class="stats-link" href="#statistik">Min statistik</a></div>
+          <progress id="progress" value="0" max="1" aria-label="Spørgsmål besvaret"></progress>
+          <div class="board-space"><div id="board" class="board" aria-label="Gangetabel fra 1 til 9"></div></div>
+          <div class="problem" id="problem" aria-live="polite">Klar?</div>
+          <p class="round-status" id="round-status"></p>
+          <form id="answer-form" hidden>
+            <label class="sr-only" for="answer">Dit svar</label>
+            <input id="answer" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="Dit svar" required>
+            <button type="submit">Svar <span aria-hidden="true">↵</span></button>
+          </form>
+          <p id="feedback" role="status"></p>
+          <a id="result-link" class="game-action" href="#statistik" hidden>Se min statistik <span aria-hidden="true">→</span></a>
+        </section>
+        <aside class="leaderboard" aria-labelledby="leaderboard-title">
+          <h2 id="leaderboard-title">Top 5</h2>
+          <p>Alle ni tabeller · hurtigste tid</p>
+          <p id="leaderboard-status" role="status">Henter ranglisten …</p>
+          <ol id="leaderboard-list"></ol>
+        </aside>
+      </div>
+    </section>
+    <section id="statistik" aria-labelledby="stats-title" hidden>
+      <div class="stats-header">
+        <h1 id="stats-title">Min <em>statistik</em></h1>
+        <label id="stats-filter" hidden>Tabelvalg <select id="stats-choice"></select></label>
+      </div>
+      <p id="stats-empty">Gennemfør en runde for at få din første tid på grafen.</p>
+      <svg id="stats-chart" viewBox="0 0 640 360" role="img" aria-label="Tid pr. gennemført spil" hidden></svg>
+    </section>
+    <p class="storage-notice" id="storage-notice" hidden role="status">Browseren kunne ikke gemme din statistik. Du kan se tallene, indtil du lukker siden.</p>
+  </main>
+  <footer>Gangeklar · Holmeagerskolen</footer>
+</body>
+</html>

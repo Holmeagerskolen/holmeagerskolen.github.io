@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>2048 · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="talspil.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">×</span> 2048</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="gangeklar.html">Gangeklar</a></nav>
+    <p>Holmeagerskolen</p>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <div class="christmas-decor" aria-hidden="true">
+    <span class="christmas-left">🎄</span>
+    <span class="christmas-right">🎁</span>
+  </div>
+  <main class="merge-game">
+    <h1>2048</h1>
+    <p>Flyt brikkerne med piletasterne eller knapperne. To ens tal smelter sammen. Kan du nå 2048?</p>
+    <div class="merge-toolbar"><strong id="points"></strong><button type="button" id="restart">Nyt spil</button></div>
+    <div id="merge-board" aria-label="Spilleplade"></div>
+    <div class="merge-directions" aria-label="Flyt brikker">
+      <button type="button" data-direction="ArrowLeft" aria-label="Venstre">←</button>
+      <button type="button" data-direction="ArrowUp" aria-label="Op">↑</button>
+      <button type="button" data-direction="ArrowDown" aria-label="Ned">↓</button>
+      <button type="button" data-direction="ArrowRight" aria-label="Højre">→</button>
+    </div>
+    <p id="merge-status" role="status"></p>
+  </main>
+</body>
+</html>

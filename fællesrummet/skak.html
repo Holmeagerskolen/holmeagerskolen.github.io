@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>Skak · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="skak.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">♞</span> Skak</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="gangeklar.html">Gangeklar</a></nav>
+    <p>Holmeagerskolen</p>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <div class="christmas-decor" aria-hidden="true">
+    <span class="christmas-left">🎄</span>
+    <span class="christmas-right">🎁</span>
+  </div>
+  <main class="chess">
+    <h1>Skak</h1>
+    <p id="chess-status" role="status">Forbinder til Fællesrummet …</p>
+    <div id="chess-lobby" hidden>
+      <button id="chess-create" type="button">Opret parti</button>
+      <form id="chess-join">
+        <label>Spilkode <input name="code" required maxlength="12" pattern="[A-Fa-f0-9]{12}" autocomplete="off"></label>
+        <button>Deltag</button>
+      </form>
+    </div>
+    <section id="chess-match" hidden aria-label="Skakparti">
+      <p>Spilkode <strong id="chess-code"></strong> <button id="chess-copy" type="button">Kopiér</button></p>
+      <div id="chess-board" aria-label="Skakbræt"></div>
+      <label id="chess-promotion" hidden>Forvandl bonden til
+        <select id="chess-piece">
+          <option value="q">Dronning</option><option value="r">Tårn</option>
+          <option value="b">Løber</option><option value="n">Springer</option>
+        </select>
+        <button id="chess-promote" type="button">Vælg brik</button>
+      </label>
+      <button id="chess-leave" type="button">Tilbage til lobbyen</button>
+    </section>
+  </main>
+</body>
+</html>
