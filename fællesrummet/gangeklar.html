@@ -69,10 +69,29 @@
           <button>Deltag</button>
         </form>
       </div>
+      <section id="duel-watch" hidden aria-labelledby="duel-watch-title">
+        <h2 id="duel-watch-title">Live-dueller</h2>
+        <p id="duel-watch-status"></p>
+        <div id="duel-watch-list"></div>
+        <section id="duel-watch-match" hidden aria-label="Valgt live-duel">
+          <h3 id="duel-watch-name"></h3>
+          <div class="duel-watch-boards">
+            <section aria-label="Spiller 1">
+              <p id="duel-watch-host-count"></p>
+              <div id="duel-watch-host" class="board"></div>
+            </section>
+            <section aria-label="Spiller 2">
+              <p id="duel-watch-guest-count"></p>
+              <div id="duel-watch-guest" class="board"></div>
+            </section>
+          </div>
+        </section>
+      </section>
       <div id="duel-room" hidden>
         <p>Holdkode <strong id="duel-code"></strong></p>
         <label>Dig <progress id="duel-mine" value="0" max="81"></progress></label>
         <label>Modstander <progress id="duel-theirs" value="0" max="81"></progress></label>
+        <div id="duel-board" class="board" aria-label="Dit 9 × 9-gitter"></div>
         <p id="duel-question" class="problem"></p>
         <form id="duel-answer-form" hidden>
           <label class="sr-only" for="duel-answer">Dit svar</label>

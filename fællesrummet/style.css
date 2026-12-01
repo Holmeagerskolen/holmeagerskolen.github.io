@@ -303,3 +303,16 @@ h1 em { color:var(--berry); }
 #duel-code { letter-spacing:.12em; }
 #duel-answer-form { justify-content:center; margin:.6rem 0; }
 #duel-leave { margin-top:.75rem; }
+
+.duel { max-width:42rem; }
+#duel-board { margin-top:.8rem; }
+#duel-board span,.duel-watch-boards .board span { font-size:clamp(.42rem,2.1vw,1.05rem); }
+#duel-watch { margin:1.25rem 0; }
+#duel-watch-status { margin:.3rem 0; }
+#duel-watch-list { display:flex; flex-wrap:wrap; gap:.45rem; }
+#duel-watch-list [aria-pressed="true"] { outline:2px solid currentColor; outline-offset:2px; }
+.duel-watch-boards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.35rem,2vw,1rem); }
+.duel-watch-boards p { margin-bottom:.35rem; font-weight:700; }
+.duel-watch-boards .board span { font-size:clamp(.35rem,1.45vw,.8rem); }
+.duel-watch-boards .board .solved,#duel-board .solved { background:#9c253b; }
+#duel-watch-name { margin:.8rem 0 .45rem; }
