@@ -555,3 +555,14 @@ h1 em { color:var(--berry); }
 }
 #chess-match:fullscreen .chess-clocks { grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; }
 #chess-match:fullscreen #chess-board { margin:0; }
+
+/* Trofæer: konturer indtil de er optjent, lys omkring de afslørede billeder. */
+.trophy-card { position:relative; grid-template-columns: 1fr; text-align:center; justify-items:center; gap:.4rem; overflow:hidden; padding:1.35rem; }
+.trophy-card.is-locked { opacity:1; }
+.trophy-icon { grid-row:auto; display:grid; place-items:center; width:8rem; height:8rem; margin:.4rem auto 1rem; border-radius:50%; background:#1b2826; font-size:4rem; transition:filter .25s, box-shadow .25s; }
+.trophy-icon img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.trophy-card.is-locked .trophy-icon { filter:blur(8px) grayscale(1); opacity:.5; }
+.trophy-card.is-earned .trophy-icon { box-shadow:0 0 0 3px #d8b15a, 0 0 30px 8px rgba(232,180,69,.65); }
+.trophy-state { font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.trophy-card.is-earned .trophy-state { color:#9a6512; }
+[data-theme="dark"] .trophy-card.is-earned .trophy-state { color:#f2d077; }

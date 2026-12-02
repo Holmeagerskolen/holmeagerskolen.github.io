@@ -10,6 +10,7 @@ function renderTrophies(trophies) {
   const earnedCount = trophies.filter(trophy => trophy.earned).length;
   status.textContent = `Du har optjent ${earnedCount} af ${trophies.length} trofæer.`;
 
+  grid.replaceChildren();
   for (const trophy of trophies) {
     const card = document.createElement('article');
     card.className = 'trophy-card ' + (trophy.earned ? 'is-earned' : 'is-locked');
@@ -17,7 +18,20 @@ function renderTrophies(trophies) {
     const icon = document.createElement('span');
     icon.className = 'trophy-icon';
     icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = trophy.earned ? '🏆' : '🔒';
+    const images = {'2048-tile': '2048.png', 'gangeklar_under_5_min': 'gangetabel-under-5-min.png'};
+    if (images[trophy.code]) {
+      const image = document.createElement('img');
+      image.src = 'assets/trophies/' + images[trophy.code];
+      image.alt = '';
+      image.width = 120;
+      image.height = 120;
+      icon.append(image);
+    } else {
+      icon.textContent = '🏆';
+    }
+    const badge = document.createElement('span');
+    badge.className = 'trophy-state';
+    badge.textContent = trophy.earned ? 'Optjent' : 'Ikke optjent';
 
     const title = document.createElement('h2');
     title.textContent = trophy.title;
@@ -30,10 +44,10 @@ function renderTrophies(trophies) {
 
     const progress = document.createElement('small');
     progress.textContent = trophy.earned
-      ? 'Optjent ' + new Intl.DateTimeFormat('da-DK', {dateStyle: 'medium'}).format(new Date(trophy.unlocked_at))
+      ? (trophy.unlocked_at ? 'Optjent ' + new Intl.DateTimeFormat('da-DK', {dateStyle: 'medium'}).format(new Date(trophy.unlocked_at)) : 'Optjent')
       : `Fremskridt: ${trophy.current_value} / ${trophy.target_value}`;
 
-    card.append(icon, title, game, description, progress);
+    card.append(icon, badge, title, game, description, progress);
     grid.append(card);
   }
 }
