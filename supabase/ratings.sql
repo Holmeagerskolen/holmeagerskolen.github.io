@@ -263,8 +263,9 @@ begin
   select * into room from public.chess_rooms
   where code = room_code and auth.uid() in (white_id, black_id)
   for update;
-  if not found or room.pending_result is null
-     or room.pending_by = case when auth.uid() = room.white_id then 'white' else 'black' end then
+  if not found or room.pending_result is null or room.pending_by is null
+     or (auth.uid() = room.white_id and room.pending_by = 'white')
+     or (auth.uid() = room.black_id and room.pending_by = 'black') then
     raise exception 'Der er intet resultat at bekræfte.';
   end if;
   confirmed_result := room.pending_result;
