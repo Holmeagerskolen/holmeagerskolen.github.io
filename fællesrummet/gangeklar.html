@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#123d32">
   <title>Gangeklar · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=mobile-viewport">
+  <link rel="stylesheet" href="style.css?v=open-challenges">
   <script defer src="game.js?v=mobile-viewport"></script>
   <script type="module" src="account.js"></script>
-  <script type="module" src="duel.js?v=duel-fullscreen"></script>
+  <script type="module" src="duel.js?v=open-challenges"></script>
 </head>
 <body>
   <header class="top">
@@ -63,12 +63,20 @@
       <h1 id="duel-title">Gangeklar-duel</h1>
       <p id="duel-status" role="status">Forbinder …</p>
       <div id="duel-lobby" hidden>
-        <button id="duel-create" type="button">Opret duel</button>
+        <div class="duel-create-options">
+          <button id="duel-create" type="button">Opret duel</button>
+          <label><input id="duel-open" type="checkbox"> Vis som åben udfordring</label>
+        </div>
         <form id="duel-join">
           <label>Holdkode <input name="code" required maxlength="4" pattern="[A-Fa-f0-9]{4}" autocomplete="off"></label>
           <button>Deltag</button>
         </form>
       </div>
+      <section id="duel-challenges" hidden aria-labelledby="duel-challenges-title">
+        <h2 id="duel-challenges-title">Åbne udfordringer</h2>
+        <p id="duel-challenges-status"></p>
+        <ul id="duel-challenges-list"></ul>
+      </section>
       <section id="duel-watch" hidden aria-labelledby="duel-watch-title">
         <h2 id="duel-watch-title">Live-dueller</h2>
         <p id="duel-watch-status"></p>

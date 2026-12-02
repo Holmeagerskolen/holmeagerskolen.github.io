@@ -4,6 +4,9 @@ const lobby = byId('duel-lobby');
 const panel = byId('duel-room');
 const form = byId('duel-answer-form');
 const input = byId('duel-answer');
+const challenges = byId('duel-challenges');
+const challengeList = byId('duel-challenges-list');
+const challengeStatus = byId('duel-challenges-status');
 const watch = byId('duel-watch');
 const watchList = byId('duel-watch-list');
 const watchMatch = byId('duel-watch-match');
@@ -46,6 +49,8 @@ async function connect() {
   let busy = false;
   let pendingAnswer = false;
   let watchBusy = false;
+  let challengesBusy = false;
+  let challengeCodes;
   let watchedCode;
   let listedCodes = '';
   let liveRooms = [];
@@ -108,11 +113,42 @@ async function connect() {
     }
   }
 
+  async function refreshChallenges() {
+    if (room || challengesBusy || document.hidden || location.hash !== '#duel') return;
+    challengesBusy = true;
+    try {
+      const {data, error} = await client.rpc('gangeklar_open_duels');
+      if (error) throw error;
+      challengeStatus.textContent = data.length ? '' : 'Der er ingen åbne udfordringer lige nu.';
+      const codes = data.map(item => item.code).join(',');
+      if (challengeCodes === codes) return;
+      challengeCodes = codes;
+      challengeList.replaceChildren();
+      for (const item of data) {
+        const row = document.createElement('li');
+        const name = document.createElement('span');
+        name.textContent = item.host_name;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Deltag';
+        button.setAttribute('aria-label', 'Deltag i udfordring fra ' + item.host_name);
+        button.addEventListener('click', () => void request('join_open', {room_code:item.code}));
+        row.append(name, button);
+        challengeList.append(row);
+      }
+    } catch {
+      challengeStatus.textContent = 'Åbne udfordringer kunne ikke hentes.';
+    } finally {
+      challengesBusy = false;
+    }
+  }
+
   function render(next) {
     const changed = !room || next.code !== room.code || next.mine !== room.mine;
     room = next;
     lobby.hidden = true;
     watch.hidden = true;
+    challenges.hidden = true;
     panel.hidden = false;
     sessionStorage.setItem(storageKey, room.code);
     byId('duel-code').textContent = room.code;
@@ -124,7 +160,8 @@ async function connect() {
     drawPlayer(room.solved ?? [], canAnswer ? (room.table - 1) * 9 + room.factor - 1 : undefined);
     byId('duel-question').textContent = canAnswer ? room.table + ' × ' + room.factor + ' = ?' : '';
     if (room.finished) status.textContent = room.won ? 'Du vandt duellen!' : 'Din modstander vandt duellen.';
-    else if (room.waiting) status.textContent = 'Del holdkoden med din modstander.';
+    else if (room.waiting) status.textContent = room.open
+      ? 'Din udfordring er åben. Du kan også dele holdkoden.' : 'Del holdkoden med din modstander.';
     else if (!canAnswer) status.textContent = 'Starter om ' + room.countdown + ' sek.';
     else status.textContent = 'Dig ' + room.mine + '/' + room.total + ' · Modstander ' + room.theirs + '/' + room.total;
     if (focus) {
@@ -172,19 +209,24 @@ async function connect() {
   input.addEventListener('input', () => {
     if (room && Number(input.value) === room.table * room.factor) sendAnswer();
   });
-  byId('duel-create').addEventListener('click', () => void request('create'));
+  byId('duel-create').addEventListener('click', () => {
+    void request(byId('duel-open').checked ? 'create_open' : 'create');
+  });
   byId('duel-join').addEventListener('submit', event => {
     event.preventDefault();
     void request('join', {room_code:event.currentTarget.elements.code.value.trim().toUpperCase()});
   });
-  byId('duel-leave').addEventListener('click', () => {
+  byId('duel-leave').addEventListener('click', async () => {
     if (busy) return;
+    if (room?.open) await request('close_open', {room_code:room.code});
     room = undefined;
     sessionStorage.removeItem(storageKey);
     lobby.hidden = false;
     panel.hidden = true;
     watch.hidden = false;
+    challenges.hidden = false;
     void refreshSpectators();
+    void refreshChallenges();
     status.textContent = 'Opret en duel, eller deltag med en holdkode.';
   });
   const fullscreen = byId('duel-fullscreen');
@@ -204,16 +246,21 @@ async function connect() {
 
   lobby.hidden = false;
   watch.hidden = false;
+  challenges.hidden = false;
   status.textContent = 'Opret en duel, eller deltag med en holdkode.';
   function resume() {
     if (location.hash !== '#duel') return;
     const saved = sessionStorage.getItem(storageKey);
     if (!room && saved) void request('read', {room_code:saved});
-    else if (!room) void refreshSpectators();
+    else if (!room) {
+      void refreshSpectators();
+      void refreshChallenges();
+    }
     else if (!form.hidden) input.focus();
   }
   window.addEventListener('hashchange', resume);
   resume();
+  window.setInterval(refreshChallenges, 2500);
   window.setInterval(() => {
     void refreshSpectators();
     if (location.hash === '#duel' && room && !room.finished) {
