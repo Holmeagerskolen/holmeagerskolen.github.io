@@ -425,3 +425,6 @@ h1 em { color:var(--berry); }
   display:flex; align-items:center; justify-content:space-between; gap:.5rem;
   padding:.4rem 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere;
 }
+#duel-opponents { display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; font-size:.8rem; }
+.duel-watch-boards section { min-width:0; }
+.duel-watch-boards p,#duel-opponents p { overflow-wrap:anywhere; }
