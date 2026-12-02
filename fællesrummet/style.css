@@ -18,7 +18,7 @@ button { cursor:pointer; }
 .top nav a { padding:.48rem .85rem; border-radius:999px; text-decoration:none; white-space:nowrap; font-size:.9rem; font-weight:700; }
 .top nav a[aria-current] { background:var(--lilac); }
 .top p,footer { color:var(--muted); font-size:.85rem; }
-.top-actions { grid-column:3; grid-row:1; display:flex; align-items:center; justify-self:end; gap:.75rem; min-width:0; }
+.top-actions { grid-column:3; grid-row:1; display:flex; align-items:center; align-self:start; justify-self:end; gap:.75rem; min-width:0; }
 main { width:100%; min-height:75vh; }
 .intro { display:flex; align-items:end; justify-content:space-between; gap:1.5rem; margin:clamp(2rem,6vw,4.75rem) 0 2.25rem; }
 h1,h2,p { margin:0; }
