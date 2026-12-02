@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#123d32">
   <title>Gangeklar · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=mobile-fit">
+  <link rel="stylesheet" href="style.css?v=mobile-board">
   <script defer src="game.js?v=mobile-board"></script>
   <script type="module" src="account.js"></script>
   <script type="module" src="duel.js?v=duel-fullscreen"></script>
@@ -98,7 +98,7 @@
           <label>Dig <progress id="duel-mine" value="0" max="81"></progress></label>
           <label>Modstander <progress id="duel-theirs" value="0" max="81"></progress></label>
         </div>
-        <div class="duel-board-space"><div id="duel-board" class="board" aria-label="Dit 9 × 9-gitter"></div></div>
+        <div id="duel-board" class="board" aria-label="Dit 9 × 9-gitter"></div>
         <p id="duel-question" class="problem"></p>
         <form id="duel-answer-form" hidden>
           <label class="sr-only" for="duel-answer">Dit svar</label>
