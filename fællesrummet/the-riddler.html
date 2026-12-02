@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Riddler · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .riddler-page { flex:1; min-height:0; display:flex; flex-direction:column; gap:.65rem; padding:.75rem; }
+    .riddler-tools { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+    .riddler-tools h1 { font-size:clamp(1.4rem,4vw,2rem); letter-spacing:-.03em; }
+    .riddler-page iframe { display:block; flex:1; width:100%; min-height:65svh; border:0; border-radius:.6rem; background:var(--white); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="the-riddler.html" aria-current="page">The Riddler</a><a href="skak.html">Skak</a><a href="talspil.html">2048</a></nav>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+  </header>
+  <main class="riddler-page">
+    <div class="riddler-tools">
+      <h1>The Riddler</h1>
+      <a href="https://trumler.github.io/theriddler/" target="_blank" rel="noopener">Åbn spillet i en ny fane</a>
+    </div>
+    <iframe src="https://trumler.github.io/theriddler/" title="The Riddler" allowfullscreen></iframe>
+  </main>
+</body>
+</html>
