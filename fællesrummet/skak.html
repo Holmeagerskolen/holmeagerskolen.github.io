@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#123d32">
   <title>Skak · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="skak.js"></script>
+  <link rel="stylesheet" href="style.css?v=chess-clock">
+  <script type="module" src="skak.js?v=chess-clock"></script>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html"><span aria-hidden="true">♞</span> Skak</a>
-    <nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="gangeklar.html">Gangeklar</a></nav>
+    <nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="gangeklar.html">Gangeklar</a><a href="skak.html" aria-current="page">Skak</a></nav>
     <p>Holmeagerskolen</p>
     <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
     <div class="christmas-lights" aria-hidden="true">
@@ -28,6 +28,14 @@
     <h1>Skak</h1>
     <p id="chess-status" role="status">Forbinder til Fællesrummet …</p>
     <div id="chess-lobby" hidden>
+      <label>Tidskontrol
+        <select id="chess-time">
+          <option value="3+2">3 min + 2 sek</option>
+          <option value="5+0" selected>5 min</option>
+          <option value="10+5">10 min + 5 sek</option>
+          <option value="15+10">15 min + 10 sek</option>
+        </select>
+      </label>
       <button id="chess-create" type="button">Opret parti</button>
       <form id="chess-join">
         <label>Spilkode <input name="code" required maxlength="12" pattern="[A-Fa-f0-9]{12}" autocomplete="off"></label>
@@ -36,7 +44,16 @@
     </div>
     <section id="chess-match" hidden aria-label="Skakparti">
       <p>Spilkode <strong id="chess-code"></strong> <button id="chess-copy" type="button">Kopiér</button></p>
+      <div class="chess-clocks" aria-label="Skakur">
+        <div id="chess-clock-w"><span>Hvid</span><strong id="chess-time-w">–</strong></div>
+        <div id="chess-clock-b"><span>Sort</span><strong id="chess-time-b">–</strong></div>
+      </div>
+      <p id="chess-clock-note" hidden>Dette parti spilles uden ur.</p>
       <div id="chess-board" aria-label="Skakbræt"></div>
+      <div class="chess-premove">
+        <p id="chess-premove-status" role="status">Du kan planlægge et træk, mens modstanderen tænker.</p>
+        <button id="chess-cancel-premove" type="button" hidden>Annullér planlagt træk</button>
+      </div>
       <label id="chess-promotion" hidden>Forvandl bonden til
         <select id="chess-piece">
           <option value="q">Dronning</option><option value="r">Tårn</option>
