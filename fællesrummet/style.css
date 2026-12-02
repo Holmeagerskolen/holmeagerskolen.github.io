@@ -171,6 +171,14 @@ body:has(#spil:not([hidden])) footer { display:none; }
 }
 .top:has(.account-session:not([hidden])) .top-actions { flex-wrap:wrap; justify-content:flex-end; }
 .top:has(.account-session:not([hidden])) .top-actions > p { display:none; }
+@media(max-width:650px) {
+  .top:has(.account-session:not([hidden])) .top-actions {
+    grid-column:1 / -1;
+    grid-row:3;
+    justify-self:stretch;
+    justify-content:center;
+  }
+}
 .account-session { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; font-size:.85rem; overflow-wrap:anywhere; }
 .account-session button { border:0; background:var(--lilac); padding:.4rem .65rem; border-radius:.45rem; }
 

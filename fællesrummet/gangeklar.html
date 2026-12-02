@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#123d32">
   <title>Gangeklar · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=nav-grid-align-ab35d09">
+  <link rel="stylesheet" href="style.css?v=account-header-903164f">
   <script defer src="game.js?v=mobile-viewport"></script>
-  <script type="module" src="account.js"></script>
+  <script type="module" src="account.js?v=account-header"></script>
   <script type="module" src="duel.js?v=elo-rating"></script>
 </head>
 <body>
@@ -17,6 +17,11 @@
     <nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="#spil" aria-current="page">Gangeklar</a><a href="skak.html">Skak</a><a href="talspil.html">2048</a></nav>
     <div class="top-actions">
       <p>Holmeagerskolen</p>
+      <div id="account-session" class="account-session" hidden>
+        <span id="account-user"></span>
+        <button id="account-logout" type="button">Log ud</button>
+        <span id="logout-status" role="status"></span>
+      </div>
       <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
     </div>
     <div class="christmas-lights" aria-hidden="true">

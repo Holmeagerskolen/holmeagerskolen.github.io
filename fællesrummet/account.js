@@ -1,5 +1,7 @@
+import {bindAccountLogout, renderAccountHeader} from './account-header.js';
+
 const form = document.getElementById('account-form');
-const logout = document.getElementById('account-logout');
+const accountPanel = document.getElementById('account-panel');
 const accountStatus = document.getElementById('account-status');
 const leaderboardStatus = document.getElementById('leaderboard-status');
 const leaderboard = document.getElementById('leaderboard-list');
@@ -13,11 +15,11 @@ async function connect() {
   let user;
 
   function showAccount() {
-    document.getElementById('account-panel').hidden = Boolean(user);
-    document.getElementById('account-session').hidden = !user;
-    document.getElementById('account-user').textContent = user ? 'Logget ind som ' + user.email.split('@')[0] : '';
-    document.getElementById('logout-status').textContent = '';
-    accountStatus.textContent = '';
+    if (accountPanel) accountPanel.hidden = Boolean(user);
+    renderAccountHeader(user);
+    const logoutStatus = document.getElementById('logout-status');
+    if (logoutStatus) logoutStatus.textContent = '';
+    if (accountStatus) accountStatus.textContent = '';
   }
 
   async function showLeaderboard() {
@@ -46,8 +48,14 @@ async function connect() {
 
   const {data} = await client.auth.getSession();
   user = data.session?.user;
-  if (form) {
+  showAccount();
+  bindAccountLogout(client, () => {
+    user = undefined;
     showAccount();
+    if (!form) window.location.reload();
+  });
+
+  if (form) {
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const username = form.elements.username.value.toLowerCase();
@@ -84,15 +92,6 @@ async function connect() {
         buttons.forEach(button => { button.disabled = false; });
       }
     });
-    logout.addEventListener('click', async () => {
-      const {error} = await client.auth.signOut();
-      if (error) {
-        document.getElementById('logout-status').textContent = 'Kunne ikke logge ud. Prøv igen.';
-        return;
-      }
-      user = undefined;
-      showAccount();
-    });
   }
 
   if (leaderboard) {
@@ -110,6 +109,7 @@ async function connect() {
 
 form?.addEventListener('submit', event => event.preventDefault());
 connect().catch(() => {
-  const target = accountStatus ?? leaderboardStatus;
+  const target = accountStatus ?? leaderboardStatus ?? document.getElementById('logout-status');
   if (target) target.textContent = 'Forbindelsen til spillerkonti er ikke tilgængelig lige nu.';
+  else console.error('Forbindelsen til spillerkonti er ikke tilgængelig lige nu.');
 });

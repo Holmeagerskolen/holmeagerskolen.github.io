@@ -1,4 +1,5 @@
 import {chessPiece} from './chess-pieces.js';
+import {bindAccountLogout, renderAccountHeader} from './account-header.js';
 
 const byId = id => document.getElementById(id);
 const status = byId('chess-status');
@@ -34,7 +35,10 @@ async function connect() {
   ]);
   const client = createClient(url, key);
   const {data} = await client.auth.getSession();
-  if (!data.session) {
+  const sessionUser = data.session?.user;
+  renderAccountHeader(sessionUser);
+  bindAccountLogout(client, () => window.location.reload());
+  if (!sessionUser) {
     const link = document.createElement('a');
     link.href = 'index.html';
     link.textContent = 'Log ind på forsiden';
@@ -42,7 +46,7 @@ async function connect() {
     return;
   }
 
-  const user = data.session.user.id;
+  const user = sessionUser.id;
   ratingPanel.hidden = false;
   void refreshRating();
   let room;
