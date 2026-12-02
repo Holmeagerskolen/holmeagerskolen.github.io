@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#123d32">
   <title>Skak · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=chess-watch">
-  <script type="module" src="skak.js?v=chess-watch"></script>
+  <link rel="stylesheet" href="style.css?v=chess-elo">
+  <script type="module" src="skak.js?v=chess-elo"></script>
 </head>
 <body>
   <header class="top">
@@ -27,6 +27,11 @@
   <main class="chess">
     <h1>Skak</h1>
     <p id="chess-status" role="status">Forbinder til Fællesrummet …</p>
+    <section id="chess-rating" class="chess-rating" aria-labelledby="chess-rating-title" hidden>
+      <h2 id="chess-rating-title">Skak-rating</h2>
+      <p id="chess-rating-status" role="status">Henter rating …</p>
+      <ol id="chess-rating-list"></ol>
+    </section>
     <div id="chess-lobby" hidden>
       <label>Tidskontrol
         <select id="chess-time">
@@ -54,6 +59,12 @@
         <button id="chess-watch-fullscreen" type="button">Fuldskærm</button>
       </div>
       <p id="chess-watch-turn" role="status" hidden></p>
+      <div class="chess-result-actions">
+        <p id="chess-result-pending" role="status" hidden></p>
+        <button id="chess-confirm-result" type="button" hidden>Bekræft resultat</button>
+        <button id="chess-reject-result" type="button" hidden>Afvis resultat</button>
+        <button id="chess-resign" type="button" hidden>Giv op</button>
+      </div>
       <div class="chess-clocks" aria-label="Skakur">
         <div id="chess-clock-w"><span>Hvid</span><strong id="chess-time-w">–</strong></div>
         <div id="chess-clock-b"><span>Sort</span><strong id="chess-time-b">–</strong></div>

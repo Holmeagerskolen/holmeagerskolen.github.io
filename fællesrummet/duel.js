@@ -11,6 +11,8 @@ const watch = byId('duel-watch');
 const watchList = byId('duel-watch-list');
 const watchMatch = byId('duel-watch-match');
 const watchStatus = byId('duel-watch-status');
+const ratingStatus = byId('gangeklar-rating-status');
+const ratingList = byId('gangeklar-rating-list');
 const storageKey = 'gangeklar-match-room';
 
 function prepareBoard(board) {
@@ -41,8 +43,30 @@ async function connect() {
     link.href = 'index.html';
     link.textContent = 'Log ind på forsiden';
     status.replaceChildren(link, ' for at spille duel.');
+    ratingStatus.textContent = 'Log ind for at se ratingen.';
     return;
   }
+
+  async function refreshRating() {
+    const {data, error} = await client.rpc('game_rating_board', {p_game:'gangeklar'});
+    if (error) {
+      ratingStatus.textContent = 'Gangeklar-rating kunne ikke hentes.';
+      return;
+    }
+    const mine = data.find(player => player.is_me);
+    ratingStatus.textContent = mine
+      ? 'Din rating: ' + mine.rating + ' · ' + mine.games + ' ratede dueller'
+      : 'Din rating starter på 1000.';
+    ratingList.replaceChildren();
+    for (const player of data) {
+      const item = document.createElement('li');
+      item.textContent = player.username + ' · ' + player.rating;
+      if (player.is_me) item.setAttribute('aria-current', 'true');
+      ratingList.append(item);
+    }
+  }
+
+  void refreshRating();
 
   let room;
   let busy = false;
@@ -165,6 +189,7 @@ async function connect() {
 
   function render(next) {
     const changed = !room || next.code !== room.code || next.mine !== room.mine || next.round !== room.round;
+    const roundCompleted = room && next.round !== room.round && next.winner;
     room = next;
     lobby.hidden = true;
     watch.hidden = true;
@@ -183,6 +208,7 @@ async function connect() {
       ? 'Din udfordring er åben. Du kan også dele holdkoden.' : 'Del holdkoden med din modstander.';
     else if (!canAnswer) status.textContent = (room.winner ? room.winner + ' vandt! ' : '') + 'Runde ' + room.round + ' starter om ' + room.countdown + ' sek.';
     else status.textContent = 'Runde ' + room.round + ' · Dig ' + room.mine + '/' + room.total;
+    if (roundCompleted) void refreshRating();
     if (focus) {
       input.value = '';
       if (location.hash === '#duel') input.focus();

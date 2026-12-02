@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#123d32">
   <title>Gangeklar · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=fullscreen-fit">
+  <link rel="stylesheet" href="style.css?v=elo-rating">
   <script defer src="game.js?v=mobile-viewport"></script>
   <script type="module" src="account.js"></script>
-  <script type="module" src="duel.js?v=four-player"></script>
+  <script type="module" src="duel.js?v=elo-rating"></script>
 </head>
 <body>
   <header class="top">
@@ -56,6 +56,11 @@
           <p>Alle ni tabeller · hurtigste tid</p>
           <p id="leaderboard-status" role="status">Henter ranglisten …</p>
           <ol id="leaderboard-list"></ol>
+          <section class="rating-panel" aria-labelledby="gangeklar-rating-title">
+            <h3 id="gangeklar-rating-title">Gangeklar-rating</h3>
+            <p id="gangeklar-rating-status" role="status">Henter rating …</p>
+            <ol id="gangeklar-rating-list"></ol>
+          </section>
         </aside>
       </div>
     </section>
