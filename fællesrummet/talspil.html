@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#123d32">
   <title>2048 · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=account-header-903164f">
-  <script defer src="talspil.js"></script>
-  <script type="module" src="account.js?v=account-header"></script>
+  <link rel="stylesheet" href="style.css?v=trophy-room-v1">
+  <script defer src="talspil.js?v=trophy-room-v1"></script>
+  <script type="module" src="account.js?v=trophy-room-v1"></script>
 </head>
 <body>
   <header class="top">
@@ -18,6 +18,7 @@
       <p>Holmeagerskolen</p>
       <div id="account-session" class="account-session" hidden>
         <span id="account-user"></span>
+        <a class="account-trophies" href="trofaerum.html">🏆 Trofærummet</a>
         <button id="account-logout" type="button">Log ud</button>
         <span id="logout-status" role="status"></span>
       </div>
@@ -44,6 +45,7 @@
       <button type="button" data-direction="ArrowRight" aria-label="Højre">→</button>
     </div>
     <p id="merge-status" role="status"></p>
+    <p id="trophy-award-status" role="status"></p>
   </main>
 </body>
 </html>

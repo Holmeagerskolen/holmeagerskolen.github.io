@@ -181,6 +181,8 @@ body:has(#spil:not([hidden])) footer { display:none; }
 }
 .account-session { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; font-size:.85rem; overflow-wrap:anywhere; }
 .account-session button { border:0; background:var(--lilac); padding:.4rem .65rem; border-radius:.45rem; }
+.account-trophies { display:inline-flex; align-items:center; padding:.4rem .65rem; border-radius:.45rem; background:var(--lilac); color:var(--ink); text-decoration:none; }
+.account-trophies:hover { background:white; }
 
 /* Juletema på forsiden og begge spilsider. */
 :root {
@@ -285,6 +287,7 @@ h1 em { color:var(--berry); }
     linear-gradient(135deg,#10251d,var(--paper) 50%,#261c22);
 }
 [data-theme="dark"] :is(.top nav a[aria-current],.account button,.account-session button,.stats-link,.start,.game-action,#answer-form button,.board [aria-current],.merge-game button,#merge-board span) { color:#172e28; }
+[data-theme="dark"] .account-trophies { color:#172e28; }
 [data-theme="dark"] .tables button[aria-pressed="true"] { background:#486656; }
 [data-theme="dark"] .board .solved { background:#9c253b; }
 [data-theme="dark"] .top .brand span { background:#9c253b; }
@@ -314,6 +317,18 @@ h1 em { color:var(--berry); }
 .chess-square[aria-pressed="true"] { box-shadow:inset 0 0 0 3px #ffd55c; }
 .chess-square.chess-target::after { content:""; position:absolute; inset:39%; background:#902439a8; border-radius:50%; pointer-events:none; }
 #chess-promotion { display:block; margin-bottom:.5rem; }
+
+.trophy-room { max-width:64rem; margin:clamp(2rem,6vw,4rem) auto; padding:0 1rem; }
+.trophy-room h1 { margin-bottom:.6rem; font-size:clamp(2.5rem,7vw,4.5rem); }
+.trophy-room > p { color:var(--muted); line-height:1.55; }
+#trophy-status,#trophy-login { margin:1rem 0; }
+.trophy-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.8rem; margin-top:1.5rem; }
+.trophy-card { display:grid; grid-template-columns:auto 1fr; align-items:start; gap:.15rem .8rem; padding:1rem; border:1px solid var(--line); border-radius:1rem; background:var(--white); }
+.trophy-card.is-locked { opacity:.72; }
+.trophy-icon { grid-row:span 3; font-size:2rem; }
+.trophy-card h2 { font-size:1.05rem; }
+.trophy-card p,.trophy-card small { color:var(--muted); }
+.trophy-card p { margin:.25rem 0; line-height:1.45; }
 
 .duel-link { display:inline-block; margin-top:.75rem; }
 .duel { max-width:32rem; margin:2rem auto; padding:0 1rem; }

@@ -73,8 +73,10 @@ function move(direction) {
   const canMove = tiles.some((value, index) =>
     value === 0 || value === tiles[index + size] ||
     (index % size < size - 1 && value === tiles[index + 1]));
-  if (!canMove) message.textContent = 'Spillet er slut.';
-  else if (tiles.includes(2048) && !before.includes(2048)) message.textContent = 'Du nåede 2048!';
+  if (tiles.includes(2048) && !before.includes(2048)) {
+    message.textContent = canMove ? 'Du nåede 2048!' : 'Du nåede 2048! Spillet er slut.';
+    document.dispatchEvent(new CustomEvent('game2048:reached'));
+  } else if (!canMove) message.textContent = 'Spillet er slut.';
 }
 
 function restart() {

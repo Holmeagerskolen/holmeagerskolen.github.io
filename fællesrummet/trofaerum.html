@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>Trofærummet · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=trophy-room-v1">
+  <script type="module" src="trophies.js?v=trophy-room-v1"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="trofaerum.html"><span aria-hidden="true">🏆</span> Trofærummet</a>
+    <nav aria-label="Hovedmenu">
+      <a href="index.html">Fællesrummet</a>
+      <a href="gangeklar.html">Gangeklar</a>
+      <a href="skak.html">Skak</a>
+      <a href="talspil.html">2048</a>
+    </nav>
+    <div class="top-actions">
+      <p>Holmeagerskolen</p>
+      <div id="account-session" class="account-session" hidden>
+        <span id="account-user"></span>
+        <a class="account-trophies" href="trofaerum.html" aria-current="page">🏆 Trofærummet</a>
+        <button id="account-logout" type="button">Log ud</button>
+        <span id="logout-status" role="status"></span>
+      </div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+  </header>
+  <main class="trophy-room">
+    <h1>Trofærummet</h1>
+    <p>Dine præstationer fra Gangeklar, Skak og 2048 — samlet ét sted.</p>
+    <p id="trophy-status" role="status" aria-live="polite">Henter trofæer…</p>
+    <p id="trophy-login" hidden>Log ind på <a href="index.html">Fællesrummet</a> for at se dine trofæer.</p>
+    <section id="trophy-content" hidden aria-label="Dine trofæer">
+      <div id="trophy-grid" class="trophy-grid"></div>
+    </section>
+  </main>
+</body>
+</html>

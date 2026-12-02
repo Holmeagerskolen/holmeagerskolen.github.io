@@ -5,14 +5,51 @@ const accountPanel = document.getElementById('account-panel');
 const accountStatus = document.getElementById('account-status');
 const leaderboardStatus = document.getElementById('leaderboard-status');
 const leaderboard = document.getElementById('leaderboard-list');
+const trophyAwardStatus = document.getElementById('trophy-award-status');
+let client;
+let user;
+let reached2048 = false;
+let trophyAwarding = false;
+
+async function save2048Trophy() {
+  if (!reached2048 || !client || trophyAwarding) return;
+  if (!user) {
+    if (trophyAwardStatus) trophyAwardStatus.textContent = 'Log ind for at gemme trofæet på din konto.';
+    return;
+  }
+
+  trophyAwarding = true;
+  try {
+    const {data, error} = await client.rpc('unlock_2048_trophy', {p_tile: 2048});
+    if (error) {
+      if (trophyAwardStatus) trophyAwardStatus.textContent = 'Trofæet kunne ikke gemmes lige nu.';
+      else console.error('2048-trofæet kunne ikke gemmes.', error);
+      return;
+    }
+    if (trophyAwardStatus) {
+      trophyAwardStatus.textContent = data
+        ? 'Trofæ optjent: Du nåede 2048!'
+        : 'Du har allerede dette trofæ.';
+    }
+  } finally {
+    trophyAwarding = false;
+  }
+}
+
+document.addEventListener('game2048:reached', () => {
+  reached2048 = true;
+  void save2048Trophy().catch(error => {
+    if (trophyAwardStatus) trophyAwardStatus.textContent = 'Trofæet kunne ikke gemmes lige nu.';
+    else console.error('2048-trofæet kunne ikke gemmes.', error);
+  });
+});
 
 async function connect() {
   const [{createClient}, {url, key}] = await Promise.all([
     import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'),
     import('./config.js')
   ]);
-  const client = createClient(url, key);
-  let user;
+  client = createClient(url, key);
 
   function showAccount() {
     if (accountPanel) accountPanel.hidden = Boolean(user);
@@ -49,6 +86,7 @@ async function connect() {
   const {data} = await client.auth.getSession();
   user = data.session?.user;
   showAccount();
+  await save2048Trophy();
   bindAccountLogout(client, () => {
     user = undefined;
     showAccount();
@@ -109,7 +147,7 @@ async function connect() {
 
 form?.addEventListener('submit', event => event.preventDefault());
 connect().catch(() => {
-  const target = accountStatus ?? leaderboardStatus ?? document.getElementById('logout-status');
+  const target = accountStatus ?? leaderboardStatus ?? trophyAwardStatus ?? document.getElementById('logout-status');
   if (target) target.textContent = 'Forbindelsen til spillerkonti er ikke tilgængelig lige nu.';
   else console.error('Forbindelsen til spillerkonti er ikke tilgængelig lige nu.');
 });
