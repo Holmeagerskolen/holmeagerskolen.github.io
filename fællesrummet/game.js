@@ -147,6 +147,22 @@ function checkAnswer() {
 }
 
 byId('start').addEventListener('click', () => startRound());
+byId('stop-round').addEventListener('click', () => {
+  round = undefined;
+  form.hidden = true;
+  answer.value = '';
+  feedback.textContent = '';
+  problem.textContent = 'Klar?';
+  roundStatus.textContent = '';
+  byId('counter').textContent = '';
+  byId('progress').value = 0;
+  for (const cell of cells.values()) {
+    cell.classList.remove('solved');
+    cell.removeAttribute('aria-current');
+  }
+  renderSelection();
+  byId('start').focus();
+});
 
 function saveStats() {
   try {
@@ -233,3 +249,13 @@ function showPage() {
 window.addEventListener('hashchange', showPage);
 renderSelection();
 showPage();
+
+
+// Safari can keep the layout viewport unchanged when its keyboard opens.
+if (window.visualViewport) {
+  function updateVisibleHeight() {
+    document.documentElement.style.setProperty('--visible-height', window.visualViewport.height + 'px');
+  }
+  window.visualViewport.addEventListener('resize', updateVisibleHeight);
+  updateVisibleHeight();
+}

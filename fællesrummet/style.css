@@ -328,3 +328,41 @@ h1 em { color:var(--berry); }
   margin-inline:auto;
 }
 #duel-watch-match:fullscreen .board span { font-size:clamp(.45rem,2.4vmin,1.6rem); }
+
+@media(max-width:650px), (max-height:500px) and (pointer:coarse) {
+  body:has(#spil:not([hidden])) { height:auto; }
+  #spil .layout { grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-auto-rows:auto; }
+  #spil .leaderboard { grid-column:auto; }
+  #spil .settings { padding:.35rem .65rem; }
+  #spil .duel-link { margin:.25rem 0 0 .25rem; }
+  #spil .game { width:100%; padding:.45rem; }
+  #spil:has(#answer-form:not([hidden])) :is(.settings,.leaderboard) { display:none; }
+  body:has(#answer-form:not([hidden]), #duel-answer-form:not([hidden])) .top { display:none; }
+  #spil .game .board-space {
+    width:min(100%, max(9rem, calc(var(--visible-height, 100dvh) - 8.5rem)));
+    margin:.25rem auto;
+  }
+  #spil .game .board span { font-size:clamp(.42rem,3.8cqw,1rem); }
+  #spil #answer-form #answer,.duel #duel-answer { font-size:1rem; }
+  #spil .problem,#duel-question { font-size:1.55rem; }
+  #spil #progress { margin-top:.3rem; }
+
+  .duel:has(#duel-room:not([hidden])) { margin:.25rem auto; padding:0 .4rem; }
+  .duel:has(#duel-answer-form:not([hidden])) > :is(h1,a) { display:none; }
+  .duel:has(#duel-room:not([hidden])) #duel-status { margin-bottom:.2rem; }
+  #duel-room { padding:.35rem .5rem; }
+  .duel-progress { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+  #duel-room .duel-progress label { margin:.15rem 0; gap:.1rem; font-size:.8rem; }
+  #duel-room #duel-board {
+    width:min(100%, max(9rem, calc(var(--visible-height, 100dvh) - 9.5rem)));
+    margin:.25rem auto;
+    container-type:inline-size;
+  }
+  #duel-board span { font-size:clamp(.42rem,3.8cqw,1rem); }
+  #duel-answer-form { margin:.25rem 0; }
+}
+#stop-round { display:none; border:0; }
+@media(max-width:650px), (max-height:500px) and (pointer:coarse) {
+  #spil:has(#answer-form:not([hidden])) #stop-round { display:inline-block; }
+  #spil:has(#answer-form:not([hidden])) .round-top a { display:none; }
+}
