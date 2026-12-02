@@ -366,3 +366,28 @@ h1 em { color:var(--berry); }
   #spil:has(#answer-form:not([hidden])) #stop-round { display:inline-block; }
   #spil:has(#answer-form:not([hidden])) .round-top a { display:none; }
 }
+
+@media(max-width:650px), (max-height:500px) and (pointer:coarse) {
+  body:has(#answer-form:not([hidden]), #duel-answer-form:not([hidden])) footer { display:none; }
+  body:has(#answer-form:not([hidden]), #duel-answer-form:not([hidden])) main { min-height:0; }
+  #spil:has(#answer-form:not([hidden])) .game,
+  .duel:has(#duel-answer-form:not([hidden])) {
+    height:var(--visible-height, 100dvh);
+  }
+  .duel:has(#duel-answer-form:not([hidden])) {
+    display:flex; flex-direction:column; margin:0 auto;
+  }
+  .duel:has(#duel-answer-form:not([hidden])) #duel-room {
+    flex:1; min-height:0; margin-bottom:0; display:flex; flex-direction:column;
+  }
+  #spil:has(#answer-form:not([hidden])) .board-space,
+  #duel-room:has(#duel-answer-form:not([hidden])) .duel-board-space {
+    flex:1; min-height:0; width:100%; margin:.25rem 0;
+    container-type:size; display:grid; place-items:center;
+  }
+  #spil:has(#answer-form:not([hidden])) #board,
+  #duel-room:has(#duel-answer-form:not([hidden])) #duel-board {
+    width:min(100%,100cqh); margin:0; container-type:inline-size;
+  }
+  #duel-leave { align-self:center; margin-top:.3rem; }
+}
