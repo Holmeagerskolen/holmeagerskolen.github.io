@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#123d32">
   <title>Skak · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=chess-clock">
-  <script type="module" src="skak.js?v=chess-clock"></script>
+  <link rel="stylesheet" href="style.css?v=chess-watch">
+  <script type="module" src="skak.js?v=chess-watch"></script>
 </head>
 <body>
   <header class="top">
@@ -42,8 +42,18 @@
         <button>Deltag</button>
       </form>
     </div>
+    <section id="chess-watch" class="chess-watch" hidden aria-labelledby="chess-watch-title">
+      <h2 id="chess-watch-title">Livepartier</h2>
+      <p id="chess-watch-status">Henter livepartier …</p>
+      <ul id="chess-watch-list"></ul>
+    </section>
     <section id="chess-match" hidden aria-label="Skakparti">
-      <p>Spilkode <strong id="chess-code"></strong> <button id="chess-copy" type="button">Kopiér</button></p>
+      <p id="chess-invite">Spilkode <strong id="chess-code"></strong> <button id="chess-copy" type="button">Kopiér</button></p>
+      <div id="chess-watch-heading" hidden>
+        <h2 id="chess-matchup"></h2>
+        <button id="chess-watch-fullscreen" type="button">Fuldskærm</button>
+      </div>
+      <p id="chess-watch-turn" role="status" hidden></p>
       <div class="chess-clocks" aria-label="Skakur">
         <div id="chess-clock-w"><span>Hvid</span><strong id="chess-time-w">–</strong></div>
         <div id="chess-clock-b"><span>Sort</span><strong id="chess-time-b">–</strong></div>
