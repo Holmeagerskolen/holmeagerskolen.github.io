@@ -253,9 +253,13 @@ showPage();
 
 // Safari can keep the layout viewport unchanged when its keyboard opens.
 if (window.visualViewport) {
-  function updateVisibleHeight() {
-    document.documentElement.style.setProperty('--visible-height', window.visualViewport.height + 'px');
+  const viewport = window.visualViewport;
+  function updateVisibleViewport() {
+    const style = document.documentElement.style;
+    style.setProperty('--visible-height', viewport.height + 'px');
+    style.setProperty('--visible-top', viewport.offsetTop + 'px');
   }
-  window.visualViewport.addEventListener('resize', updateVisibleHeight);
-  updateVisibleHeight();
+  viewport.addEventListener('resize', updateVisibleViewport);
+  viewport.addEventListener('scroll', updateVisibleViewport);
+  updateVisibleViewport();
 }

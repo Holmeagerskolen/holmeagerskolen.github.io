@@ -396,3 +396,23 @@ h1 em { color:var(--berry); }
   #spil:has(#answer-form:not([hidden])) #feedback:empty { min-height:0; margin:0; }
   #duel-room:has(#duel-answer-form:not([hidden])) #duel-leave { order:-1; align-self:end; margin:0; }
 }
+@media(max-width:650px), (max-height:500px) and (pointer:coarse) {
+  html:has(#spil:not([hidden]) #answer-form:not([hidden]),
+    #duel:not([hidden]) #duel-answer-form:not([hidden])) {
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+  #spil:not([hidden]):has(#answer-form:not([hidden])) .game,
+  #duel:not([hidden]):has(#duel-answer-form:not([hidden])) {
+    position:fixed;
+    top:var(--visible-top,0px);
+    inset-inline:0;
+    z-index:5;
+    width:100%;
+    max-width:none;
+    height:var(--visible-height,100dvh);
+    margin:0;
+    border-radius:0;
+  }
+  #duel:not([hidden]):has(#duel-answer-form:not([hidden])) { background:var(--paper); }
+}
