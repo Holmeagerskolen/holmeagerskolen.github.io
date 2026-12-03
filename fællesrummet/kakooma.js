@@ -36,6 +36,7 @@ const barbakoomaRanges = {
     {min: 2, max: 12}
   ]
 };
+const barbakoomaFirstLevelAnswers = 10;
 const barbakoomaAnswersPerLevel = 20;
 const barbakoomaMaxNumber = 99;
 
@@ -132,7 +133,11 @@ function makePuzzle({size, productMargin}) {
   const extraLevels = Math.max(0, level - operandRanges.length);
   const ranges = isBarbakooma ? barbakoomaRanges[mode.value] : operandRanges;
   const rangeIndex = isBarbakooma
-    ? Math.min(Math.floor(correctAnswers / barbakoomaAnswersPerLevel), ranges.length - 1)
+    ? Math.min(
+      correctAnswers < barbakoomaFirstLevelAnswers ? 0
+        : 1 + Math.floor((correctAnswers - barbakoomaFirstLevelAnswers) / barbakoomaAnswersPerLevel),
+      ranges.length - 1
+    )
     : Math.min(level, ranges.length) - 1;
   const range = ranges[rangeIndex];
   const min = Math.max(operation.multiplicative ? 2 : 1, range.min + extraLevels * 25);
