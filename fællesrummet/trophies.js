@@ -4,7 +4,6 @@ const status = document.getElementById('trophy-status');
 const loginPrompt = document.getElementById('trophy-login');
 const content = document.getElementById('trophy-content');
 const grid = document.getElementById('trophy-grid');
-const gameNames = {gangeklar: 'Gangeklar', chess: 'Skak', '2048': '2048'};
 
 function renderTrophies(trophies) {
   const earnedCount = trophies.filter(trophy => trophy.earned).length;
@@ -18,7 +17,7 @@ function renderTrophies(trophies) {
     const icon = document.createElement('span');
     icon.className = 'trophy-icon';
     icon.setAttribute('aria-hidden', 'true');
-    const images = {'2048-tile': '2048.png', 'gangeklar_under_5_min': 'gangetabel-under-5-min.png'};
+    const images = {'gangeklar_under_5_min': 'gangetabel-under-5-min.png'};
     if (images[trophy.code]) {
       const image = document.createElement('img');
       image.src = 'assets/trophies/' + images[trophy.code];
@@ -38,7 +37,7 @@ function renderTrophies(trophies) {
 
     if (trophy.earned) {
       const game = document.createElement('small');
-      game.textContent = gameNames[trophy.game] ?? trophy.game;
+      game.textContent = 'Gangeklar';
 
       const description = document.createElement('p');
       description.textContent = trophy.description;
@@ -80,7 +79,7 @@ async function connect() {
   if (error) throw error;
 
   content.hidden = false;
-  renderTrophies(trophies);
+  renderTrophies(trophies.filter(trophy => trophy.game === 'gangeklar'));
 }
 
 connect().catch(error => {
