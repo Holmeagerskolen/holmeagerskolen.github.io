@@ -41,4 +41,5 @@ for three or more rows. Each result digit is entered in its own field.
 It accepts non-negative whole-number factors of up to four digits each.
 
 All four arithmetic games start with a randomly generated problem and provide
-another when the player chooses a new problem.
+another when the player chooses a new problem. Their instructions are available
+from the information icon next to each game's title.

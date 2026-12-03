@@ -1,6 +1,12 @@
 .minus-page { max-width:45rem; margin:auto; padding:2rem 1rem; }
 .minus-page h1 { margin:.8rem 0; font-size:clamp(2.5rem,7vw,4rem); color:#a8006b; }
-.minus-page > p { line-height:1.5; }
+.game-heading { position:relative; display:flex; align-items:center; gap:.65rem; }
+.game-info summary { position:relative; z-index:6; display:grid; place-items:center; width:2rem; height:2rem; border:2px solid #a8006b; border-radius:50%; color:#a8006b; font-size:1.1rem; font-weight:800; cursor:pointer; }
+.game-info summary::-webkit-details-marker { display:none; }
+.game-info[open] summary::after { content:""; position:absolute; top:calc(100% + .1rem); left:calc(50% - .5rem); width:1rem; height:1rem; border-top:2px solid #ec83c4; border-left:2px solid #ec83c4; background:#fff1fa; transform:rotate(45deg); }
+.game-info-bubble { position:absolute; z-index:5; top:calc(50% + 1.6rem); left:0; width:min(26rem, 100%); padding:.85rem 1rem; border:2px solid #ec83c4; border-radius:.8rem; background:#fff1fa; color:#64104c; box-shadow:0 .4rem 1rem #64104c33; line-height:1.5; }
+.game-info-bubble p { position:relative; margin:0; }
+.game-info-bubble p + p { margin-top:.5rem; }
 .minus-card { margin-top:1.25rem; padding:clamp(1rem,4vw,2rem); border:2px solid #ec83c4; border-radius:1rem; background:#fff1fa; color:#64104c; }
 .minus-setup { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; }
 .minus-setup label { display:grid; gap:.3rem; font-weight:700; }

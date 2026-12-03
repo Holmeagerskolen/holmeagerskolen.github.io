@@ -8,7 +8,7 @@
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css?v=barbara-v3">
   <link rel="stylesheet" href="barbara.css?v=1">
-  <link rel="stylesheet" href="minusspil.css?v=2">
+  <link rel="stylesheet" href="minusspil.css?v=3">
   <link rel="stylesheet" href="divisionsspil.css?v=2">
   <script src="divisionsspil.js?v=2" defer></script>
   <script type="module" src="account.js?v=barbara-v4"></script>
@@ -24,8 +24,16 @@
   </header>
   <main class="minus-page">
     <a href="barbaras-hjoerne.html">← Barbaras hjørne</a>
-    <h1>Divisionsspil</h1>
-    <p>Del ét ciffer ad gangen fra venstre. Skriv ét ciffer i svaret for hvert ciffer i det første tal, også nuller i starten. En rest vises over det næste ciffer.</p>
+    <div class="game-heading">
+      <h1>Divisionsspil</h1>
+      <details class="game-info">
+        <summary aria-label="Information om Divisionsspil"><span aria-hidden="true">i</span></summary>
+        <div class="game-info-bubble">
+          <p>Del ét ciffer ad gangen fra venstre. Skriv ét ciffer i svaret for hvert ciffer i det første tal, også nuller i starten. En rest vises over det næste ciffer.</p>
+          <p id="answer-help">Skriv ét ciffer ad gangen. Resten vises, når cifret er rigtigt.</p>
+        </div>
+      </details>
+    </div>
     <section class="minus-card" aria-label="Divisionsspil">
       <form id="problem-form" class="minus-setup" novalidate>
         <label>Tal der skal deles <input id="dividend" type="text" inputmode="numeric" maxlength="4" required></label>
@@ -42,7 +50,6 @@
         <label class="sr-only" for="division-answer">Svar, ét ciffer ad gangen</label>
         <input id="division-answer" class="division-answer" type="text" inputmode="numeric" autocomplete="off" aria-describedby="answer-help answer-status">
       </div>
-      <p id="answer-help">Skriv ét ciffer ad gangen. Resten vises, når cifret er rigtigt.</p>
       <p id="answer-status" role="status" aria-live="polite"></p>
       <button type="button" id="reset-answer" class="minus-reset">Nulstil svar</button>
     </section>
