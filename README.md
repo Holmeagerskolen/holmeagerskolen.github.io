@@ -17,3 +17,7 @@ Barbakooma uses Kakooma's starting number range throughout a game and keeps
 separate local records. Gangebara selects every multiplication table from 1
 through the chosen number, with its own local statistics. Neither game changes
 the corresponding standard game's records or leaderboard.
+
+Minusspil lays out non-negative subtraction problems up to four digits. Players
+can borrow one place at a time, enter their own numbers or generate a problem,
+and check the answer.

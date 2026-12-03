@@ -1,0 +1,28 @@
+.minus-page { max-width:45rem; margin:auto; padding:2rem 1rem; }
+.minus-page h1 { margin:.8rem 0; font-size:clamp(2.5rem,7vw,4rem); color:#a8006b; }
+.minus-page > p { line-height:1.5; }
+.minus-card { margin-top:1.25rem; padding:clamp(1rem,4vw,2rem); border:2px solid #ec83c4; border-radius:1rem; background:#fff1fa; color:#64104c; }
+.minus-setup { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; }
+.minus-setup label { display:grid; gap:.3rem; font-weight:700; }
+.minus-card input { width:7rem; max-width:100%; padding:.55rem; border:1px solid #c6639f; border-radius:.4rem; background:white; color:#64104c; font:inherit; }
+.minus-card button:not(.minus-digit) { padding:.55rem .8rem; border:0; border-radius:.5rem; background:#ff8ad0; color:#64104c; font:inherit; font-weight:700; }
+.minus-card [role="status"]:not(:empty) { margin-top:.75rem; }
+.minus-calculation { width:max-content; max-width:100%; margin:1.5rem auto .5rem; font-variant-numeric:tabular-nums; }
+.minus-row { display:grid; grid-template-columns:2rem repeat(var(--columns), minmax(0, 3.5rem)); align-items:end; }
+.minus-top { min-height:5.25rem; }
+.minus-column { position:relative; display:grid; justify-items:center; align-items:end; padding-top:2rem; }
+.minus-bonus { position:absolute; top:.05rem; font-size:1rem; font-weight:800; color:#ad0873; }
+.minus-digit,.minus-bottom-digit { min-width:0; width:100%; text-align:center; font-size:2rem; font-weight:800; line-height:1.3; }
+.minus-digit { border:0; border-radius:.4rem; background:transparent; color:#64104c; font-family:inherit; }
+.minus-digit:not(:disabled) { background:#ffd2ec; }
+.minus-digit:disabled { opacity:1; cursor:default; }
+.minus-digit s { margin-right:.15em; color:#a45789; font-size:1.15rem; }
+.minus-sign { align-self:center; font-size:2rem; font-weight:800; }
+.minus-bottom { border-bottom:3px solid #a8006b; padding-bottom:.25rem; }
+.minus-reset { display:block; margin:.75rem auto 0; }
+.minus-answer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.6rem; margin-top:1rem; }
+.minus-answer label { font-weight:700; }
+.minus-answer input { text-align:right; font-size:1.4rem; }
+@media(max-width:420px) {
+  .minus-row { grid-template-columns:1.5rem repeat(var(--columns), minmax(0, 2.8rem)); }
+}
