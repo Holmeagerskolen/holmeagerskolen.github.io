@@ -17,6 +17,7 @@ let client;
 let user;
 let reached2048 = false;
 let trophyAwarding = false;
+const barbaraTrophyAwards = new Set();
 
 giftButton?.addEventListener('click', () => {
   if (document.body.classList.contains('barbara-theme')) {
@@ -34,6 +35,11 @@ giftButton?.addEventListener('click', () => {
 giftText?.addEventListener('input', () => {
   if (user && giftText.value.trim().toLowerCase() === 'barbara') {
     setBarbaraTheme(true);
+    const unlockingUser = user;
+    void unlockBarbaraTrophy(giftText.value, unlockingUser).catch(error => {
+      if (user === unlockingUser) giftStatus.textContent = 'Trofæet kunne ikke gemmes. Prøv igen.';
+      console.error('Enhjørningetrofæet kunne ikke gemmes.', error);
+    });
   }
 });
 
@@ -60,6 +66,18 @@ window.addEventListener('storage', event => {
     showBarbaraTheme(event.newValue === user.id);
   }
 });
+
+async function unlockBarbaraTrophy(text, unlockingUser) {
+  if (barbaraTrophyAwards.has(unlockingUser)) return;
+  barbaraTrophyAwards.add(unlockingUser);
+  try {
+    const {data, error} = await client.rpc('unlock_barbara_trophy', {p_text: text.trim().toLowerCase()});
+    if (error) throw error;
+    if (data && user === unlockingUser && !giftStatus.textContent) giftStatus.textContent = 'Trofæ optjent: Enhjørning!';
+  } finally {
+    barbaraTrophyAwards.delete(unlockingUser);
+  }
+}
 
 async function save2048Trophy() {
   if (!reached2048 || !client || trophyAwarding) return;

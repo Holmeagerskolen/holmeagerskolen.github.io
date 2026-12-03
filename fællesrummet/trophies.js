@@ -13,11 +13,15 @@ function renderTrophies(trophies) {
   for (const trophy of trophies) {
     const card = document.createElement('article');
     card.className = 'trophy-card ' + (trophy.earned ? 'is-earned' : 'is-locked');
+    if (trophy.code === 'barbara_unicorn') card.classList.add('is-unicorn');
 
     const icon = document.createElement('span');
     icon.className = 'trophy-icon';
     icon.setAttribute('aria-hidden', 'true');
-    const images = {'gangeklar_under_5_min': 'gangetabel-under-5-min.png'};
+    const images = {
+      'gangeklar_under_5_min': 'gangetabel-under-5-min.png',
+      'barbara_unicorn': 'enhjoerning.svg'
+    };
     if (images[trophy.code]) {
       const image = document.createElement('img');
       image.src = 'assets/trophies/' + images[trophy.code];
@@ -37,7 +41,7 @@ function renderTrophies(trophies) {
 
     if (trophy.earned) {
       const game = document.createElement('small');
-      game.textContent = 'Gangeklar';
+      game.textContent = trophy.code === 'barbara_unicorn' ? 'Fællesrummet' : 'Gangeklar';
 
       const description = document.createElement('p');
       description.textContent = trophy.description;
@@ -75,11 +79,15 @@ async function connect() {
     return;
   }
 
-  const {data: trophies, error} = await client.rpc('my_trophies');
+  const [{data: trophies, error}, {data: barbaraTrophies, error: barbaraError}] = await Promise.all([
+    client.rpc('my_trophies'),
+    client.rpc('my_barbara_trophy')
+  ]);
   if (error) throw error;
+  if (barbaraError) throw barbaraError;
 
   content.hidden = false;
-  renderTrophies(trophies.filter(trophy => trophy.game === 'gangeklar'));
+  renderTrophies([...trophies.filter(trophy => trophy.game === 'gangeklar'), ...barbaraTrophies]);
 }
 
 connect().catch(error => {

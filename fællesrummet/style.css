@@ -595,9 +595,12 @@ body.barbara-theme,[data-theme="dark"] body.barbara-theme { color:#64104c; backg
 .trophy-icon img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; }
 .trophy-card.is-locked .trophy-icon { filter:blur(8px) grayscale(1); opacity:.5; }
 .trophy-card.is-earned .trophy-icon { box-shadow:0 0 0 3px #d8b15a, 0 0 30px 8px rgba(232,180,69,.65); }
+.trophy-card.is-unicorn.is-earned .trophy-icon { box-shadow:0 0 0 3px #ff80c8, 0 0 30px 8px #ff80c880; }
 .trophy-state { font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .trophy-card.is-earned .trophy-state { color:#9a6512; }
+.trophy-card.is-unicorn.is-earned .trophy-state { color:#a8006b; }
 [data-theme="dark"] .trophy-card.is-earned .trophy-state { color:#f2d077; }
+[data-theme="dark"] .trophy-card.is-unicorn.is-earned .trophy-state { color:#ff9bd5; }
 
 .number-hunt { max-width:32rem; margin:clamp(1rem,5vw,3rem) auto; padding:0 1rem; }
 .number-hunt h1 { font-size:clamp(3rem,12vw,5.25rem); }

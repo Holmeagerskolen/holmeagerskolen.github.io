@@ -15,6 +15,9 @@ separate Elo ratings for Gangeklar and chess and records rated results.
 Run `supabase/trophies.sql` after `supabase/ratings.sql` to enable the account
 trophy room and its rating milestones.
 
+Run `supabase/barbara_unicorn_trophy.sql` before deploying the unicorn trophy.
+It is stored per account and is absent from the trophy room until unlocked.
+
 ## De 4 regnearter and Barbaras hjørne
 
 The four arithmetic games are available from De 4 regnearter in the main menu
