@@ -20,4 +20,5 @@ the corresponding standard game's records or leaderboard.
 
 Minusspil lays out non-negative subtraction problems up to four digits. Players
 can borrow one place at a time, enter their own numbers or generate a problem,
-and check the answer.
+and check answers entered in aligned place-value columns. Leading positions in
+the subtrahend remain blank.

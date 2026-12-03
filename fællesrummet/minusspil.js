@@ -2,10 +2,11 @@ const problemForm = document.getElementById('problem-form');
 const minuendInput = document.getElementById('minuend');
 const subtrahendInput = document.getElementById('subtrahend');
 const problemStatus = document.getElementById('problem-status');
+const work = document.getElementById('minus-work');
 const calculation = document.getElementById('calculation');
 const borrowStatus = document.getElementById('borrow-status');
 const answerForm = document.getElementById('minus-answer-form');
-const answer = document.getElementById('minus-answer');
+const answerDigits = document.getElementById('answer-digits');
 const answerStatus = document.getElementById('answer-status');
 let problem;
 let digits;
@@ -14,7 +15,7 @@ function renderCalculation(focusIndex) {
   const {minuend, subtrahend} = problem;
   const original = String(minuend).padStart(digits.length, '0');
   const lower = String(subtrahend).padStart(digits.length, ' ');
-  calculation.style.setProperty('--columns', digits.length);
+  work.style.setProperty('--columns', digits.length);
   calculation.setAttribute('aria-label', `${minuend} minus ${subtrahend}`);
 
   const top = document.createElement('div');
@@ -88,6 +89,51 @@ function borrow(index) {
   renderCalculation(index);
 }
 
+function renderAnswerInputs() {
+  answerDigits.replaceChildren(document.createElement('span'));
+  digits.forEach((_, index) => {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.inputMode = 'numeric';
+    input.autocomplete = 'off';
+    input.maxLength = 1;
+    input.className = 'minus-answer-digit';
+    input.setAttribute('aria-label', `Svar i ${placeName(index)}`);
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/[^0-9]/g, '');
+      answerStatus.textContent = '';
+      if (input.value && index < digits.length - 1) {
+        answerDigits.querySelectorAll('input')[index + 1].focus();
+      }
+    });
+    input.addEventListener('keydown', event => {
+      const inputs = answerDigits.querySelectorAll('input');
+      if ((event.key === 'ArrowLeft' || (event.key === 'Backspace' && !input.value)) && index > 0) {
+        event.preventDefault();
+        inputs[index - 1].focus();
+      } else if (event.key === 'ArrowRight' && index < inputs.length - 1) {
+        event.preventDefault();
+        inputs[index + 1].focus();
+      }
+    });
+    input.addEventListener('paste', event => {
+      const text = event.clipboardData.getData('text').trim();
+      if (!/^[0-9]+$/.test(text) || text.length > digits.length) {
+        event.preventDefault();
+        answerStatus.textContent = 'Indsæt et svar med højst ét ciffer pr. kolonne.';
+        return;
+      }
+      event.preventDefault();
+      const inputs = answerDigits.querySelectorAll('input');
+      const padded = text.padStart(inputs.length, ' ');
+      inputs.forEach((field, position) => { field.value = padded[position].trim(); });
+      inputs[inputs.length - 1].focus();
+      answerStatus.textContent = '';
+    });
+    answerDigits.append(input);
+  });
+}
+
 function setProblem(minuend, subtrahend) {
   problem = {minuend, subtrahend};
   digits = [...String(minuend)].map(Number);
@@ -96,8 +142,8 @@ function setProblem(minuend, subtrahend) {
   problemStatus.textContent = '';
   borrowStatus.textContent = '';
   answerStatus.textContent = '';
-  answer.value = '';
   renderCalculation();
+  renderAnswerInputs();
 }
 
 problemForm.addEventListener('submit', event => {
@@ -121,13 +167,20 @@ document.getElementById('random-problem').addEventListener('click', () => {
 });
 
 document.getElementById('reset-borrows').addEventListener('click', () => {
-  setProblem(problem.minuend, problem.subtrahend);
+  digits = [...String(problem.minuend)].map(Number);
+  renderCalculation();
   borrowStatus.textContent = 'Lånene er nulstillet.';
 });
 
 answerForm.addEventListener('submit', event => {
   event.preventDefault();
-  answerStatus.textContent = Number(answer.value) === problem.minuend - problem.subtrahend
+  const values = [...answerDigits.querySelectorAll('input')].map(input => input.value);
+  const firstDigit = values.findIndex(value => value !== '');
+  if (firstDigit < 0 || values.slice(firstDigit).some(value => value === '')) {
+    answerStatus.textContent = 'Skriv dit svar, og udfyld alle kolonner til højre.';
+    return;
+  }
+  answerStatus.textContent = Number(values.slice(firstDigit).join('')) === problem.minuend - problem.subtrahend
     ? 'Rigtigt! Godt regnet.'
     : 'Ikke helt. Prøv igen.';
 });
