@@ -1,5 +1,5 @@
 import {chessPiece} from './chess-pieces.js';
-import {bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v2';
+import {bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v3';
 
 const byId = id => document.getElementById(id);
 const status = byId('chess-status');

@@ -1,4 +1,4 @@
-import {barbaraThemeKey, bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v2';
+import {barbaraThemeKey, bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v3';
 
 const form = document.getElementById('account-form');
 const accountPanel = document.getElementById('account-panel');

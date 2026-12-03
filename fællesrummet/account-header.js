@@ -1,6 +1,36 @@
 export const barbaraThemeKey = 'faellesrummet-barbara-user';
 
+let currentUser;
+
+function renderBarbaraCorner() {
+  const nav = document.querySelector('.top nav');
+  if (!nav) return;
+
+  let active = false;
+  try {
+    active = Boolean(currentUser && localStorage.getItem(barbaraThemeKey) === currentUser.id);
+  } catch (error) {
+    console.error('Barbara-temaet kunne ikke hentes fra browseren.', error);
+  }
+
+  let button = document.getElementById('barbara-corner');
+  if (active && !button) {
+    button = document.createElement('button');
+    button.id = 'barbara-corner';
+    button.type = 'button';
+    button.textContent = 'Barbaras hjørne';
+    nav.append(button);
+  }
+  if (button) button.hidden = !active;
+}
+
+window.addEventListener('storage', event => {
+  if (event.key === barbaraThemeKey) renderBarbaraCorner();
+});
+
 export function renderAccountHeader(user) {
+  currentUser = user;
+  renderBarbaraCorner();
   const session = document.getElementById('account-session');
   const username = document.getElementById('account-user');
   if (!session || !username) return;

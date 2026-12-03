@@ -289,7 +289,7 @@ body.barbara-theme,[data-theme="dark"] body.barbara-theme { color:#64104c; backg
 .barbara-theme .top { color:#64104c; background:linear-gradient(100deg,#ff80c8,#ffd55c,#92f0bf,#83cfff,#d5a4ff,#ff83cf); box-shadow:inset 0 -5px #f50092; }
 .barbara-theme .top nav { border-color:#c63d91; background:#fff1fa; flex-wrap:wrap; justify-content:center; }
 .barbara-theme .top nav a[aria-current],.barbara-theme #barbara-corner { background:#ff8ad0; color:#64104c; }
-.barbara-theme #barbara-corner { padding:.48rem .85rem; border:0; border-radius:999px; font-size:.9rem; font-weight:700; white-space:nowrap; }
+.top nav #barbara-corner { padding:.48rem .85rem; border:0; border-radius:999px; background:#ff8ad0; color:#64104c; font-size:.9rem; font-weight:700; white-space:nowrap; }
 .barbara-theme .top p,.barbara-theme .account-session { color:#64104c; }
 .barbara-theme .christmas-home { display:none; }
 .barbara-theme .math-home h1 { color:#a8006b; }
