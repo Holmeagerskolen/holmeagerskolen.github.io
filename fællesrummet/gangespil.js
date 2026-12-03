@@ -22,6 +22,7 @@ let digitIndex;
 let zerosRemaining;
 let carry;
 let carries;
+let writingFinalUnit;
 let rows;
 let rowInputs;
 let activeInput;
@@ -65,24 +66,26 @@ function renderStep(focus = true) {
     cell.classList.toggle('active', zerosRemaining === 0 && index === problem.second.length - 1 - rowIndex);
   });
   arrow.toggleAttribute('hidden', zerosRemaining > 0);
-  const column = zerosRemaining > 0
+  let column = zerosRemaining > 0
     ? problem.columns - 1 - (rowIndex - zerosRemaining)
     : problem.columns - 1 - rowIndex - (problem.first.length - 1 - digitIndex);
+  const factor = problem.second[problem.second.length - 1 - rowIndex];
+  const total = Number(factor) * Number(problem.first[digitIndex]) + carry;
+  const twoDigitResult = zerosRemaining === 0 && digitIndex === 0 && total >= 10;
+  if (twoDigitResult && !writingFinalUnit) column--;
   activeInput = rowInputs[column];
   activeInput.readOnly = false;
   activeInput.tabIndex = 0;
   activeInput.value = '';
+  activeInput.maxLength = 1;
   activeInput.placeholder = zerosRemaining > 0 ? '0' : '';
-  const factor = problem.second[problem.second.length - 1 - rowIndex];
   if (zerosRemaining > 0) {
-    activeInput.maxLength = 1;
     activeInput.setAttribute('aria-label', 'Skriv forskydningsnul');
     stepStatus.textContent = 'Skriv 0 i det lyse felt, før du ganger videre.';
   } else {
-    const total = Number(factor) * Number(problem.first[digitIndex]) + carry;
-    activeInput.maxLength = digitIndex === 0 && total >= 10 ? 2 : 1;
-    activeInput.setAttribute('aria-label', `Svar på ${factor} gange ${problem.first[digitIndex]}${carry ? ` plus mente ${carry}` : ''}`);
-    stepStatus.textContent = `Gang ${factor} med ${problem.first[digitIndex]}${carry ? `, og læg mente ${carry} til` : ''}. ${digitIndex === 0 ? 'Skriv hele resultatet.' : 'Skriv ener-cifret.'}`;
+    const place = twoDigitResult && !writingFinalUnit ? 'tiercifret' : 'enercifret';
+    activeInput.setAttribute('aria-label', `Skriv ${place} for ${factor} gange ${problem.first[digitIndex]}${carry ? ` plus mente ${carry}` : ''}`);
+    stepStatus.textContent = `Gang ${factor} med ${problem.first[digitIndex]}${carry ? `, og læg mente ${carry} til` : ''}. Skriv ${place}.`;
   }
   drawArrow();
   if (focus) activeInput.focus();
@@ -98,6 +101,7 @@ function renderRows() {
       input.type = 'text';
       input.inputMode = 'numeric';
       input.autocomplete = 'off';
+      input.maxLength = 1;
       input.className = 'multiplication-cell';
       input.readOnly = true;
       input.tabIndex = -1;
@@ -117,6 +121,7 @@ function startRow(focus) {
   zerosRemaining = rowIndex;
   carry = 0;
   carries = Array(problem.first.length).fill(0);
+  writingFinalUnit = false;
   renderStep(focus);
 }
 
@@ -124,22 +129,20 @@ function handleStep(input) {
   if (input !== activeInput || input.readOnly) return;
   const factor = Number(problem.second[problem.second.length - 1 - rowIndex]);
   const total = factor * Number(problem.first[digitIndex]) + carry;
-  const expected = zerosRemaining > 0 ? '0' : String(digitIndex === 0 ? total : total % 10);
+  const twoDigitResult = zerosRemaining === 0 && digitIndex === 0 && total >= 10;
+  const expected = zerosRemaining > 0 ? '0'
+    : String(twoDigitResult && !writingFinalUnit ? Math.floor(total / 10) : total % 10);
   if (!input.value) {
     input.removeAttribute('aria-invalid');
     renderStep(false);
     return;
   }
-  if (!expected.startsWith(input.value)) {
+  if (input.value !== expected) {
     input.setAttribute('aria-invalid', 'true');
     stepStatus.textContent = 'Det passer ikke helt. Ret tallet og prøv igen.';
     return;
   }
   input.removeAttribute('aria-invalid');
-  if (input.value !== expected) {
-    stepStatus.textContent = 'Fortsæt med at skrive hele resultatet.';
-    return;
-  }
   input.readOnly = true;
   input.tabIndex = -1;
   input.placeholder = '';
@@ -150,11 +153,10 @@ function handleStep(input) {
     return;
   }
   if (digitIndex === 0) {
-    if (expected.length === 2) {
-      const column = rowInputs.indexOf(input);
-      rowInputs[column - 1].value = expected[0];
-      rowInputs[column - 1].classList.add('completed');
-      input.value = expected[1];
+    if (twoDigitResult && !writingFinalUnit) {
+      writingFinalUnit = true;
+      renderStep();
+      return;
     }
     rowIndex++;
     if (rowIndex < problem.second.length) startRow(true);
@@ -172,42 +174,41 @@ function showTotal() {
   arrow.setAttribute('hidden', '');
   [...firstDigits.children, ...secondDigits.children].forEach(cell => cell.classList.remove('active'));
   firstDigits.querySelectorAll('.multiplication-carry').forEach(mark => { mark.textContent = ''; });
-  additionCarries.querySelectorAll('button').forEach(button => { button.disabled = false; });
   totalDigits.querySelectorAll('input').forEach(input => {
     input.readOnly = false;
     input.tabIndex = 0;
   });
   checkAnswer.disabled = false;
-  stepStatus.textContent = 'Læg delrækkerne sammen, og skriv svaret under stregen. Klik over delrækkerne for at sætte menter.';
-  const firstColumn = problem.columns - String(Number(problem.first) * Number(problem.second)).length;
-  totalDigits.querySelectorAll('input')[firstColumn].focus();
+  stepStatus.textContent = 'Læg delrækkerne sammen, og skriv svaret fra højre mod venstre. Menterne vises automatisk.';
+  totalDigits.querySelectorAll('input')[problem.columns - 1].focus();
 }
 
 function renderAdditionCarries() {
   additionCarries.replaceChildren();
   for (let index = 0; index < problem.columns; index++) {
-    if (index === problem.columns - 1) {
-      additionCarries.append(document.createElement('span'));
-      continue;
-    }
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'addition-carry';
-    button.textContent = '+';
-    button.disabled = true;
-    button.setAttribute('aria-label', `Mente i kolonne ${index + 1} fra venstre`);
-    button.setAttribute('aria-pressed', 'false');
-    let value = 0;
-    button.addEventListener('click', () => {
-      value = (value + 1) % (Math.max(1, problem.second.length - 1) + 1);
-      button.setAttribute('aria-pressed', String(value > 0));
-      button.textContent = value || '+';
-      additionCarryStatus.textContent = value
-        ? `Mente ${value} i kolonne ${index + 1} fra venstre.`
-        : `Mente fjernet fra kolonne ${index + 1} fra venstre.`;
-    });
-    additionCarries.append(button);
+    const mark = document.createElement('span');
+    mark.className = 'addition-carry';
+    mark.setAttribute('aria-hidden', 'true');
+    additionCarries.append(mark);
   }
+}
+
+function updateAdditionCarries() {
+  const values = [...totalDigits.querySelectorAll('input')].map(input => input.value);
+  const marks = Array(problem.columns).fill(0);
+  let additionCarry = 0;
+  for (let index = problem.columns - 1; index >= 0; index--) {
+    if (!values[index]) break;
+    const sum = rows.reduce((total, row) => total + Number(row[index].value || 0), additionCarry);
+    additionCarry = Math.floor(sum / 10);
+    if (index > 0) marks[index - 1] = additionCarry;
+  }
+  [...additionCarries.children].forEach((mark, index) => {
+    mark.textContent = marks[index] || '';
+  });
+  additionCarryStatus.textContent = marks
+    .map((value, index) => value ? `Mente ${value} i kolonne ${index + 1} fra venstre.` : '')
+    .filter(Boolean).join(' ');
 }
 
 function renderTotalInputs() {
@@ -225,7 +226,8 @@ function renderTotalInputs() {
     input.addEventListener('input', () => {
       input.value = input.value.replace(/[^0-9]/g, '');
       answerStatus.textContent = '';
-      if (input.value && index < problem.columns - 1) totalDigits.querySelectorAll('input')[index + 1].focus();
+      updateAdditionCarries();
+      if (input.value && index > 0) totalDigits.querySelectorAll('input')[index - 1].focus();
     });
     input.addEventListener('keydown', event => {
       const inputs = totalDigits.querySelectorAll('input');

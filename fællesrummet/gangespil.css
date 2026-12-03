@@ -23,8 +23,7 @@
 .multiplication-table { width:min(100%, var(--table-width)); margin:1rem auto 0; font-variant-numeric:tabular-nums; }
 .multiplication-row { display:grid; grid-template-columns:repeat(var(--columns), minmax(0, 1fr)); gap:.12rem; }
 .addition-label { margin:0 0 .4rem; font-size:.85rem; line-height:1.3; }
-.minus-card button.addition-carry { width:100%; height:1.7rem; padding:0; border:1px solid #ec83c4; border-radius:.3rem; background:#ffe0f2; color:#ad0873; font-size:1rem; line-height:1; }
-.minus-card button.addition-carry:disabled { opacity:.45; cursor:default; }
+.addition-carry { display:grid; place-items:center; height:1.7rem; color:#ad0873; font-size:1rem; font-weight:800; line-height:1; }
 #addition-carries { margin-bottom:.3rem; }
 .multiplication-row + .multiplication-row { margin-top:.3rem; }
 .multiplication-total { margin-top:.4rem; padding-top:.4rem; border-top:3px solid #a8006b; }
