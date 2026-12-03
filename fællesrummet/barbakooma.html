@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="style.css?v=barbara-v3">
   <link rel="stylesheet" href="kakooma.css">
   <link rel="stylesheet" href="barbara.css?v=1">
-  <script src="kakooma.js?v=barbakooma-v1" defer></script>
+  <script src="kakooma.js?v=barbakooma-v2" defer></script>
   <script type="module" src="account.js?v=barbara-v4"></script>
 </head>
 <body class="barbara-theme" data-barbara-page="true" data-variant="barbakooma">
@@ -38,11 +38,11 @@
         </div>
       </fieldset>
       <p id="kakooma-instructions">Find det tal, du får ved at lægge to andre tal på spillefeltet sammen.</p>
-      <p id="kakooma-rules">Du har 10 sekunder pr. opgave. Fem fejl afslutter spillet. Udløbet tid tæller også som en fejl. Tallene bliver ved med at være små.</p>
+      <p id="kakooma-rules">Du har 20 sekunder pr. opgave. Fem fejl afslutter spillet. Udløbet tid tæller også som en fejl. Tallene bliver ved med at være små.</p>
       <p class="kakooma-score">Point <strong id="kakooma-score">0</strong></p>
       <div id="kakooma-round" hidden>
         <div class="hunt-progress"><span id="kakooma-seconds"></span><span id="kakooma-errors"></span></div>
-        <progress id="kakooma-time" max="10" value="10" aria-label="Sekunder tilbage"></progress>
+        <progress id="kakooma-time" max="20" value="20" aria-label="Sekunder tilbage"></progress>
         <div id="kakooma-board" role="group" aria-label="Femkant med fem tal">
           <button type="button"><span></span></button><button type="button"><span></span></button><button type="button"><span></span></button><button type="button"><span></span></button><button type="button"><span></span></button>
           <button type="button" hidden><span></span></button><button type="button" hidden><span></span></button><button type="button" hidden><span></span></button><button type="button" hidden><span></span></button>
