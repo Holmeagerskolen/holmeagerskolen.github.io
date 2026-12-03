@@ -38,7 +38,6 @@
         <label>Første tal <input id="first-number" type="text" inputmode="numeric" maxlength="4" required></label>
         <label>Gang med <input id="second-number" type="text" inputmode="numeric" maxlength="4" required></label>
         <button type="submit">Stil op</button>
-        <button type="button" id="random-problem">Ny opgave</button>
       </form>
       <p id="problem-status" role="status" aria-live="polite"></p>
       <div id="expression" class="multiplication-expression" role="group">
@@ -58,7 +57,7 @@
           <div id="total-digits" class="multiplication-row multiplication-total"></div>
         </form>
       </div>
-      <div class="minus-answer"><button id="check-answer" type="submit" form="multiplication-answer-form" disabled>Tjek svar</button></div>
+      <div class="minus-answer"><button id="check-answer" type="submit" form="multiplication-answer-form" disabled>Tjek svar</button><button type="button" id="random-problem">Ny opgave</button></div>
       <p id="addition-carry-status" class="sr-only" role="status" aria-live="polite"></p>
       <p id="answer-status" role="status" aria-live="polite"></p>
       <button type="button" id="reset-problem" class="minus-reset">Start opgaven forfra</button>

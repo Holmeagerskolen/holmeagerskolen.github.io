@@ -37,7 +37,6 @@
         <label>Første tal <input id="minuend" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required></label>
         <label>Minus <input id="subtrahend" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required></label>
         <button type="submit">Stil op</button>
-        <button type="button" id="random-problem">Ny opgave</button>
       </form>
       <p id="problem-status" role="status" aria-live="polite"></p>
       <div id="minus-work" class="minus-work">
@@ -46,7 +45,7 @@
           <div id="answer-digits" class="minus-row"></div>
         </form>
       </div>
-      <div class="minus-answer"><button type="submit" form="minus-answer-form">Tjek svar</button></div>
+      <div class="minus-answer"><button type="submit" form="minus-answer-form">Tjek svar</button><button type="button" id="random-problem">Ny opgave</button></div>
       <p id="answer-status" role="status" aria-live="polite"></p>
       <p id="borrow-status" role="status" aria-live="polite"></p>
       <button type="button" id="reset-borrows" class="minus-reset">Nulstil lån</button>

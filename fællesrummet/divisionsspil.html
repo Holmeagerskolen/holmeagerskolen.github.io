@@ -41,7 +41,6 @@
         <label>Tal der skal deles <input id="dividend" type="text" inputmode="numeric" maxlength="4" required></label>
         <label>Divider med <input id="divisor" type="text" inputmode="numeric" maxlength="2" required></label>
         <button type="submit">Stil op</button>
-        <button type="button" id="random-problem">Ny opgave</button>
       </form>
       <p id="problem-status" role="status" aria-live="polite"></p>
       <div class="division-work">
@@ -53,7 +52,7 @@
         <input id="division-answer" class="division-answer" type="text" inputmode="numeric" autocomplete="off" aria-describedby="answer-help answer-status">
       </div>
       <p id="answer-status" role="status" aria-live="polite"></p>
-      <button type="button" id="reset-answer" class="minus-reset">Nulstil svar</button>
+      <div class="minus-answer"><button type="button" id="reset-answer">Nulstil svar</button><button type="button" id="random-problem">Ny opgave</button></div>
     </section>
   </main>
 </body>

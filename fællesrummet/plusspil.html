@@ -38,7 +38,6 @@
         <label>Første tal <input id="first-number" type="text" inputmode="decimal" maxlength="7" required></label>
         <label>Plus <input id="second-number" type="text" inputmode="decimal" maxlength="7" required></label>
         <button type="submit">Stil op</button>
-        <button type="button" id="random-problem">Ny opgave</button>
       </form>
       <p id="problem-status" role="status" aria-live="polite"></p>
       <div id="plus-work" class="minus-work">
@@ -47,7 +46,7 @@
           <div id="answer-digits" class="minus-row plus-row"></div>
         </form>
       </div>
-      <div class="minus-answer"><button type="submit" form="plus-answer-form">Tjek svar</button></div>
+      <div class="minus-answer"><button type="submit" form="plus-answer-form">Tjek svar</button><button type="button" id="random-problem">Ny opgave</button></div>
       <p id="answer-status" role="status" aria-live="polite"></p>
       <p id="carry-status" role="status" aria-live="polite"></p>
       <button type="button" id="reset-carries" class="minus-reset">Nulstil menter</button>
