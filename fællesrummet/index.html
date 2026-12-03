@@ -7,6 +7,7 @@
   <title>Fællesrummet · Holmeagerskolen</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css?v=regnearter-v1">
+  <link rel="stylesheet" href="faellesrummet-home.css?v=9">
   <script>
     if (location.hash === '#spil' || location.hash === '#statistik') {
       location.replace('gangeklar.html' + location.hash);
@@ -15,6 +16,31 @@
   <script type="module" src="account.js?v=barbara-v4"></script>
 </head>
 <body>
+  <div class="room-scene" aria-hidden="true">
+    <div class="room-art">
+      <svg class="room-fire" viewBox="0 0 160 110" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <g class="flame flame-left">
+          <path fill="#a93816" d="M25 98V72H31V62H37V46H44V60H50V71H58V98Z"/>
+          <path fill="#e6761b" d="M33 98V76H39V67H45V76H51V98Z"/>
+          <path fill="#ffd46a" d="M40 98V83H46V98Z"/>
+        </g>
+        <g class="flame flame-center">
+          <path fill="#b53a12" d="M48 99V76H54V59H60V48H66V34H72V20H79V33H85V45H91V57H98V70H104V99Z"/>
+          <path fill="#ef7d1b" d="M59 99V77H65V65H71V52H77V41H83V57H89V70H96V99Z"/>
+          <path fill="#ffd35b" d="M68 99V82H74V70H80V61H85V75H91V99Z"/>
+          <path fill="#fff0a1" d="M76 99V82H82V76H86V99Z"/>
+        </g>
+        <g class="flame flame-right">
+          <path fill="#a93816" d="M100 98V73H106V61H112V45H118V59H124V72H130V98Z"/>
+          <path fill="#e6761b" d="M108 98V78H114V67H120V79H125V98Z"/>
+          <path fill="#ffd46a" d="M114 98V84H120V98Z"/>
+        </g>
+        <path fill="#412419" d="M25 98H135V105H25Z"/>
+        <path fill="#754027" d="M34 94H74V99H34ZM86 95H128V100H86Z"/>
+        <path fill="#a4592a" d="M49 94H64V96H49ZM103 95H119V97H103Z"/>
+      </svg>
+    </div>
+  </div>
   <header class="top">
     <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
     <nav aria-label="Hovedmenu"><a href="index.html" aria-current="page">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="regnearter.html">De 4 regnearter</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a><a id="barbara-corner" href="barbaras-hjoerne.html" hidden>Barbaras hjørne</a></nav>
@@ -43,23 +69,28 @@
     <div id="barbara-unicorn" class="barbara-unicorn" hidden>
       <img src="assets/barbara-unicorn.png" alt="Pixelkunst af en enhjørning, der brækker en regnbue op">
     </div>
-    <h1>Velkommen til <em>Fællesrummet</em></h1>
-    <p>Spil, lær og dyst sammen på Holmeagerskolen.</p>
-    <div id="gift-field" class="gift-field" hidden>
-      <label for="gift-text">Skriv her</label>
-      <input id="gift-text" type="text">
+    <div class="home-content">
+      <div class="home-welcome">
+        <h1>Velkommen til <em>Fællesrummet</em></h1>
+        <p>Spil, lær og dyst sammen på Holmeagerskolen.</p>
+        <a class="account-jump" href="#account-panel">Log ind eller opret konto ↓</a>
+      </div>
+      <div id="gift-field" class="gift-field" hidden>
+        <label for="gift-text">Skriv her</label>
+        <input id="gift-text" type="text">
+      </div>
+      <p id="gift-status" role="status"></p>
+      <section id="account-panel" class="account" aria-labelledby="account-title">
+        <h2 id="account-title">Spillerkonto</h2>
+        <form id="account-form" method="post">
+          <label>Brugernavn <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_\-]{3,30}" autocomplete="username"></label>
+          <label>Adgangskode <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+          <p>Husk dit brugernavn og din adgangskode. Glemmer du dem, kan du miste adgangen til din konto og dine resultater. Kontoen kan ikke gendannes via e-mail.</p>
+          <div><button name="action" value="login">Log ind</button> <button name="action" value="register">Opret konto</button></div>
+        </form>
+        <p id="account-status" role="status"></p>
+      </section>
     </div>
-    <p id="gift-status" role="status"></p>
-    <section id="account-panel" class="account" aria-labelledby="account-title">
-      <h2 id="account-title">Spillerkonto</h2>
-      <form id="account-form" method="post">
-        <label>Brugernavn <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_\-]{3,30}" autocomplete="username"></label>
-        <label>Adgangskode <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
-        <p>Husk dit brugernavn og din adgangskode. Glemmer du dem, kan du miste adgangen til din konto og dine resultater. Kontoen kan ikke gendannes via e-mail.</p>
-        <div><button name="action" value="login">Log ind</button> <button name="action" value="register">Opret konto</button></div>
-      </form>
-      <p id="account-status" role="status"></p>
-    </section>
   </main>
 </body>
 </html>

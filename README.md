@@ -1,5 +1,9 @@
 # holmeagerskolen.github.io
 
+The Fællesrummet home page uses original pixel-art rooms for desktop and mobile,
+with Santa and a CSS-animated fireplace. The fire stays still when reduced
+motion is requested, and Barbara's theme retains its own appearance.
+
 ## Ratings in Fællesrummet
 
 Before deploying the rating-enabled game files, run `supabase/ratings.sql` in
