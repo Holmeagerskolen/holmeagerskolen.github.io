@@ -28,3 +28,7 @@ Plusspil uses the same aligned columns for addition, including numbers with up
 to four integer digits and two decimal places. Players can toggle carry marks,
 enter their own numbers or generate whole-number problems, and check their
 answers. Decimal answers fill every displayed decimal place.
+
+Divisionsspil accepts exact division problems with a dividend from 0 to 9999
+and a divisor from 1 to 99. It checks each quotient digit as it is entered,
+including leading zeroes, and shows nonzero remainders above the next digit.
