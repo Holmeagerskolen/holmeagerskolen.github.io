@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#123d32">
   <title>Fællesrummet · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=trophy-room-v1">
+  <link rel="stylesheet" href="style.css?v=gift-field-v1">
   <script>
     if (location.hash === '#spil' || location.hash === '#statistik') {
       location.replace('gangeklar.html' + location.hash);
     }
   </script>
-  <script type="module" src="account.js?v=trophy-room-v1"></script>
+  <script type="module" src="account.js?v=gift-field-v1"></script>
 </head>
 <body>
   <header class="top">
@@ -33,14 +33,19 @@
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
   </header>
-  <div class="christmas-decor" aria-hidden="true">
-    <span class="christmas-left">🎄</span>
-    <span class="christmas-right">🎁</span>
+  <div class="christmas-decor home-christmas-decor">
+    <span class="christmas-left" aria-hidden="true">🎄</span>
+    <span id="gift-decoration" class="christmas-right" aria-hidden="true">🎁</span>
+    <button id="gift-button" class="christmas-right" type="button" aria-label="Åbn skrivefelt" aria-expanded="false" aria-controls="gift-field" hidden>🎁</button>
   </div>
   <main class="math-home">
     <div class="christmas-home" aria-hidden="true">🎁 🎄 🎁</div>
     <h1>Velkommen til <em>Fællesrummet</em></h1>
     <p>Spil, lær og dyst sammen på Holmeagerskolen.</p>
+    <div id="gift-field" class="gift-field" hidden>
+      <label for="gift-text">Skriv her</label>
+      <input id="gift-text" type="text">
+    </div>
     <section id="account-panel" class="account" aria-labelledby="account-title">
       <h2 id="account-title">Spillerkonto</h2>
       <form id="account-form" method="post">

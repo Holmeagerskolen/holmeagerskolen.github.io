@@ -257,12 +257,17 @@ h1 em { color:var(--berry); }
 .christmas-lights span:nth-child(3n + 2) { color:#9ce3b9; }
 .christmas-decor { position:fixed; inset:0; pointer-events:none; }
 .christmas-decor span { position:absolute; bottom:.5rem; font-size:clamp(2rem,7vw,5.5rem); }
+.home-christmas-decor button { position:absolute; bottom:.5rem; padding:0; border:0; background:transparent; font-size:clamp(2rem,7vw,5.5rem); line-height:1; pointer-events:auto; }
 .christmas-left { left:1rem; transform:rotate(-9deg); }
 .christmas-right { right:1rem; transform:rotate(10deg); }
 .math-home { gap:.85rem; align-content:center; }
 .christmas-home { font-size:clamp(2rem,7vw,4.75rem); line-height:1.15; }
+.gift-field { display:grid; gap:.4rem; width:min(100%,26rem); text-align:left; }
+.gift-field input { width:100%; padding:.65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--white); color:var(--ink); }
 @media(max-width:1100px) {
   .christmas-decor { display:none; }
+  .home-christmas-decor { display:block; }
+  .home-christmas-decor .christmas-left { display:none; }
 }
 
 .top { flex-wrap:wrap; }

@@ -6,10 +6,20 @@ const accountStatus = document.getElementById('account-status');
 const leaderboardStatus = document.getElementById('leaderboard-status');
 const leaderboard = document.getElementById('leaderboard-list');
 const trophyAwardStatus = document.getElementById('trophy-award-status');
+const giftButton = document.getElementById('gift-button');
+const giftDecoration = document.getElementById('gift-decoration');
+const giftField = document.getElementById('gift-field');
+const giftText = document.getElementById('gift-text');
 let client;
 let user;
 let reached2048 = false;
 let trophyAwarding = false;
+
+giftButton?.addEventListener('click', () => {
+  giftField.hidden = !giftField.hidden;
+  giftButton.setAttribute('aria-expanded', String(!giftField.hidden));
+  if (!giftField.hidden) giftText.focus();
+});
 
 async function save2048Trophy() {
   if (!reached2048 || !client || trophyAwarding) return;
@@ -53,6 +63,15 @@ async function connect() {
 
   function showAccount() {
     if (accountPanel) accountPanel.hidden = Boolean(user);
+    if (giftButton) {
+      giftButton.hidden = !user;
+      giftDecoration.hidden = Boolean(user);
+      if (!user) {
+        giftField.hidden = true;
+        giftText.value = '';
+        giftButton.setAttribute('aria-expanded', 'false');
+      }
+    }
     renderAccountHeader(user);
     const logoutStatus = document.getElementById('logout-status');
     if (logoutStatus) logoutStatus.textContent = '';
