@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff80c8">
+  <title>Plusspil · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=barbara-v3">
+  <link rel="stylesheet" href="barbara.css?v=1">
+  <link rel="stylesheet" href="minusspil.css?v=2">
+  <link rel="stylesheet" href="plusspil.css?v=1">
+  <script src="plusspil.js?v=1" defer></script>
+  <script type="module" src="account.js?v=barbara-v4"></script>
+</head>
+<body class="barbara-theme" data-barbara-page="true">
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a></nav>
+    <div class="top-actions">
+      <div id="account-session" class="account-session" hidden><span id="account-user"></span><a class="account-trophies" href="trofaerum.html">🏆 Trofærummet</a><button id="account-logout" type="button">Log ud</button><span id="logout-status" role="status"></span></div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+  </header>
+  <main class="minus-page">
+    <a href="barbaras-hjoerne.html">← Barbaras hjørne</a>
+    <h1>Plusspil</h1>
+    <p>Stil et plusstykke op, og klik øverst i en kolonne for at tilføje eller fjerne en mente. Skriv ét ciffer i hvert svarfelt under stregen. Du kan også bruge kommatal med op til to decimaler.</p>
+    <section class="minus-card" aria-label="Plusspil">
+      <form id="problem-form" class="minus-setup" novalidate>
+        <label>Første tal <input id="first-number" type="text" inputmode="decimal" maxlength="7" value="886" required></label>
+        <label>Plus <input id="second-number" type="text" inputmode="decimal" maxlength="7" value="399" required></label>
+        <button type="submit">Stil op</button>
+        <button type="button" id="random-problem">Ny opgave</button>
+      </form>
+      <p id="problem-status" role="status" aria-live="polite"></p>
+      <div id="plus-work" class="minus-work">
+        <div id="calculation" class="minus-calculation" role="group" aria-label="Plusstykket"></div>
+        <form id="plus-answer-form" aria-label="Skriv svaret i kolonnerne">
+          <div id="answer-digits" class="minus-row plus-row"></div>
+        </form>
+      </div>
+      <div class="minus-answer"><button type="submit" form="plus-answer-form">Tjek svar</button></div>
+      <p id="answer-status" role="status" aria-live="polite"></p>
+      <p id="carry-status" role="status" aria-live="polite"></p>
+      <button type="button" id="reset-carries" class="minus-reset">Nulstil menter</button>
+    </section>
+  </main>
+</body>
+</html>

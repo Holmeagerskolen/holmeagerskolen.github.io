@@ -22,3 +22,8 @@ Minusspil lays out non-negative subtraction problems up to four digits. Players
 can borrow one place at a time, enter their own numbers or generate a problem,
 and check answers entered in aligned place-value columns. Leading positions in
 the subtrahend remain blank.
+
+Plusspil uses the same aligned columns for addition, including numbers with up
+to four integer digits and two decimal places. Players can toggle carry marks,
+enter their own numbers or generate whole-number problems, and check their
+answers. Decimal answers fill every displayed decimal place.
