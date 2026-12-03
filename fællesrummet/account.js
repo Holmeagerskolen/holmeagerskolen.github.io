@@ -1,4 +1,4 @@
-import {bindAccountLogout, renderAccountHeader} from './account-header.js';
+import {barbaraThemeKey, bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v2';
 
 const form = document.getElementById('account-form');
 const accountPanel = document.getElementById('account-panel');
@@ -12,12 +12,20 @@ const giftField = document.getElementById('gift-field');
 const giftText = document.getElementById('gift-text');
 const barbaraCorner = document.getElementById('barbara-corner');
 const barbaraUnicorn = document.getElementById('barbara-unicorn');
+const giftStatus = document.getElementById('gift-status');
 let client;
 let user;
 let reached2048 = false;
 let trophyAwarding = false;
 
 giftButton?.addEventListener('click', () => {
+  if (document.body.classList.contains('barbara-theme')) {
+    setBarbaraTheme(false);
+    giftField.hidden = true;
+    giftText.value = '';
+    giftButton.setAttribute('aria-expanded', 'false');
+    return;
+  }
   giftField.hidden = !giftField.hidden;
   giftButton.setAttribute('aria-expanded', String(!giftField.hidden));
   if (!giftField.hidden) giftText.focus();
@@ -25,9 +33,31 @@ giftButton?.addEventListener('click', () => {
 
 giftText?.addEventListener('input', () => {
   if (user && giftText.value.trim().toLowerCase() === 'barbara') {
-    document.body.classList.add('barbara-theme');
-    barbaraCorner.hidden = false;
-    barbaraUnicorn.hidden = false;
+    setBarbaraTheme(true);
+  }
+});
+
+function showBarbaraTheme(active) {
+  document.body.classList.toggle('barbara-theme', active);
+  barbaraCorner.hidden = !active;
+  barbaraUnicorn.hidden = !active;
+}
+
+function setBarbaraTheme(active) {
+  showBarbaraTheme(active);
+  try {
+    if (active) localStorage.setItem(barbaraThemeKey, user.id);
+    else localStorage.removeItem(barbaraThemeKey);
+    giftStatus.textContent = '';
+  } catch (error) {
+    giftStatus.textContent = 'Temaet kunne ikke gemmes i browseren.';
+    console.error('Barbara-temaet kunne ikke gemmes i browseren.', error);
+  }
+}
+
+window.addEventListener('storage', event => {
+  if (giftButton && event.key === barbaraThemeKey && user) {
+    showBarbaraTheme(event.newValue === user.id);
   }
 });
 
@@ -76,13 +106,19 @@ async function connect() {
     if (giftButton) {
       giftButton.hidden = !user;
       giftDecoration.hidden = Boolean(user);
-      if (!user) {
+      if (user) {
+        try {
+          showBarbaraTheme(localStorage.getItem(barbaraThemeKey) === user.id);
+        } catch (error) {
+          giftStatus.textContent = 'Temaet kunne ikke hentes fra browseren.';
+          console.error('Barbara-temaet kunne ikke hentes fra browseren.', error);
+        }
+      } else {
         giftField.hidden = true;
         giftText.value = '';
         giftButton.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('barbara-theme');
-        barbaraCorner.hidden = true;
-        barbaraUnicorn.hidden = true;
+        giftStatus.textContent = '';
+        showBarbaraTheme(false);
       }
     }
     renderAccountHeader(user);

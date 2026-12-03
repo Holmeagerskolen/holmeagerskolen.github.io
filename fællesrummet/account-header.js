@@ -1,3 +1,5 @@
+export const barbaraThemeKey = 'faellesrummet-barbara-user';
+
 export function renderAccountHeader(user) {
   const session = document.getElementById('account-session');
   const username = document.getElementById('account-user');
@@ -19,6 +21,11 @@ export function bindAccountLogout(client, onSignOut) {
     if (error) {
       if (status) status.textContent = 'Kunne ikke logge ud. Prøv igen.';
       return;
+    }
+    try {
+      localStorage.removeItem(barbaraThemeKey);
+    } catch (error) {
+      console.error('Barbara-temaet kunne ikke fjernes fra browserens lager.', error);
     }
     onSignOut();
   });
