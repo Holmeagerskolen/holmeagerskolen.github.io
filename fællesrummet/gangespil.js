@@ -179,7 +179,7 @@ function showTotal() {
     input.tabIndex = 0;
   });
   checkAnswer.disabled = false;
-  stepStatus.textContent = 'Læg delrækkerne sammen, og skriv svaret fra højre mod venstre. Menterne vises automatisk.';
+  stepStatus.textContent = 'Læg delrækkerne sammen, og skriv svaret fra højre mod venstre.';
   totalDigits.querySelectorAll('input')[problem.columns - 1].focus();
 }
 
