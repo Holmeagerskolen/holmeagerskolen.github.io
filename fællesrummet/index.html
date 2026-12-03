@@ -6,18 +6,18 @@
   <meta name="theme-color" content="#123d32">
   <title>Fællesrummet · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=gift-field-v1">
+  <link rel="stylesheet" href="style.css?v=barbara-v1">
   <script>
     if (location.hash === '#spil' || location.hash === '#statistik') {
       location.replace('gangeklar.html' + location.hash);
     }
   </script>
-  <script type="module" src="account.js?v=gift-field-v1"></script>
+  <script type="module" src="account.js?v=barbara-v1"></script>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
-    <nav aria-label="Hovedmenu"><a href="index.html" aria-current="page">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a></nav>
+    <nav aria-label="Hovedmenu"><a href="index.html" aria-current="page">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a><button id="barbara-corner" type="button" hidden>Barbaras hjørne</button></nav>
     <div class="top-actions">
       <p>Holmeagerskolen</p>
       <div id="account-session" class="account-session" hidden>
@@ -40,6 +40,7 @@
   </div>
   <main class="math-home">
     <div class="christmas-home" aria-hidden="true">🎁 🎄 🎁</div>
+    <img id="barbara-unicorn" class="barbara-unicorn" src="assets/barbara-unicorn.png" alt="Pixelkunst af en enhjørning, der brækker en regnbue op" hidden>
     <h1>Velkommen til <em>Fællesrummet</em></h1>
     <p>Spil, lær og dyst sammen på Holmeagerskolen.</p>
     <div id="gift-field" class="gift-field" hidden>

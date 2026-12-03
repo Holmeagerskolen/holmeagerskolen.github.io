@@ -10,6 +10,8 @@ const giftButton = document.getElementById('gift-button');
 const giftDecoration = document.getElementById('gift-decoration');
 const giftField = document.getElementById('gift-field');
 const giftText = document.getElementById('gift-text');
+const barbaraCorner = document.getElementById('barbara-corner');
+const barbaraUnicorn = document.getElementById('barbara-unicorn');
 let client;
 let user;
 let reached2048 = false;
@@ -19,6 +21,14 @@ giftButton?.addEventListener('click', () => {
   giftField.hidden = !giftField.hidden;
   giftButton.setAttribute('aria-expanded', String(!giftField.hidden));
   if (!giftField.hidden) giftText.focus();
+});
+
+giftText?.addEventListener('input', () => {
+  if (user && giftText.value.trim().toLowerCase() === 'barbara') {
+    document.body.classList.add('barbara-theme');
+    barbaraCorner.hidden = false;
+    barbaraUnicorn.hidden = false;
+  }
 });
 
 async function save2048Trophy() {
@@ -70,6 +80,9 @@ async function connect() {
         giftField.hidden = true;
         giftText.value = '';
         giftButton.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('barbara-theme');
+        barbaraCorner.hidden = true;
+        barbaraUnicorn.hidden = true;
       }
     }
     renderAccountHeader(user);
