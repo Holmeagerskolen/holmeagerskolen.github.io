@@ -11,7 +11,11 @@ separate Elo ratings for Gangeklar and chess and records rated results.
 Run `supabase/trophies.sql` after `supabase/ratings.sql` to enable the account
 trophy room and its rating milestones.
 
-## Barbaras hjørne
+## De 4 regnearter and Barbaras hjørne
+
+The four arithmetic games are available from De 4 regnearter in the main menu
+with the standard Fællesrummet appearance, and also from Barbaras hjørne with
+its pink theme. Both entrances use the same games.
 
 Barbakooma starts with small numbers, increases its number ranges after 10
 correct answers and every 20 thereafter, and caps all displayed numbers at 99. It keeps separate
@@ -20,18 +24,20 @@ through the chosen number, with its own local statistics. Neither game changes
 the corresponding standard game's records or leaderboard.
 
 Minusspil lays out non-negative subtraction problems up to four digits. Players
-can borrow one place at a time, enter their own numbers or generate a problem,
+can borrow one place at a time and click again to undo a loan, enter their own numbers or generate a problem,
 and check answers entered in aligned place-value columns. Leading positions in
 the subtrahend remain blank.
 
 Plusspil uses the same aligned columns for addition, including numbers with up
 to four integer digits and two decimal places. Players can toggle carry marks,
 enter their own numbers or generate whole-number problems, and check their
-answers. Decimal answers fill every displayed decimal place.
+answers. In both plus and minus, answer entry starts in the rightmost column
+and moves left. Decimal answers fill every displayed decimal place.
 
 Divisionsspil accepts exact division problems with a dividend from 0 to 9999
 and a divisor from 1 to 99. It checks each quotient digit as it is entered,
-including leading zeroes, and shows nonzero remainders above the next digit.
+including leading zeroes, and shows nonzero remainders above the next digit. The
+answer field fits all digits in the current problem.
 
 Gangespil orders the larger factor first and guides players through partial
 products, carry marks and place-value zeroes before they enter the final sum.

@@ -62,6 +62,7 @@ function setProblem(dividend, divisor) {
   divisionDivisor.textContent = divisor;
   answerInput.value = '';
   answerInput.maxLength = problem.digits.length;
+  answerInput.style.setProperty('--answer-digits', `${problem.digits.length}ch`);
   answerInput.setAttribute('aria-label', `Svar på ${dividend} divideret med ${divisor}, ét ciffer ad gangen`);
   problemStatus.textContent = '';
   renderAnswer();

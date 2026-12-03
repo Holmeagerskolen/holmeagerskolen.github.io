@@ -126,16 +126,16 @@ function renderAnswerInputs() {
     input.addEventListener('input', () => {
       input.value = input.value.replace(/[^0-9]/g, '');
       answerStatus.textContent = '';
-      if (input.value && index < carries.length - 1) {
-        answerDigits.querySelectorAll('input')[index + 1].focus();
+      if (input.value && index > 0) {
+        answerDigits.querySelectorAll('input')[index - 1].focus();
       }
     });
     input.addEventListener('keydown', event => {
       const inputs = answerDigits.querySelectorAll('input');
-      if ((event.key === 'ArrowLeft' || (event.key === 'Backspace' && !input.value)) && index > 0) {
+      if (event.key === 'ArrowLeft' && index > 0) {
         event.preventDefault();
         inputs[index - 1].focus();
-      } else if (event.key === 'ArrowRight' && index < inputs.length - 1) {
+      } else if ((event.key === 'ArrowRight' || (event.key === 'Backspace' && !input.value)) && index < inputs.length - 1) {
         event.preventDefault();
         inputs[index + 1].focus();
       }
@@ -174,6 +174,7 @@ function setProblem(first, second) {
   answerStatus.textContent = '';
   renderCalculation();
   renderAnswerInputs();
+  answerDigits.querySelector('input:last-child').focus({preventScroll: true});
 }
 
 problemForm.addEventListener('submit', event => {

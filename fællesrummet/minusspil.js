@@ -10,6 +10,7 @@ const answerDigits = document.getElementById('answer-digits');
 const answerStatus = document.getElementById('answer-status');
 let problem;
 let digits;
+let borrows;
 
 function renderCalculation(focusIndex) {
   const {minuend, subtrahend} = problem;
@@ -37,7 +38,9 @@ function renderCalculation(focusIndex) {
     button.type = 'button';
     button.className = 'minus-digit';
     button.disabled = index === digits.length - 1;
-    button.setAttribute('aria-label', `${value} i ${placeName(index)}, ${button.disabled ? 'ingen kolonne til højre' : 'lån til kolonnen til højre'}`);
+    const action = button.disabled ? 'ingen kolonne til højre' : borrows[index] ? 'fjern lånet til kolonnen til højre' : 'lån til kolonnen til højre';
+    button.setAttribute('aria-label', `${value} i ${placeName(index)}, ${action}`);
+    if (!button.disabled) button.setAttribute('aria-pressed', String(borrows[index]));
     if (base !== Number(original[index])) {
       const old = document.createElement('s');
       old.textContent = original[index];
@@ -73,7 +76,27 @@ function placeName(index) {
   return ['enerkolonnen', 'tierkolonnen', 'hundredkolonnen', 'tusindkolonnen'][digits.length - index - 1];
 }
 
+function undoBorrow(index) {
+  let removed = 1;
+  if (digits[index + 1] < 10 && borrows[index + 1]) {
+    removed += undoBorrow(index + 1);
+  }
+  digits[index]++;
+  digits[index + 1] -= 10;
+  borrows[index] = false;
+  return removed;
+}
+
 function borrow(index) {
+  if (borrows[index]) {
+    const removed = undoBorrow(index);
+    borrowStatus.textContent = removed > 1
+      ? 'Lånet og de lån, der afhang af det, er fjernet.'
+      : `Lånet fra ${placeName(index)} er fjernet.`;
+    answerStatus.textContent = '';
+    renderCalculation(index);
+    return;
+  }
   if (digits[index] === 0) {
     borrowStatus.textContent = `Der er ikke noget at låne fra ${placeName(index)}. Lån først fra kolonnen til venstre.`;
     return;
@@ -84,6 +107,7 @@ function borrow(index) {
   }
   digits[index]--;
   digits[index + 1] += 10;
+  borrows[index] = true;
   borrowStatus.textContent = `Du lånte 1 fra ${placeName(index)} og lagde 10 til ${placeName(index + 1)}.`;
   answerStatus.textContent = '';
   renderCalculation(index);
@@ -102,16 +126,16 @@ function renderAnswerInputs() {
     input.addEventListener('input', () => {
       input.value = input.value.replace(/[^0-9]/g, '');
       answerStatus.textContent = '';
-      if (input.value && index < digits.length - 1) {
-        answerDigits.querySelectorAll('input')[index + 1].focus();
+      if (input.value && index > 0) {
+        answerDigits.querySelectorAll('input')[index - 1].focus();
       }
     });
     input.addEventListener('keydown', event => {
       const inputs = answerDigits.querySelectorAll('input');
-      if ((event.key === 'ArrowLeft' || (event.key === 'Backspace' && !input.value)) && index > 0) {
+      if (event.key === 'ArrowLeft' && index > 0) {
         event.preventDefault();
         inputs[index - 1].focus();
-      } else if (event.key === 'ArrowRight' && index < inputs.length - 1) {
+      } else if ((event.key === 'ArrowRight' || (event.key === 'Backspace' && !input.value)) && index < inputs.length - 1) {
         event.preventDefault();
         inputs[index + 1].focus();
       }
@@ -137,6 +161,7 @@ function renderAnswerInputs() {
 function setProblem(minuend, subtrahend) {
   problem = {minuend, subtrahend};
   digits = [...String(minuend)].map(Number);
+  borrows = Array(digits.length - 1).fill(false);
   minuendInput.value = String(minuend);
   subtrahendInput.value = String(subtrahend);
   problemStatus.textContent = '';
@@ -144,6 +169,7 @@ function setProblem(minuend, subtrahend) {
   answerStatus.textContent = '';
   renderCalculation();
   renderAnswerInputs();
+  answerDigits.querySelector('input:last-child').focus({preventScroll: true});
 }
 
 problemForm.addEventListener('submit', event => {
@@ -170,6 +196,7 @@ document.getElementById('random-problem').addEventListener('click', newProblem);
 
 document.getElementById('reset-borrows').addEventListener('click', () => {
   digits = [...String(problem.minuend)].map(Number);
+  borrows.fill(false);
   renderCalculation();
   borrowStatus.textContent = 'Lånene er nulstillet.';
 });
