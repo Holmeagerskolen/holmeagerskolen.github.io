@@ -1,4 +1,4 @@
-import {barbaraThemeKey, bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v3';
+import {barbaraThemeKey, bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v4';
 
 const form = document.getElementById('account-form');
 const accountPanel = document.getElementById('account-panel');
@@ -158,7 +158,10 @@ async function connect() {
   bindAccountLogout(client, () => {
     user = undefined;
     showAccount();
-    if (!form) window.location.reload();
+    if (!form) {
+      if (document.body.dataset.barbaraPage === 'true') window.location.href = 'index.html';
+      else window.location.reload();
+    }
   });
 
   if (form) {

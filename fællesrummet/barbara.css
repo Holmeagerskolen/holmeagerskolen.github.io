@@ -1,0 +1,16 @@
+.barbara-home { max-width:60rem; margin:auto; padding:2rem 1rem; text-align:center; }
+.barbara-home-image { width:min(45vw,12rem); border:5px solid white; border-radius:1rem; image-rendering:pixelated; }
+.barbara-home h1 { margin:1.2rem 0; font-size:clamp(2.6rem,7vw,5rem); color:#a8006b; }
+.barbara-home p { font-size:1.2rem; }
+.barbara-games { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-top:2rem; }
+.barbara-games a { display:grid; gap:.5rem; width:min(100%,19rem); padding:1.5rem; border:3px solid #ec54b6; border-radius:1rem; background:#fff1fa; color:#64104c; text-decoration:none; box-shadow:0 .4rem 1rem #a9006930; }
+.barbara-games a:hover { background:#ffc9ea; }
+.barbara-games strong { font-size:1.5rem; }
+body.barbara-theme .hunt-game,body.barbara-theme .settings,body.barbara-theme #stats-chart { background:#fff1fa; color:#64104c; border-color:#ec83c4; }
+body.barbara-theme .game { background:#a8006b; color:white; }
+body.barbara-theme .game #counter,body.barbara-theme .game .round-status,body.barbara-theme .game #feedback { color:#ffe3f5; }
+body.barbara-theme .tables button[aria-pressed="true"],body.barbara-theme .start { background:#ff8ad0; color:#64104c; }
+body.barbara-theme .board span { background:#c32a8c; }
+body.barbara-theme .board .solved { background:#a65dcc; }
+body.barbara-theme .board [aria-current] { background:#ffd55c; color:#64104c; }
+body.barbara-theme .hunt-game { --ink:#64104c; --white:#fff1fa; --muted:#754263; --line:#ec83c4; --lilac:#ffd4ee; }

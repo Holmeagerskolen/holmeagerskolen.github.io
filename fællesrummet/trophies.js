@@ -1,4 +1,4 @@
-import {bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v3';
+import {bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v4';
 
 const status = document.getElementById('trophy-status');
 const loginPrompt = document.getElementById('trophy-login');

@@ -15,9 +15,9 @@ function renderBarbaraCorner() {
 
   let button = document.getElementById('barbara-corner');
   if (active && !button) {
-    button = document.createElement('button');
+    button = document.createElement('a');
     button.id = 'barbara-corner';
-    button.type = 'button';
+    button.href = 'barbaras-hjoerne.html';
     button.textContent = 'Barbaras hjørne';
     nav.append(button);
   }

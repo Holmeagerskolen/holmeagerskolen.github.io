@@ -10,3 +10,10 @@ separate Elo ratings for Gangeklar and chess and records rated results.
 
 Run `supabase/trophies.sql` after `supabase/ratings.sql` to enable the account
 trophy room and its rating milestones.
+
+## Barbaras hjørne
+
+Barbakooma uses Kakooma's starting number range throughout a game and keeps
+separate local records. Gangebara selects every multiplication table from 1
+through the chosen number, with its own local statistics. Neither game changes
+the corresponding standard game's records or leaderboard.

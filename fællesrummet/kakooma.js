@@ -13,7 +13,8 @@ const errorCount = document.querySelector('#kakooma-errors');
 const feedback = document.querySelector('#kakooma-feedback');
 const roundSeconds = 10;
 const maxErrors = 5;
-const bestScoreKey = 'kakooma-best-score';
+const isBarbakooma = document.body.dataset.variant === 'barbakooma';
+const bestScoreKey = isBarbakooma ? 'barbakooma-best-score' : 'kakooma-best-score';
 const startingScore = 0;
 const pointsPerLevel = 100;
 const operandRanges = [
@@ -108,7 +109,7 @@ function countRelations(numbers, combine) {
 function makePuzzle({size, productMargin}) {
   let level = 1;
   let threshold = startingScore;
-  while (score >= threshold + level * pointsPerLevel * operation.answersPerLevel) {
+  while (!isBarbakooma && score >= threshold + level * pointsPerLevel * operation.answersPerLevel) {
     threshold += level * pointsPerLevel * operation.answersPerLevel;
     level++;
   }

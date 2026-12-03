@@ -1,7 +1,8 @@
 const byId = id => document.getElementById(id);
 const tableNumbers = Array.from({length: 9}, (_, index) => index + 1);
-const selected = new Set(tableNumbers);
-const storageKey = 'holmeagerskolen-gangeklar-v1';
+const isGangebara = document.body.dataset.variant === 'gangebara';
+const selected = new Set(isGangebara ? [1] : tableNumbers);
+const storageKey = isGangebara ? 'holmeagerskolen-gangebara-v1' : 'holmeagerskolen-gangeklar-v1';
 const form = byId('answer-form');
 const answer = byId('answer');
 const roundStatus = byId('round-status');
@@ -46,7 +47,7 @@ function renderSelection() {
   const highlightedTables = round && !round.ended ? round.tables : selected;
   for (const [key, cell] of cells) {
     const [table, factor] = key.split('-').map(Number);
-    const highlighted = highlightedTables.has(table) || highlightedTables.has(factor);
+    const highlighted = highlightedTables.has(table) || (!isGangebara && highlightedTables.has(factor));
     cell.classList.toggle('inactive', !highlighted);
   }
   byId('start').disabled = selected.size === 0;
@@ -57,9 +58,12 @@ for (const table of tableNumbers) {
   button.type = 'button';
   button.textContent = table;
   button.dataset.table = table;
-  button.setAttribute('aria-label', table + '-tabellen');
+  button.setAttribute('aria-label', isGangebara ? 'Tabellerne 1 til ' + table : table + '-tabellen');
   button.addEventListener('click', () => {
-    if (selected.has(table)) selected.delete(table);
+    if (isGangebara) {
+      selected.clear();
+      for (let number = 1; number <= table; number++) selected.add(number);
+    } else if (selected.has(table)) selected.delete(table);
     else selected.add(table);
     renderSelection();
   });
@@ -131,7 +135,7 @@ function checkAnswer() {
   (stats.times ??= {})[key] ??= [];
   const milliseconds = Math.round(round.ended - round.started);
   stats.times[key].push(milliseconds / 1000);
-  if (round.tables.size === tableNumbers.length) {
+  if (!isGangebara && round.tables.size === tableNumbers.length) {
     document.dispatchEvent(new CustomEvent('gangeklar:finished', {
       detail: {milliseconds: Math.max(1, milliseconds)}
     }));
@@ -235,9 +239,10 @@ byId('stats-choice').addEventListener('change', drawChart);
 
 function showPage() {
   const showingStats = location.hash === '#statistik';
-  const showingDuel = location.hash === '#duel';
+  const showingDuel = !isGangebara && location.hash === '#duel';
   byId('spil').hidden = showingStats || showingDuel;
-  byId('duel').hidden = !showingDuel;
+  const duel = byId('duel');
+  if (duel) duel.hidden = !showingDuel;
   byId('statistik').hidden = !showingStats;
   for (const link of document.querySelectorAll('.top nav a[href^="#"]')) {
     if (!showingStats && !showingDuel) link.setAttribute('aria-current', 'page');

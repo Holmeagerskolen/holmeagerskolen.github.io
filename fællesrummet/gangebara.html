@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ff80c8">
+  <title>Gangebara · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=barbara-v3">
+  <link rel="stylesheet" href="barbara.css?v=1">
+  <script defer src="game.js?v=gangebara-v1"></script>
+  <script type="module" src="account.js?v=barbara-v4"></script>
+</head>
+<body class="barbara-theme" data-barbara-page="true" data-variant="gangebara">
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a></nav>
+    <div class="top-actions">
+      <div id="account-session" class="account-session" hidden><span id="account-user"></span><a class="account-trophies" href="trofaerum.html">🏆 Trofærummet</a><button id="account-logout" type="button">Log ud</button><span id="logout-status" role="status"></span></div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+  </header>
+  <main>
+    <section id="spil" aria-labelledby="game-title">
+      <h1 id="game-title" class="sr-only">Gangebara</h1>
+      <div class="layout">
+        <aside class="settings" aria-labelledby="tables-title">
+          <h2 id="tables-title">Gangebara</h2>
+          <p class="table-hint">Vælg den højeste tabel. Alle tabeller fra 1 til dit valg er med.</p>
+          <div class="tables" id="tables"></div>
+          <button type="button" class="start" id="start">Start runde <span aria-hidden="true">↗</span></button>
+          <a class="stats-link duel-link" href="barbaras-hjoerne.html">← Barbaras hjørne</a>
+        </aside>
+        <section class="game" aria-labelledby="round-title">
+          <div class="round-top"><h2 id="round-title">Din runde</h2><span id="counter"></span><button type="button" class="stats-link" id="stop-round">Stop runde</button><a class="stats-link" href="#statistik">Min statistik</a></div>
+          <progress id="progress" value="0" max="1" aria-label="Spørgsmål besvaret"></progress>
+          <div class="board-space"><div id="board" class="board" aria-label="Gangetabel fra 1 til 9"></div></div>
+          <div class="problem" id="problem" aria-live="polite">Klar?</div>
+          <p class="round-status" id="round-status"></p>
+          <form id="answer-form" hidden>
+            <label class="sr-only" for="answer">Dit svar</label>
+            <input id="answer" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="Dit svar" required>
+            <button type="submit">Svar <span aria-hidden="true">↵</span></button>
+          </form>
+          <p id="feedback" role="status"></p>
+          <a id="result-link" class="game-action" href="#statistik" hidden>Se min statistik <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+    </section>
+    <section id="statistik" aria-labelledby="stats-title" hidden>
+      <div class="stats-header"><h1 id="stats-title">Min <em>statistik</em></h1><label id="stats-filter" hidden>Tabelvalg <select id="stats-choice"></select></label></div>
+      <p id="stats-empty">Gennemfør en runde for at få din første tid på grafen.</p>
+      <svg id="stats-chart" viewBox="0 0 640 360" role="img" aria-label="Tid pr. gennemført spil" hidden></svg>
+      <a href="gangebara.html">Tilbage til Gangebara</a>
+    </section>
+    <p class="storage-notice" id="storage-notice" hidden role="status">Browseren kunne ikke gemme din statistik. Du kan se tallene, indtil du lukker siden.</p>
+  </main>
+</body>
+</html>

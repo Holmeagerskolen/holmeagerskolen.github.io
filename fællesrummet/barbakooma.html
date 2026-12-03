@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff80c8">
+  <title>Barbakooma · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=barbara-v3">
+  <link rel="stylesheet" href="kakooma.css">
+  <link rel="stylesheet" href="barbara.css?v=1">
+  <script src="kakooma.js?v=barbakooma-v1" defer></script>
+  <script type="module" src="account.js?v=barbara-v4"></script>
+</head>
+<body class="barbara-theme" data-barbara-page="true" data-variant="barbakooma">
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a></nav>
+    <div class="top-actions">
+      <div id="account-session" class="account-session" hidden><span id="account-user"></span><a class="account-trophies" href="trofaerum.html">🏆 Trofærummet</a><button id="account-logout" type="button">Log ud</button><span id="logout-status" role="status"></span></div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+  </header>
+  <main class="number-hunt kakooma">
+    <a href="barbaras-hjoerne.html">← Barbaras hjørne</a>
+    <h1>Barbakooma</h1>
+    <section class="hunt-game" aria-label="Barbakoomas spillefelt">
+      <div class="kakooma-choice">
+        <label for="kakooma-mode">Regneart</label>
+        <select id="kakooma-mode"><option value="plus">Plus (+)</option><option value="gange">Gange (×)</option></select>
+      </div>
+      <fieldset id="kakooma-shapes" class="kakooma-shapes">
+        <legend>Spillefelt</legend>
+        <div class="kakooma-shape-options">
+          <label><input class="sr-only" type="radio" name="kakooma-shape" value="pentagon" checked><span class="kakooma-shape-card"><span class="kakooma-shape-icon kakooma-shape-pentagon" aria-hidden="true"></span><span>Femkant</span></span></label>
+          <label><input class="sr-only" type="radio" name="kakooma-shape" value="hexagon"><span class="kakooma-shape-card"><span class="kakooma-shape-icon kakooma-shape-hexagon" aria-hidden="true"></span><span>Sekskant</span></span></label>
+          <label><input class="sr-only" type="radio" name="kakooma-shape" value="grid"><span class="kakooma-shape-card"><span class="kakooma-shape-icon kakooma-shape-grid" aria-hidden="true"></span><span>3 × 3-gitter</span></span></label>
+        </div>
+      </fieldset>
+      <p id="kakooma-instructions">Find det tal, du får ved at lægge to andre tal på spillefeltet sammen.</p>
+      <p id="kakooma-rules">Du har 10 sekunder pr. opgave. Fem fejl afslutter spillet. Udløbet tid tæller også som en fejl. Tallene bliver ved med at være små.</p>
+      <p class="kakooma-score">Point <strong id="kakooma-score">0</strong></p>
+      <div id="kakooma-round" hidden>
+        <div class="hunt-progress"><span id="kakooma-seconds"></span><span id="kakooma-errors"></span></div>
+        <progress id="kakooma-time" max="10" value="10" aria-label="Sekunder tilbage"></progress>
+        <div id="kakooma-board" role="group" aria-label="Femkant med fem tal">
+          <button type="button"><span></span></button><button type="button"><span></span></button><button type="button"><span></span></button><button type="button"><span></span></button><button type="button"><span></span></button>
+          <button type="button" hidden><span></span></button><button type="button" hidden><span></span></button><button type="button" hidden><span></span></button><button type="button" hidden><span></span></button>
+        </div>
+      </div>
+      <p id="kakooma-feedback" role="status"></p>
+      <button id="kakooma-start" type="button">Start spillet</button>
+      <section id="kakooma-records" aria-labelledby="kakooma-records-title">
+        <h2 id="kakooma-records-title">Personlige rekorder</h2>
+        <dl><div><dt>Plus</dt><dd id="kakooma-best-plus">0</dd></div><div><dt>Gange</dt><dd id="kakooma-best-gange">0</dd></div></dl>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
