@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#123d32">
   <title>Fællesrummet · Holmeagerskolen</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=barbara-v1">
+  <link rel="stylesheet" href="style.css?v=barbara-v2">
   <script>
     if (location.hash === '#spil' || location.hash === '#statistik') {
       location.replace('gangeklar.html' + location.hash);
@@ -40,7 +40,9 @@
   </div>
   <main class="math-home">
     <div class="christmas-home" aria-hidden="true">🎁 🎄 🎁</div>
-    <img id="barbara-unicorn" class="barbara-unicorn" src="assets/barbara-unicorn.png" alt="Pixelkunst af en enhjørning, der brækker en regnbue op" hidden>
+    <div id="barbara-unicorn" class="barbara-unicorn" hidden>
+      <img src="assets/barbara-unicorn.png" alt="Pixelkunst af en enhjørning, der brækker en regnbue op">
+    </div>
     <h1>Velkommen til <em>Fællesrummet</em></h1>
     <p>Spil, lær og dyst sammen på Holmeagerskolen.</p>
     <div id="gift-field" class="gift-field" hidden>
