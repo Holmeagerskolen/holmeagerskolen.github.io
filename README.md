@@ -32,3 +32,6 @@ answers. Decimal answers fill every displayed decimal place.
 Divisionsspil accepts exact division problems with a dividend from 0 to 9999
 and a divisor from 1 to 99. It checks each quotient digit as it is entered,
 including leading zeroes, and shows nonzero remainders above the next digit.
+
+All three arithmetic games start with a randomly generated problem and provide
+another when the player chooses a new problem.

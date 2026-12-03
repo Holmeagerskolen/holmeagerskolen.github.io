@@ -187,11 +187,13 @@ problemForm.addEventListener('submit', event => {
   setProblem(first, second);
 });
 
-document.getElementById('random-problem').addEventListener('click', () => {
+function newProblem() {
   const first = String(100 + Math.floor(Math.random() * 900));
   const second = String(100 + Math.floor(Math.random() * 900));
   setProblem(parseNumber(first), parseNumber(second));
-});
+}
+
+document.getElementById('random-problem').addEventListener('click', newProblem);
 
 document.getElementById('reset-carries').addEventListener('click', () => {
   carries.fill(false);
@@ -212,4 +214,4 @@ answerForm.addEventListener('submit', event => {
     : 'Ikke helt. Prøv igen.';
 });
 
-setProblem(parseNumber('886'), parseNumber('399'));
+newProblem();

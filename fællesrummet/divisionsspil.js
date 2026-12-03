@@ -84,11 +84,13 @@ problemForm.addEventListener('submit', event => {
   setProblem(dividend, divisor);
 });
 
-document.getElementById('random-problem').addEventListener('click', () => {
+function newProblem() {
   const divisor = 2 + Math.floor(Math.random() * 8);
   const quotient = 100 + Math.floor(Math.random() * 900);
   setProblem(divisor * quotient, divisor);
-});
+}
+
+document.getElementById('random-problem').addEventListener('click', newProblem);
 
 answerInput.addEventListener('input', () => {
   const digits = answerInput.value.replace(/[^0-9]/g, '');
@@ -103,4 +105,4 @@ document.getElementById('reset-answer').addEventListener('click', () => {
   answerInput.focus();
 });
 
-setProblem(1463, 7);
+newProblem();

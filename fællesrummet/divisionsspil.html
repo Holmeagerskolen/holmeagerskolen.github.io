@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="barbara.css?v=1">
   <link rel="stylesheet" href="minusspil.css?v=2">
   <link rel="stylesheet" href="divisionsspil.css?v=2">
-  <script src="divisionsspil.js?v=1" defer></script>
+  <script src="divisionsspil.js?v=2" defer></script>
   <script type="module" src="account.js?v=barbara-v4"></script>
 </head>
 <body class="barbara-theme" data-barbara-page="true">
@@ -28,8 +28,8 @@
     <p>Del ét ciffer ad gangen fra venstre. Skriv ét ciffer i svaret for hvert ciffer i det første tal, også nuller i starten. En rest vises over det næste ciffer.</p>
     <section class="minus-card" aria-label="Divisionsspil">
       <form id="problem-form" class="minus-setup" novalidate>
-        <label>Tal der skal deles <input id="dividend" type="text" inputmode="numeric" maxlength="4" value="1463" required></label>
-        <label>Divider med <input id="divisor" type="text" inputmode="numeric" maxlength="2" value="7" required></label>
+        <label>Tal der skal deles <input id="dividend" type="text" inputmode="numeric" maxlength="4" required></label>
+        <label>Divider med <input id="divisor" type="text" inputmode="numeric" maxlength="2" required></label>
         <button type="submit">Stil op</button>
         <button type="button" id="random-problem">Ny opgave</button>
       </form>

@@ -157,14 +157,16 @@ problemForm.addEventListener('submit', event => {
   setProblem(minuend, subtrahend);
 });
 
-document.getElementById('random-problem').addEventListener('click', () => {
+function newProblem() {
   let minuend = 100 + Math.floor(Math.random() * 900);
   if (minuend % 10 === 9) minuend--;
   const tens = Math.floor(Math.random() * Math.floor(minuend / 10));
   const ones = minuend % 10 + 1 + Math.floor(Math.random() * (9 - minuend % 10));
   const subtrahend = tens * 10 + ones;
   setProblem(minuend, subtrahend);
-});
+}
+
+document.getElementById('random-problem').addEventListener('click', newProblem);
 
 document.getElementById('reset-borrows').addEventListener('click', () => {
   digits = [...String(problem.minuend)].map(Number);
@@ -185,4 +187,4 @@ answerForm.addEventListener('submit', event => {
     : 'Ikke helt. Prøv igen.';
 });
 
-setProblem(886, 399);
+newProblem();

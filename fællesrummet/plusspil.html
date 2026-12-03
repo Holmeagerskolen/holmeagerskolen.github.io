@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="barbara.css?v=1">
   <link rel="stylesheet" href="minusspil.css?v=2">
   <link rel="stylesheet" href="plusspil.css?v=1">
-  <script src="plusspil.js?v=1" defer></script>
+  <script src="plusspil.js?v=2" defer></script>
   <script type="module" src="account.js?v=barbara-v4"></script>
 </head>
 <body class="barbara-theme" data-barbara-page="true">
@@ -28,8 +28,8 @@
     <p>Stil et plusstykke op, og klik øverst i en kolonne for at tilføje eller fjerne en mente. Skriv ét ciffer i hvert svarfelt under stregen. Du kan også bruge kommatal med op til to decimaler.</p>
     <section class="minus-card" aria-label="Plusspil">
       <form id="problem-form" class="minus-setup" novalidate>
-        <label>Første tal <input id="first-number" type="text" inputmode="decimal" maxlength="7" value="886" required></label>
-        <label>Plus <input id="second-number" type="text" inputmode="decimal" maxlength="7" value="399" required></label>
+        <label>Første tal <input id="first-number" type="text" inputmode="decimal" maxlength="7" required></label>
+        <label>Plus <input id="second-number" type="text" inputmode="decimal" maxlength="7" required></label>
         <button type="submit">Stil op</button>
         <button type="button" id="random-problem">Ny opgave</button>
       </form>
