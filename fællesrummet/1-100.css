@@ -1,0 +1,53 @@
+.hundred {
+  max-width:42rem;
+  padding-inline:clamp(.4rem, 3vw, 1rem);
+}
+.hundred .hunt-game {
+  margin-top:1.25rem;
+  padding-inline:clamp(.4rem, 2.5vw, 1.35rem);
+}
+.hundred-info {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.35rem 1rem;
+  margin:.8rem 0 .45rem;
+  font-variant-numeric:tabular-nums;
+  font-weight:700;
+}
+#hundred-grid {
+  display:grid;
+  grid-template-columns:repeat(10, minmax(0, 1fr));
+  gap:clamp(2px, .7vw, 5px);
+}
+#hundred-grid button {
+  min-width:0;
+  aspect-ratio:1;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:clamp(.2rem, 1vw, .5rem);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:clamp(.66rem, 3vw, 1.25rem);
+  font-variant-numeric:tabular-nums;
+}
+#hundred-grid button:not([aria-disabled="true"]):hover {
+  border-color:currentColor;
+}
+#hundred-grid button[aria-disabled="true"] {
+  cursor:default;
+}
+#hundred-grid button[data-found] {
+  background:var(--hundred-found-bg, #1d5b43);
+  border-color:var(--hundred-found-bg, #1d5b43);
+  color:var(--hundred-found-ink, #fffdf7);
+  text-decoration:line-through;
+  text-decoration-thickness:max(2px, .14em);
+}
+[data-theme="dark"] #hundred-grid {
+  --hundred-found-bg:#a2e3bf;
+  --hundred-found-ink:#123b2b;
+}
+#hundred-feedback:not(:empty), #hundred-start {
+  margin-top:.75rem;
+}

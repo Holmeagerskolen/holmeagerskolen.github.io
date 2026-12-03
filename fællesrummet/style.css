@@ -566,3 +566,11 @@ h1 em { color:var(--berry); }
 .trophy-state { font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .trophy-card.is-earned .trophy-state { color:#9a6512; }
 [data-theme="dark"] .trophy-card.is-earned .trophy-state { color:#f2d077; }
+
+.number-hunt { max-width:32rem; margin:clamp(1rem,5vw,3rem) auto; padding:0 1rem; }
+.number-hunt h1 { font-size:clamp(3rem,12vw,5.25rem); }
+.hunt-controls,.hunt-progress { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:.6rem; }
+.hunt-controls { margin:1.2rem 0 .75rem; }
+.number-hunt button { border:0; border-radius:.6rem; background:var(--yellow); color:#172e28; padding:.55rem .85rem; font-weight:800; }
+.hunt-game { padding:clamp(.85rem,4vw,1.35rem); border-radius:1rem; background:var(--white); border:1px solid var(--line); }
+.hunt-progress { align-items:center; font-weight:700; }

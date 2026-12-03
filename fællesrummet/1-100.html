@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>1–100 · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=number-games">
+  <link rel="stylesheet" href="1-100.css">
+  <script src="1-100.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="kakooma.html">Kakooma</a><a href="1-100.html" aria-current="page">1–100</a></nav>
+    <div class="top-actions">
+      <p>Holmeagerskolen</p>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <main class="number-hunt hundred">
+    <h1>1–100</h1>
+    <section class="hunt-game" aria-label="1–100">
+      <p>Klik på alle tallene i rækkefølge fra 1 til 100. Du har fem minutter fra det øjeblik, du klikker på 1.</p>
+      <div id="hundred-round" hidden>
+        <div class="hundred-info">
+          <span>Tid <strong id="hundred-time" role="timer">5:00</strong></span>
+          <span id="hundred-next" aria-live="polite"></span>
+        </div>
+        <div id="hundred-grid" role="group" aria-label="10 × 10 talfelter"></div>
+      </div>
+      <p id="hundred-feedback" role="status"></p>
+      <button id="hundred-start" type="button">Start spillet</button>
+    </section>
+  </main>
+</body>
+</html>
