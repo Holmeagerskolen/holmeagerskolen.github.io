@@ -1,0 +1,34 @@
+.multiplication-expression {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:end;
+  gap:.35rem;
+  width:max-content;
+  max-width:100%;
+  margin:1rem auto .5rem;
+  padding-top:4rem;
+  font-size:clamp(1.5rem, 7vw, 2rem);
+  font-weight:800;
+  line-height:1.3;
+  font-variant-numeric:tabular-nums;
+}
+.multiplication-number { display:flex; }
+.multiplication-digit { position:relative; min-width:1.15em; text-align:center; }
+.multiplication-digit.active { color:#b30073; background:#ffd2ec; border-radius:.3rem; }
+.multiplication-carry { position:absolute; bottom:100%; left:0; right:0; color:#ad0873; font-size:.9rem; line-height:1; }
+.multiplication-arrow { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.multiplication-arrow > path { fill:none; stroke:#ad0873; stroke-width:2.5; }
+.multiplication-arrow marker path { fill:#ad0873; }
+.multiplication-table { width:min(100%, var(--table-width)); margin:1rem auto 0; font-variant-numeric:tabular-nums; }
+.multiplication-row { display:grid; grid-template-columns:repeat(var(--columns), minmax(0, 1fr)); gap:.12rem; }
+.multiplication-row + .multiplication-row { margin-top:.3rem; }
+.multiplication-total { margin-top:.4rem; padding-top:.4rem; border-top:3px solid #a8006b; }
+.minus-card .multiplication-cell { width:100%; min-width:0; height:2.7rem; padding:.1rem; text-align:center; font-size:clamp(1.15rem, 5vw, 1.6rem); font-weight:800; border-radius:.3rem; }
+.minus-card .multiplication-cell[readonly] { border-color:transparent; background:transparent; }
+.multiplication-cell::placeholder { color:#64104c; opacity:.5; }
+@media(max-width:420px) {
+  .multiplication-expression { gap:.15rem; }
+  .multiplication-digit { min-width:1em; }
+  .multiplication-row { gap:.05rem; }
+}
