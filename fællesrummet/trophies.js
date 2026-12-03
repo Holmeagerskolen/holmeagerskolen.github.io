@@ -34,20 +34,26 @@ function renderTrophies(trophies) {
     badge.textContent = trophy.earned ? 'Optjent' : 'Ikke optjent';
 
     const title = document.createElement('h2');
-    title.textContent = trophy.title;
+    title.textContent = trophy.earned ? trophy.title : 'Hemmelig trofæ';
 
-    const game = document.createElement('small');
-    game.textContent = gameNames[trophy.game] ?? trophy.game;
+    if (trophy.earned) {
+      const game = document.createElement('small');
+      game.textContent = gameNames[trophy.game] ?? trophy.game;
 
-    const description = document.createElement('p');
-    description.textContent = trophy.description;
+      const description = document.createElement('p');
+      description.textContent = trophy.description;
 
-    const progress = document.createElement('small');
-    progress.textContent = trophy.earned
-      ? (trophy.unlocked_at ? 'Optjent ' + new Intl.DateTimeFormat('da-DK', {dateStyle: 'medium'}).format(new Date(trophy.unlocked_at)) : 'Optjent')
-      : `Fremskridt: ${trophy.current_value} / ${trophy.target_value}`;
+      const progress = document.createElement('small');
+      progress.textContent = trophy.unlocked_at
+        ? 'Optjent ' + new Intl.DateTimeFormat('da-DK', {dateStyle: 'medium'}).format(new Date(trophy.unlocked_at))
+        : 'Optjent';
 
-    card.append(icon, badge, title, game, description, progress);
+      card.append(icon, badge, title, game, description, progress);
+    } else {
+      const hint = document.createElement('p');
+      hint.textContent = 'Optjen trofæet for at afsløre detaljerne.';
+      card.append(icon, badge, title, hint);
+    }
     grid.append(card);
   }
 }
