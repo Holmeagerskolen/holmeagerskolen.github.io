@@ -12,6 +12,13 @@ the Supabase SQL Editor for the Fællesrummet project. The existing
 `chess_clock_view(chess_rooms)`, must already exist. This migration creates
 separate Elo ratings for Gangeklar and chess and records rated results.
 
+Run `supabase/gangeklar_forfeit.sql` after `supabase/ratings.sql` to enable
+Gangeklar forfeits and late-join protection, when no rounds are in progress.
+Players who leave a started round
+are rated as losses when the round ends; late joiners cannot lose rating in
+that round. Disconnected players are removed after 20 seconds without a
+heartbeat, using a five-second `pg_cron` job as a fallback.
+
 Run `supabase/trophies.sql` after `supabase/ratings.sql` to enable the account
 trophy room and its rating milestones.
 

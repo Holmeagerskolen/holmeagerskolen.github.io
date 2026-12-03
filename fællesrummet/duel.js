@@ -46,6 +46,8 @@ async function connect() {
     ratingStatus.textContent = 'Log ind for at se ratingen.';
     return;
   }
+  let accessToken = data.session.access_token;
+  client.auth.onAuthStateChange((_event, session) => { accessToken = session?.access_token; });
 
   async function refreshRating() {
     const {data, error} = await client.rpc('game_rating_board', {p_game:'gangeklar'});
@@ -69,6 +71,7 @@ async function connect() {
   void refreshRating();
 
   let room;
+  let roomGeneration = 0;
   let busy = false;
   let pendingAnswer = false;
   let watchBusy = false;
@@ -189,7 +192,7 @@ async function connect() {
 
   function render(next) {
     const changed = !room || next.code !== room.code || next.mine !== room.mine || next.round !== room.round;
-    const roundCompleted = room && next.round !== room.round && next.winner;
+    const roundCompleted = room && next.round !== room.round;
     room = next;
     lobby.hidden = true;
     watch.hidden = true;
@@ -218,9 +221,16 @@ async function connect() {
   async function request(action, params = {}) {
     if (busy) return;
     busy = true;
+    const generation = roomGeneration;
     try {
       const {data, error} = await client.rpc('gangeklar_match', {action, ...params});
+      if (generation !== roomGeneration) return;
       if (error) {
+        if (action === 'read' && error.code === 'P0001'
+            && (error.message === 'Du deltager ikke i dette spil.'
+              || error.message === 'Spillet blev ikke fundet, eller koden er udløbet.')) {
+          showLobby();
+        }
         status.textContent = error.code === 'PGRST202' ? 'Dueller er endnu ikke aktiveret i Supabase.' :
           error.code === 'P0001' ? error.message : 'Forbindelsen blev afbrudt. Prøv igen.';
         return;
@@ -262,17 +272,23 @@ async function connect() {
     event.preventDefault();
     void request('join', {room_code:event.currentTarget.elements.code.value.trim().toUpperCase()});
   });
-  byId('duel-leave').addEventListener('click', async () => {
-    if (busy) return;
-    if (room && !await request('leave', {room_code:room.code})) return;
+  function showLobby() {
+    roomGeneration++;
     room = undefined;
     sessionStorage.removeItem(storageKey);
     lobby.hidden = false;
     panel.hidden = true;
     watch.hidden = false;
     challenges.hidden = false;
+  }
+
+  byId('duel-leave').addEventListener('click', async () => {
+    if (busy) return;
+    if (room && !await request('leave', {room_code:room.code})) return;
+    showLobby();
     void refreshSpectators();
     void refreshChallenges();
+    void refreshRating();
     status.textContent = 'Opret en duel, eller deltag med en holdkode.';
   });
   const fullscreen = byId('duel-fullscreen');
@@ -295,7 +311,21 @@ async function connect() {
   challenges.hidden = false;
   status.textContent = 'Opret en duel, eller deltag med en holdkode.';
   function resume() {
-    if (location.hash !== '#duel') return;
+    if (location.hash !== '#duel') {
+      const code = room?.code;
+      showLobby();
+      if (code) {
+        const reportLeaveError = error => {
+          if (!room) status.textContent = 'Duellen kunne ikke forlades med det samme. Du fjernes efter cirka 20 sekunder uden forbindelse.';
+          console.error('Duellen kunne ikke forlades.', error);
+        };
+        void client.rpc('gangeklar_match', {action:'leave', room_code:code}).then(({error}) => {
+          if (error) reportLeaveError(error);
+          else void refreshRating();
+        }).catch(reportLeaveError);
+      }
+      return;
+    }
     const saved = sessionStorage.getItem(storageKey);
     if (!room && saved) void request('read', {room_code:saved});
     else if (!room) {
@@ -305,6 +335,16 @@ async function connect() {
     else if (!form.hidden) input.focus();
   }
   window.addEventListener('hashchange', resume);
+  window.addEventListener('pagehide', () => {
+    if (!room || !accessToken) return;
+    void fetch(url + '/rest/v1/rpc/gangeklar_match', {
+      method:'POST', keepalive:true,
+      headers:{apikey:key, Authorization:'Bearer ' + accessToken, 'Content-Type':'application/json'},
+      body:JSON.stringify({action:'leave', room_code:room.code})
+    }).then(response => {
+      if (!response.ok) console.error('Duellen kunne ikke forlades.', response.status);
+    }).catch(error => console.error('Duellen kunne ikke forlades.', error));
+  });
   resume();
   window.setInterval(refreshChallenges, 2500);
   window.setInterval(() => {
