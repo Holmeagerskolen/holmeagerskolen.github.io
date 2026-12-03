@@ -9,6 +9,8 @@ const arrow = document.getElementById('step-arrow');
 const arrowPath = document.getElementById('arrow-path');
 const stepStatus = document.getElementById('step-status');
 const table = document.getElementById('multiplication-table');
+const additionCarries = document.getElementById('addition-carries');
+const additionCarryStatus = document.getElementById('addition-carry-status');
 const partialRows = document.getElementById('partial-rows');
 const answerForm = document.getElementById('multiplication-answer-form');
 const totalDigits = document.getElementById('total-digits');
@@ -20,6 +22,7 @@ let digitIndex;
 let zerosRemaining;
 let carry;
 let carries;
+let rows;
 let rowInputs;
 let activeInput;
 
@@ -85,23 +88,31 @@ function renderStep(focus = true) {
   if (focus) activeInput.focus();
 }
 
-function createRow(focus) {
-  const row = document.createElement('div');
-  row.className = 'multiplication-row';
-  rowInputs = Array.from({length: problem.columns}, () => {
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.inputMode = 'numeric';
-    input.autocomplete = 'off';
-    input.className = 'multiplication-cell';
-    input.readOnly = true;
-    input.tabIndex = -1;
-    input.setAttribute('aria-label', 'Delresultat');
-    input.addEventListener('input', () => handleStep(input));
-    row.append(input);
-    return input;
+function renderRows() {
+  partialRows.replaceChildren();
+  rows = Array.from({length: problem.second.length}, (_, rowNumber) => {
+    const row = document.createElement('div');
+    row.className = 'multiplication-row';
+    const inputs = Array.from({length: problem.columns}, (_, column) => {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.inputMode = 'numeric';
+      input.autocomplete = 'off';
+      input.className = 'multiplication-cell';
+      input.readOnly = true;
+      input.tabIndex = -1;
+      input.setAttribute('aria-label', `Delresultat ${rowNumber + 1}, kolonne ${column + 1} fra venstre`);
+      input.addEventListener('input', () => handleStep(input));
+      row.append(input);
+      return input;
+    });
+    partialRows.append(row);
+    return inputs;
   });
-  partialRows.append(row);
+}
+
+function startRow(focus) {
+  rowInputs = rows[rowIndex];
   digitIndex = problem.first.length - 1;
   zerosRemaining = rowIndex;
   carry = 0;
@@ -132,6 +143,7 @@ function handleStep(input) {
   input.readOnly = true;
   input.tabIndex = -1;
   input.placeholder = '';
+  input.classList.add('completed');
   if (zerosRemaining > 0) {
     zerosRemaining--;
     renderStep();
@@ -141,10 +153,11 @@ function handleStep(input) {
     if (expected.length === 2) {
       const column = rowInputs.indexOf(input);
       rowInputs[column - 1].value = expected[0];
+      rowInputs[column - 1].classList.add('completed');
       input.value = expected[1];
     }
     rowIndex++;
-    if (rowIndex < problem.second.length) createRow(true);
+    if (rowIndex < problem.second.length) startRow(true);
     else showTotal();
     return;
   }
@@ -159,11 +172,42 @@ function showTotal() {
   arrow.setAttribute('hidden', '');
   [...firstDigits.children, ...secondDigits.children].forEach(cell => cell.classList.remove('active'));
   firstDigits.querySelectorAll('.multiplication-carry').forEach(mark => { mark.textContent = ''; });
-  answerForm.hidden = false;
-  checkAnswer.hidden = false;
-  stepStatus.textContent = 'Læg delrækkerne sammen, og skriv svaret under stregen.';
+  additionCarries.querySelectorAll('button').forEach(button => { button.disabled = false; });
+  totalDigits.querySelectorAll('input').forEach(input => {
+    input.readOnly = false;
+    input.tabIndex = 0;
+  });
+  checkAnswer.disabled = false;
+  stepStatus.textContent = 'Læg delrækkerne sammen, og skriv svaret under stregen. Klik over delrækkerne for at sætte menter.';
   const firstColumn = problem.columns - String(Number(problem.first) * Number(problem.second)).length;
   totalDigits.querySelectorAll('input')[firstColumn].focus();
+}
+
+function renderAdditionCarries() {
+  additionCarries.replaceChildren();
+  for (let index = 0; index < problem.columns; index++) {
+    if (index === problem.columns - 1) {
+      additionCarries.append(document.createElement('span'));
+      continue;
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'addition-carry';
+    button.textContent = '+';
+    button.disabled = true;
+    button.setAttribute('aria-label', `Mente i kolonne ${index + 1} fra venstre`);
+    button.setAttribute('aria-pressed', 'false');
+    let value = 0;
+    button.addEventListener('click', () => {
+      value = (value + 1) % (Math.max(1, problem.second.length - 1) + 1);
+      button.setAttribute('aria-pressed', String(value > 0));
+      button.textContent = value || '+';
+      additionCarryStatus.textContent = value
+        ? `Mente ${value} i kolonne ${index + 1} fra venstre.`
+        : `Mente fjernet fra kolonne ${index + 1} fra venstre.`;
+    });
+    additionCarries.append(button);
+  }
 }
 
 function renderTotalInputs() {
@@ -175,6 +219,8 @@ function renderTotalInputs() {
     input.autocomplete = 'off';
     input.maxLength = 1;
     input.className = 'multiplication-cell';
+    input.readOnly = true;
+    input.tabIndex = -1;
     input.setAttribute('aria-label', `Svar, kolonne ${index + 1} fra venstre`);
     input.addEventListener('input', () => {
       input.value = input.value.replace(/[^0-9]/g, '');
@@ -206,14 +252,15 @@ function setProblem(first, second, focus = true) {
   renderNumber(secondDigits, problem.second, false);
   table.style.setProperty('--columns', problem.columns);
   table.style.setProperty('--table-width', `${problem.columns * 3.25}rem`);
-  partialRows.replaceChildren();
-  answerForm.hidden = true;
-  checkAnswer.hidden = true;
+  checkAnswer.disabled = true;
   problemStatus.textContent = '';
   answerStatus.textContent = '';
+  additionCarryStatus.textContent = '';
   rowIndex = 0;
+  renderAdditionCarries();
+  renderRows();
   renderTotalInputs();
-  createRow(focus);
+  startRow(focus);
 }
 
 problemForm.addEventListener('submit', event => {
@@ -236,6 +283,10 @@ document.getElementById('reset-problem').addEventListener('click', () => setProb
 
 answerForm.addEventListener('submit', event => {
   event.preventDefault();
+  if (checkAnswer.disabled) {
+    answerStatus.textContent = 'Udfyld først alle delrækkerne.';
+    return;
+  }
   const values = [...totalDigits.querySelectorAll('input')].map(input => input.value);
   const firstDigit = values.findIndex(value => value !== '');
   if (firstDigit < 0 || values.slice(firstDigit).some(value => value === '')) {

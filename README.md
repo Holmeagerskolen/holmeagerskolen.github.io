@@ -35,6 +35,8 @@ including leading zeroes, and shows nonzero remainders above the next digit.
 
 Gangespil orders the larger factor first and guides players through partial
 products, carry marks and place-value zeroes before they enter the final sum.
+All rows are visible from the start; players can toggle carry marks when
+adding the partial products, including higher carries for three or more rows.
 It accepts non-negative whole-number factors of up to four digits each.
 
 All four arithmetic games start with a randomly generated problem and provide
