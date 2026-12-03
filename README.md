@@ -13,8 +13,9 @@ trophy room and its rating milestones.
 
 ## Barbaras hjørne
 
-Barbakooma uses Kakooma's starting number range throughout a game and keeps
-separate local records. Gangebara selects every multiplication table from 1
+Barbakooma starts with small numbers, increases its number ranges after every
+20 correct answers, and caps all displayed numbers at 99. It keeps separate
+local records. Gangebara selects every multiplication table from 1
 through the chosen number, with its own local statistics. Neither game changes
 the corresponding standard game's records or leaderboard.
 

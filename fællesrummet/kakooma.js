@@ -24,6 +24,20 @@ const operandRanges = [
   {min: 18, max: 48},
   {min: 35, max: 99}
 ];
+const barbakoomaRanges = {
+  plus: [
+    {min: 1, max: 5}, {min: 1, max: 8}, {min: 1, max: 12},
+    {min: 2, max: 18}, {min: 3, max: 25}, {min: 4, max: 35},
+    {min: 5, max: 49}
+  ],
+  gange: [
+    {min: 2, max: 5}, {min: 2, max: 6}, {min: 2, max: 7},
+    {min: 2, max: 8}, {min: 2, max: 9}, {min: 2, max: 10},
+    {min: 2, max: 12}
+  ]
+};
+const barbakoomaAnswersPerLevel = 20;
+const barbakoomaMaxNumber = 99;
 
 const add = (a, b) => a + b;
 const multiply = (a, b) => a * b;
@@ -83,6 +97,7 @@ let errors = 0;
 let deadline = 0;
 let timer;
 let puzzle;
+let correctAnswers = 0;
 
 function randomInt(min, max) {
   return min + Math.floor(Math.random() * (max - min + 1));
@@ -115,7 +130,11 @@ function makePuzzle({size, productMargin}) {
   }
 
   const extraLevels = Math.max(0, level - operandRanges.length);
-  const range = operandRanges[Math.min(level, operandRanges.length) - 1];
+  const ranges = isBarbakooma ? barbakoomaRanges[mode.value] : operandRanges;
+  const rangeIndex = isBarbakooma
+    ? Math.min(Math.floor(correctAnswers / barbakoomaAnswersPerLevel), ranges.length - 1)
+    : Math.min(level, ranges.length) - 1;
+  const range = ranges[rangeIndex];
   const min = Math.max(operation.multiplicative ? 2 : 1, range.min + extraLevels * 25);
   const max = range.max + extraLevels * 50;
 
@@ -124,11 +143,15 @@ function makePuzzle({size, productMargin}) {
     const second = randomInt(min, max);
     if (first === second) continue;
     const answer = operation.combine(first, second);
+    if (isBarbakooma && answer > barbakoomaMaxNumber) continue;
     const numbers = [first, second, answer];
     const margin = Math.max(productMargin, Math.round(answer / 10));
     const candidateMin = operation.multiplicative ? Math.max(min, answer - margin) : min;
     const sumMax = size === 5 ? max * 2 : Math.max(max * 2, size * 3);
-    const candidateMax = operation.multiplicative ? answer + margin : sumMax;
+    const candidateMax = Math.min(
+      isBarbakooma ? barbakoomaMaxNumber : Infinity,
+      operation.multiplicative ? answer + margin : sumMax
+    );
     for (let attempt = 0; attempt < size * 8 && numbers.length < size; attempt++) {
       const candidate = randomInt(candidateMin, candidateMax);
       if (numbers.includes(candidate)) continue;
@@ -199,6 +222,7 @@ buttons.forEach((button, index) => {
     }
     if (puzzle.numbers[index] === puzzle.answer) {
       score += puzzle.reward;
+      if (isBarbakooma) correctAnswers++;
       finishAttempt('Rigtigt!', true);
     } else {
       score = Math.max(0, score - 1);
@@ -218,6 +242,7 @@ start.addEventListener('click', () => {
   board.setAttribute('aria-label', shapes[shape].label);
   records.hidden = true;
   score = startingScore;
+  correctAnswers = 0;
   scoreDisplay.textContent = score;
   errors = 0;
   feedback.textContent = '';
