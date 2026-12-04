@@ -59,12 +59,20 @@
 .equation-math {
   display:flex;
   align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:.18em;
+  width:100%;
   min-width:0;
-  overflow-wrap:anywhere;
   font:700 clamp(1rem, 4.5vw, 2rem)/1.2 system-ui,sans-serif;
+}
+.equation-math.is-scrollable { overflow-x:auto; }
+.equation-expression {
+  display:flex;
+  flex:none;
+  align-items:center;
+  width:max-content;
+  max-width:none;
+  margin-inline:auto;
+  gap:.18em;
+  white-space:nowrap;
 }
 .equation-workspace .equation-chip {
   font:inherit;

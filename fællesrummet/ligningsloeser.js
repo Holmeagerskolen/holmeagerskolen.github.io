@@ -203,9 +203,11 @@ function save(next, description, animateSide, departingControl) {
     motion.finished.then(()=>ghost.remove(),()=>ghost.remove());
   }
   if (!reducedMotion.matches) {
-    panel.querySelector('.equation-math').animate([
+    const box=panel.querySelector('.equation-math');
+    const stretch=Math.max(1,Math.min(1.11,box.clientWidth/box.firstElementChild.offsetWidth));
+    box.animate([
       {transform:'scale(1)'},
-      {transform:'scale(1.11,.88)'},
+      {transform:'scale('+stretch+',.88)'},
       {transform:'scale(.96,1.07)'},
       {transform:'scale(1)'}
     ],{duration:375,delay:ghost ? 190 : 0,easing:'ease-out'});
@@ -302,6 +304,8 @@ function displayProduct(line,expression,possible,from,scope) {
 
 function renderSide(panel,expression,from) {
   const line=element('div',undefined,'equation-math');
+  const expressionLine=element('div',undefined,'equation-expression');
+  line.append(expressionLine);
   line.tabIndex=-1;
   line.setAttribute('aria-label',(from===0?'Venstre side: ':'Højre side: ')+notation(expression));
   const tools=element('div',undefined,'equation-side-tools');
@@ -314,21 +318,21 @@ function renderSide(panel,expression,from) {
       if (term.kind==='product' && factors(term).some(part=>part.kind==='sum')) {
         const inner=movable(term).filter(move=>move.kind==='factor').map(move=>({...move,from,scope:index}));
         if (inner.length) {
-          if (index>0 && !sign.negative) line.append('+');
+          if (index>0 && !sign.negative) expressionLine.append('+');
           const product=element('span',undefined,'equation-product');
           displayProduct(product,term,inner,from,index);
-          line.append(product);
+          expressionLine.append(product);
           return;
         }
       }
-      line.append(moveChip(possible[index],sign.value,sign.value.kind==='sum',prefix));
+      expressionLine.append(moveChip(possible[index],sign.value,sign.value.kind==='sum',prefix));
     });
   } else if (expression.kind==='product' && simplified &&
       (factors(expression).every(part=>rationalValue(part)) ||
        (expression.left.kind==='sum' && expression.right.kind==='sum'))) {
-    line.append(calculation(expression,simplified,from));
+    expressionLine.append(calculation(expression,simplified,from));
   } else if (expression.kind==='product') {
-    displayProduct(line,expression,possible,from);
+    displayProduct(expressionLine,expression,possible,from);
   } else if (expression.kind==='fraction') {
     if (simplified) {
       const control=calculation(expression,simplified,from);
@@ -346,17 +350,17 @@ function renderSide(panel,expression,from) {
         });
         bindDrag(denominator,move);
       }
-      line.append(control);
+      expressionLine.append(control);
     } else if (possible.length) {
       const fraction=element('span',undefined,'equation-fraction');
       fraction.append(math(expression.left),moveChip(possible[0],possible[0].value));
-      line.append(fraction);
-    } else line.append(math(expression));
+      expressionLine.append(fraction);
+    } else expressionLine.append(math(expression));
   } else if (simplified) {
-    line.append(calculation(expression,simplified,from));
+    expressionLine.append(calculation(expression,simplified,from));
   } else if (possible.length) {
-    line.append(moveChip(possible[0],expression));
-  } else line.append(math(expression));
+    expressionLine.append(moveChip(possible[0],expression));
+  } else expressionLine.append(math(expression));
   const action=inverse(current(),from);
   if (action) {
     tools.append(button(expression.kind==='root'?'Opløft i anden':'Tag kvadratrod',()=>{
@@ -390,9 +394,30 @@ function beginEditing() {
   cancelNextPractice();
 }
 
+function fitExpression(panel) {
+  const box=panel.querySelector('.equation-math');
+  const line=box?.firstElementChild;
+  if (!line || !box.clientWidth) return;
+  line.style.fontSize='';
+  const available=box.clientWidth-4;
+  let size=parseFloat(getComputedStyle(box).fontSize);
+  const minimum=7;
+  for (let attempt=0; attempt<4 && line.offsetWidth>available && size>minimum; attempt++) {
+    size=Math.max(minimum,Math.floor(size*available/line.offsetWidth));
+    line.style.fontSize=size+'px';
+  }
+  box.classList.toggle('is-scrollable',line.offsetWidth>available);
+}
+
+const equationResize = new ResizeObserver(entries=>{
+  for (const {target} of entries) fitExpression(target);
+});
+for (const panel of panels) equationResize.observe(panel);
+
 function render() {
   options=[];
   current().forEach((expression,index)=>renderSide(panels[index],expression,index));
+  for (const panel of panels) fitExpression(panel);
   refreshSelection();
   steps.replaceChildren(...history.map(({sides,description})=>{
     const row=element('li');
