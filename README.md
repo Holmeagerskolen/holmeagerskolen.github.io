@@ -24,7 +24,7 @@ including its statistics and duel, remains available through the game card.
 Links to `#spil`, `#statistik` and `#duel` continue to open those views.
 Tabeltræning practices a selected table from 1 to 10 times the chosen number.
 The multiplication stays visible while the result fades by four percentage
-points per correct answer and becomes two points more visible for each five
+points per correct answer and becomes ten points more visible for each five
 seconds without an answer. A candy-cane bar shows the remaining time. Practice
 continues when the result is invisible.
 

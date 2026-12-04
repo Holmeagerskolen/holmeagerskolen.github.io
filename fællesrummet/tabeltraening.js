@@ -35,7 +35,7 @@ function renderVisibility() {
 function updateTimer(now = performance.now()) {
   if (now >= nextPenaltyAt) {
     const elapsedPeriods = Math.floor((now - nextPenaltyAt) / 5000) + 1;
-    visibility = Math.min(50, visibility + elapsedPeriods);
+    visibility = Math.min(50, visibility + 5 * elapsedPeriods);
     nextPenaltyAt += elapsedPeriods * 5000;
     renderVisibility();
   }
