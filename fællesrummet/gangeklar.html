@@ -7,14 +7,15 @@
   <title>Gangeklar · Holmeagerskolen</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css?v=regnearter-v1">
-  <script defer src="game.js?v=gangebara-v1"></script>
+  <link rel="stylesheet" href="regnearter.css?v=1">
+  <script defer src="game.js?v=gangeklar-home-v1"></script>
   <script type="module" src="account.js?v=barbara-v4"></script>
   <script type="module" src="duel.js?v=round-choice-v1"></script>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html"><span aria-hidden="true">×</span> Gangeklar</a>
-    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="#spil" aria-current="page">Gangeklar</a><a href="regnearter.html">De 4 regnearter</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a></nav>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html" aria-current="page">Gangeklar</a><a href="regnearter.html">De 4 regnearter</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a></nav>
     <div class="top-actions">
       <p>Holmeagerskolen</p>
       <div id="account-session" class="account-session" hidden>
@@ -35,8 +36,16 @@
     <span class="christmas-right">🔔</span>
   </div>
   <main>
-    <section id="spil" aria-labelledby="game-title">
-      <h1 id="game-title" class="sr-only">Gangeklar</h1>
+    <section id="gangeklar-home" class="arithmetic-home" aria-labelledby="gangeklar-title">
+      <h1 id="gangeklar-title">Gangeklar</h1>
+      <p>Vælg et spil, og øv dig på gangetabellerne.</p>
+      <div class="arithmetic-games">
+        <a href="#spil"><span aria-hidden="true">×</span><strong>Tabelspil</strong></a>
+        <a href="tabeltraening.html"><span aria-hidden="true">123</span><strong>Tabeltræning</strong></a>
+      </div>
+    </section>
+    <section id="spil" aria-labelledby="game-title" hidden>
+      <h1 id="game-title" class="sr-only">Tabelspil</h1>
       <div class="layout">
         <aside class="settings" aria-labelledby="tables-title">
           <h2 id="tables-title">Vælg tabeller</h2>
@@ -44,6 +53,7 @@
           <div class="tables" id="tables"></div>
           <button type="button" class="start" id="start">Start runde <span aria-hidden="true">↗</span></button>
           <a class="stats-link duel-link" href="#duel">Spil en duel</a>
+          <a class="stats-link duel-link" href="gangeklar.html">← Gangeklar</a>
         </aside>
         <section class="game" aria-labelledby="round-title">
           <div class="round-top"><h2 id="round-title">Din runde</h2><span id="counter"></span><button type="button" class="stats-link" id="stop-round">Stop runde</button><a class="stats-link" href="#statistik">Min statistik</a></div>
@@ -121,7 +131,7 @@
         <button id="duel-ready" type="button" hidden>Bliv i spillet</button>
         <button id="duel-leave" type="button">Tilbage til duellobbyen</button>
       </div>
-      <a href="#spil">Tilbage til Gangeklar</a>
+      <a href="#spil">Tilbage til Tabelspil</a>
     </section>
     <section id="statistik" aria-labelledby="stats-title" hidden>
       <div class="stats-header">
@@ -130,6 +140,7 @@
       </div>
       <p id="stats-empty">Gennemfør en runde for at få din første tid på grafen.</p>
       <svg id="stats-chart" viewBox="0 0 640 360" role="img" aria-label="Tid pr. gennemført spil" hidden></svg>
+      <a href="#spil">Tilbage til Tabelspil</a>
     </section>
     <p class="storage-notice" id="storage-notice" hidden role="status">Browseren kunne ikke gemme din statistik. Du kan se tallene, indtil du lukker siden.</p>
   </main>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#123d32">
+  <title>Tabeltræning · Gangeklar</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=regnearter-v1">
+  <link rel="stylesheet" href="tabeltraening.css?v=3">
+  <script src="tabeltraening.js?v=3" defer></script>
+  <script type="module" src="account.js?v=barbara-v4"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="gangeklar.html"><span aria-hidden="true">×</span> Gangeklar</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html" aria-current="page">Gangeklar</a><a href="regnearter.html">De 4 regnearter</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a></nav>
+    <div class="top-actions">
+      <p>Holmeagerskolen</p>
+      <div id="account-session" class="account-session" hidden><span id="account-user"></span><a class="account-trophies" href="trofaerum.html">🏆 Trofærummet</a><button id="account-logout" type="button">Log ud</button><span id="logout-status" role="status"></span></div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <main class="table-practice">
+    <h1>Tabeltræning</h1>
+    <p>Vælg en tabel, og skriv resultatet. Det bliver mindre synligt ved hvert svar og mere synligt for hver 5 sekunder uden svar.</p>
+    <section class="table-practice-card" aria-labelledby="practice-choice-title">
+      <h2 id="practice-choice-title">Vælg en tabel</h2>
+      <div id="practice-tables" class="tables" aria-label="Vælg tabel"></div>
+      <div id="practice-round" hidden>
+        <p id="practice-progress" aria-live="polite"></p>
+        <div class="practice-timer-wrap">
+          <div id="practice-timer" class="practice-timer" role="progressbar" aria-label="Tid tilbage" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5">
+            <svg class="practice-cane" aria-hidden="true">
+              <defs>
+                <pattern id="cane-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="12" height="12" fill="#fffdf7"/>
+                  <rect width="6" height="12" fill="#b7283f"/>
+                </pattern>
+              </defs>
+              <path pathLength="100" stroke="#8c2935" stroke-width="12"/>
+              <path pathLength="100" stroke="url(#cane-stripes)" stroke-width="10"/>
+            </svg>
+          </div>
+        </div>
+        <div class="practice-number-space"><span id="practice-equation"></span><span id="practice-number"></span></div>
+        <p id="practice-hidden" hidden>Resultatet er nu helt skjult.</p>
+        <form id="practice-form">
+          <label class="sr-only" for="practice-answer">Skriv resultatet</label>
+          <input id="practice-answer" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="Skriv resultatet" required>
+          <button type="submit">Svar</button>
+        </form>
+        <p id="practice-feedback" role="status"></p>
+      </div>
+    </section>
+    <a class="practice-back" href="gangeklar.html">← Tilbage til Gangeklar</a>
+  </main>
+</body>
+</html>

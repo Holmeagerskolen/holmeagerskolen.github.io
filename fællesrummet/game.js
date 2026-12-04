@@ -240,7 +240,10 @@ byId('stats-choice').addEventListener('change', drawChart);
 function showPage() {
   const showingStats = location.hash === '#statistik';
   const showingDuel = !isGangebara && location.hash === '#duel';
-  byId('spil').hidden = showingStats || showingDuel;
+  const showingHome = !isGangebara && location.hash !== '#spil' && !showingStats && !showingDuel;
+  const home = byId('gangeklar-home');
+  if (home) home.hidden = !showingHome;
+  byId('spil').hidden = showingHome || showingStats || showingDuel;
   const duel = byId('duel');
   if (duel) duel.hidden = !showingDuel;
   byId('statistik').hidden = !showingStats;
