@@ -8,8 +8,8 @@
   <title>The Expedition · Fællesrummet</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css?v=tools-menu-v2">
-  <link rel="stylesheet" href="the-expedition.css">
-  <script type="module" src="the-expedition.js"></script>
+  <link rel="stylesheet" href="the-expedition.css?v=auto-answer-v1">
+  <script type="module" src="the-expedition.js?v=auto-answer-v1"></script>
   <script type="module" src="account.js?v=table-mastery-v1"></script>
 </head>
 <body>
@@ -35,10 +35,7 @@
         <h2 id="expedition-question"></h2>
         <form id="expedition-form">
           <label for="expedition-answer">Dit svar</label>
-          <div class="expedition-answer-row">
-            <input id="expedition-answer" type="text" autocomplete="off" spellcheck="false" required>
-            <button type="submit">Svar</button>
-          </div>
+          <input id="expedition-answer" type="text" autocomplete="off" spellcheck="false" required>
         </form>
         <p id="expedition-feedback" role="status"></p>
       </div>

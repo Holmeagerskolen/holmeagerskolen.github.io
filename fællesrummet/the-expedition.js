@@ -60,14 +60,9 @@ function start() {
     }
   }
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (index >= questions.length) return;
-    if (answer.value.trim().toLowerCase() !== questions[index].answer.trim().toLowerCase()) {
-      feedback.textContent = 'Prøv igen.';
-      answer.select();
-      return;
-    }
+  function advanceIfCorrect() {
+    if (index >= questions.length ||
+        answer.value.trim().toLowerCase() !== questions[index].answer.trim().toLowerCase()) return false;
     unlocked = Math.max(unlocked, index + 1);
     try {
       localStorage.setItem(progressKey, String(unlocked));
@@ -75,6 +70,20 @@ function start() {
       // Continue even if the browser blocks storage.
     }
     show(index + 1, true);
+    return true;
+  }
+
+  answer.addEventListener('input', event => {
+    feedback.textContent = '';
+    if (!event.isComposing) advanceIfCorrect();
+  });
+  answer.addEventListener('compositionend', advanceIfCorrect);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (answer.value.trim() && !advanceIfCorrect()) {
+      feedback.textContent = 'Prøv igen.';
+      answer.select();
+    }
   });
   document.querySelector('#expedition-resume').addEventListener('click', () => show(unlocked, true));
   page.hidden = false;

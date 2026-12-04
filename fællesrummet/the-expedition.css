@@ -23,10 +23,9 @@
   overflow-wrap:anywhere;
 }
 #expedition-form label { display:block; margin-bottom:.35rem; font-weight:700; }
-.expedition-answer-row { display:flex; flex-wrap:wrap; gap:.5rem; }
-.expedition-answer-row input {
-  flex:1 1 11rem;
-  min-width:0;
+#expedition-answer {
+  width:100%;
+  font:inherit;
   border:1px solid var(--line);
   border-radius:.55rem;
   padding:.55rem .7rem;
@@ -41,7 +40,6 @@
   background:var(--paper);
   color:var(--ink);
 }
-.expedition-answer-row button { background:var(--yellow); color:#172e28; }
 #expedition-feedback { min-height:1.5em; margin-top:.5rem; color:var(--berry); }
 #expedition-review { margin-top:.9rem; padding-top:.7rem; border-top:1px solid var(--line); }
 #expedition-review summary { cursor:pointer; font-weight:700; }
