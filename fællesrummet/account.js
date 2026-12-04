@@ -173,6 +173,10 @@ async function connect() {
   const {data} = await client.auth.getSession();
   user = data.session?.user;
   showAccount();
+  if (document.getElementById('practice-tables')) {
+    const {connectPractice} = await import('./tabeltraening.js?v=mastery-v1');
+    void connectPractice(client, user);
+  }
   await save2048Trophy();
   bindAccountLogout(client, () => {
     user = undefined;

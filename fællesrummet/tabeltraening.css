@@ -21,3 +21,20 @@
 #practice-form button { padding:.75rem 1rem; border:0; border-radius:.6rem; color:#172e28; background:var(--yellow); font-weight:850; }
 #practice-feedback { min-height:1.5em; margin-top:.5rem; color:var(--muted); }
 .practice-back { display:inline-block; font-weight:700; }
+
+.table-practice .tables button.is-mastered {
+  background:#19593d;
+  border-color:#287e57;
+  color:#fffdf7;
+}
+.table-practice .tables button.is-mastered[aria-pressed="true"] {
+  outline:2px solid #d59b28;
+  outline-offset:2px;
+}
+.table-practice .tables button.is-mastered:focus-visible {
+  outline:3px solid #8a56ea;
+  outline-offset:3px;
+}
+#practice-mastery-status:not(:empty), #practice-login {
+  margin-bottom:.6rem;
+}

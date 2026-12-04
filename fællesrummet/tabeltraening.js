@@ -17,6 +17,14 @@ new ResizeObserver(([entry]) => {
 const form = document.getElementById('practice-form');
 const answer = document.getElementById('practice-answer');
 const feedback = document.getElementById('practice-feedback');
+const masteryStatus = document.getElementById('practice-mastery-status');
+const retry = document.getElementById('practice-save-retry');
+const mastered = new Set();
+const saved = new Set();
+let practiceClient;
+let saving = false;
+let hiddenRounds = 0;
+let hiddenRound = false;
 
 let table;
 let factor;
@@ -25,6 +33,55 @@ let visibility;
 let nextPenaltyAt;
 let timerInterval;
 let previousRemaining = 0;
+
+function renderMastery() {
+  for (const [index, button] of Array.from(tables.children).entries()) {
+    const tableNumber = index + 1;
+    const complete = mastered.has(tableNumber);
+    button.classList.toggle('is-mastered', complete);
+    button.setAttribute('aria-label', tableNumber + '-tabellen' + (complete ? ', mestret' : ''));
+  }
+  masteryStatus.textContent = saved.size === 9
+    ? 'Du har optjent Tabelmesteren! Se trofæet i Trofærummet.'
+    : mastered.size + ' af 9 tabeller mestret.';
+}
+
+export async function connectPractice(client, user) {
+  document.getElementById('practice-login').hidden = Boolean(user);
+  if (!user) return;
+  practiceClient = client;
+  await saveMastery();
+}
+
+async function saveMastery() {
+  if (!practiceClient || saving) return;
+  saving = true;
+  retry.hidden = true;
+  try {
+    const {data, error} = await practiceClient.rpc('my_table_practice_mastery');
+    if (error) throw error;
+    for (const {table_number} of data) {
+      mastered.add(table_number);
+      saved.add(table_number);
+    }
+    for (const tableNumber of mastered) {
+      if (saved.has(tableNumber)) continue;
+      const {error: saveError} = await practiceClient.rpc('complete_table_practice', {p_table_number: tableNumber});
+      if (saveError) throw saveError;
+      saved.add(tableNumber);
+    }
+    renderMastery();
+  } catch (error) {
+    renderMastery();
+    masteryStatus.textContent += ' Kunne ikke synkronisere med din spillerkonto.';
+    retry.hidden = false;
+    console.error('Kunne ikke synkronisere Tabeltræning.', error);
+  } finally {
+    saving = false;
+  }
+}
+
+retry.addEventListener('click', saveMastery);
 
 function renderVisibility() {
   number.style.opacity = visibility / 50;
@@ -36,6 +93,9 @@ function updateTimer(now = performance.now()) {
   if (now >= nextPenaltyAt) {
     const elapsedPeriods = Math.floor((now - nextPenaltyAt) / 5000) + 1;
     visibility = Math.min(50, visibility + 5 * elapsedPeriods);
+    hiddenRound = false;
+    hiddenRounds = 0;
+    renderProgress();
     nextPenaltyAt += elapsedPeriods * 5000;
     renderVisibility();
   }
@@ -48,8 +108,14 @@ function updateTimer(now = performance.now()) {
   timer.setAttribute('aria-valuetext', seconds + ' sekunder tilbage');
 }
 
+function renderProgress() {
+  progress.textContent = table + '-tabellen · Tal ' + factor + ' af 10 · Runde ' + (completedRounds + 1)
+    + (mastered.has(table) ? ' · Mestret' : ' · Skjulte omgange ' + hiddenRounds + ' af 3');
+}
+
 function renderQuestion() {
-  progress.textContent = table + '-tabellen · Tal ' + factor + ' af 10 · Runde ' + (completedRounds + 1);
+  if (factor === 1) hiddenRound = visibility === 0;
+  renderProgress();
   equation.textContent = table + ' × ' + factor + ' =';
   number.textContent = table * factor;
   renderVisibility();
@@ -70,6 +136,7 @@ for (let choice = 1; choice <= 9; choice++) {
     table = choice;
     factor = 1;
     completedRounds = 0;
+    hiddenRounds = 0;
     visibility = 50;
     for (const other of tables.children) other.setAttribute('aria-pressed', String(other === button));
     round.hidden = false;
@@ -80,6 +147,7 @@ for (let choice = 1; choice <= 9; choice++) {
   });
   tables.append(button);
 }
+renderMastery();
 
 function advance() {
   updateTimer();
@@ -88,6 +156,12 @@ function advance() {
   if (factor > 10) {
     factor = 1;
     completedRounds++;
+    hiddenRounds = hiddenRound ? Math.min(3, hiddenRounds + 1) : 0;
+    if (hiddenRounds === 3 && !mastered.has(table)) {
+      mastered.add(table);
+      renderMastery();
+      void saveMastery();
+    }
   }
   renderQuestion();
 }

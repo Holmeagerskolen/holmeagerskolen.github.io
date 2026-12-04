@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="background">
+      <stop stop-color="#285944"/>
+      <stop offset="1" stop-color="#10241e"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="100%">
+      <stop stop-color="#ffebad"/>
+      <stop offset=".5" stop-color="#eeb953"/>
+      <stop offset="1" stop-color="#a96625"/>
+    </linearGradient>
+    <linearGradient id="jade" x2="0" y2="100%">
+      <stop stop-color="#a3eec2"/>
+      <stop offset="1" stop-color="#36976b"/>
+    </linearGradient>
+    <rect id="tile" width="12" height="12" rx="2" fill="url(#jade)" stroke="#184529"/>
+  </defs>
+  <rect width="128" height="128" fill="url(#background)"/>
+  <circle cx="64" cy="64" r="58" fill="none" stroke="#f6ca74" opacity=".45"/>
+  <path d="M37 33H21v10c0 12 9 21 22 22m48-32h16v10c0 12-9 21-22 22"
+    fill="none" stroke="#efbc58" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M57 77h14v19l15 5v8H42v-8l15-5z" fill="url(#gold)" stroke="#663d21" stroke-width="2"/>
+  <path d="M32 24h64v30c0 17-11 30-32 35-21-5-32-18-32-35z"
+    fill="url(#gold)" stroke="#663d21" stroke-width="2"/>
+  <path d="M37 29h54" stroke="#fffae1" stroke-width="2" stroke-linecap="round"/>
+  <use href="#tile" x="43" y="34"/><use href="#tile" x="58" y="34"/><use href="#tile" x="73" y="34"/>
+  <use href="#tile" x="43" y="49"/><use href="#tile" x="58" y="49"/><use href="#tile" x="73" y="49"/>
+  <use href="#tile" x="43" y="64"/><use href="#tile" x="58" y="64"/><use href="#tile" x="73" y="64"/>
+  <g fill="#ffe6a4">
+    <path d="m19 68 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    <path d="m108 70 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <path d="m64 9 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </g>
+</svg>

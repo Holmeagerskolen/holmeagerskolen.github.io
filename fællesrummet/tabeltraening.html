@@ -7,9 +7,9 @@
   <title>Tabeltræning · Gangeklar</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css?v=regnearter-v1">
-  <link rel="stylesheet" href="tabeltraening.css?v=3">
-  <script src="tabeltraening.js?v=4" defer></script>
-  <script type="module" src="account.js?v=barbara-v4"></script>
+  <link rel="stylesheet" href="tabeltraening.css?v=mastery-v1">
+  <script type="module" src="tabeltraening.js?v=mastery-v1"></script>
+  <script type="module" src="account.js?v=table-mastery-v1"></script>
 </head>
 <body>
   <header class="top">
@@ -28,9 +28,13 @@
   <main class="table-practice">
     <h1>Tabeltræning</h1>
     <p>Vælg en tabel, og skriv resultatet. Det bliver mindre synligt ved hvert svar og mere synligt for hver 5 sekunder uden svar.</p>
+    <p>Gennemfør tre omgange i træk med skjulte svar på hver tabel for at optjene trofæet.</p>
     <section class="table-practice-card" aria-labelledby="practice-choice-title">
       <h2 id="practice-choice-title">Vælg en tabel</h2>
       <div id="practice-tables" class="tables" aria-label="Vælg tabel"></div>
+      <p id="practice-mastery-status" role="status"></p>
+      <p id="practice-login" hidden><a href="index.html">Log ind</a> for at gemme dine mestrede tabeller og optjene trofæet.</p>
+      <button id="practice-save-retry" type="button" class="game-action" hidden>Prøv at synkronisere igen</button>
       <div id="practice-round" hidden>
         <p id="practice-progress" aria-live="polite"></p>
         <div class="practice-timer-wrap">

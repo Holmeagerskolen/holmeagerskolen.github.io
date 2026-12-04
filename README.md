@@ -39,6 +39,9 @@ rooms, adds separately listed division rooms and ratings, and creates a separate
 solo leaderboard. Run `supabase/test_divisionsdyst.sql` to verify room isolation,
 division answers, live progress, and rating.
 
+Run `supabase/table_practice_trophy.sql` before publishing Tabelmesteren.
+The migration stores mastery for each table on the player account.
+
 Run `supabase/trophies.sql` after `supabase/ratings.sql` to enable the account
 trophy room and its rating milestones.
 
