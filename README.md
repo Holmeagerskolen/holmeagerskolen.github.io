@@ -42,6 +42,8 @@ division answers, live progress, and rating.
 Run `supabase/table_practice_trophy.sql` before publishing Tabelmesteren.
 The migration stores mastery for each table on the player account.
 
+Run `supabase/expedition_trophy.sql` before publishing The Expedition trophy.
+
 Run `supabase/trophies.sql` after `supabase/ratings.sql` to enable the account
 trophy room and its rating milestones.
 

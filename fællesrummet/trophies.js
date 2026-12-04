@@ -21,6 +21,7 @@ function renderTrophies(trophies) {
     const images = {
       'gangeklar_under_5_min': 'gangetabel-under-5-min.png',
       'hundred_under_5_min': 'hundred.png',
+      'expedition_completed': 'theexpedition.png',
       'table_practice_master': 'tabelmesteren.svg',
       'barbara_unicorn': 'enhjoerning.svg'
     };
@@ -45,6 +46,7 @@ function renderTrophies(trophies) {
       const game = document.createElement('small');
       game.textContent = trophy.code === 'barbara_unicorn' ? 'Fællesrummet'
         : trophy.game === 'hundred' ? '1–100'
+        : trophy.game === 'expedition' ? 'The Expedition'
         : trophy.game === 'table_practice' ? 'Tabeltræning' : 'Gangeklar';
 
       const description = document.createElement('p');
@@ -85,20 +87,23 @@ async function connect() {
 
   const [{data: trophies, error}, {data: barbaraTrophies, error: barbaraError},
     {data: hundredTrophies, error: hundredError},
-    {data: practiceTrophies, error: practiceError}] = await Promise.all([
+    {data: practiceTrophies, error: practiceError},
+    {data: expeditionTrophies, error: expeditionError}] = await Promise.all([
     client.rpc('my_trophies'),
     client.rpc('my_barbara_trophy'),
     client.rpc('my_hundred_trophy'),
-    client.rpc('my_table_practice_trophy')
+    client.rpc('my_table_practice_trophy'),
+    client.rpc('my_expedition_trophy')
   ]);
   if (error) throw error;
   if (barbaraError) throw barbaraError;
   if (hundredError) throw hundredError;
   if (practiceError && practiceError.code !== 'PGRST202') throw practiceError;
+  if (expeditionError && expeditionError.code !== 'PGRST202') throw expeditionError;
 
   content.hidden = false;
   renderTrophies([...trophies.filter(trophy => trophy.game === 'gangeklar'),
-    ...hundredTrophies, ...(practiceTrophies ?? []), ...barbaraTrophies]);
+    ...hundredTrophies, ...(practiceTrophies ?? []), ...(expeditionTrophies ?? []), ...barbaraTrophies]);
 }
 
 connect().catch(error => {

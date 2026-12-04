@@ -181,6 +181,10 @@ async function connect() {
   const {data} = await client.auth.getSession();
   user = data.session?.user;
   showAccount();
+  if (document.getElementById('expedition')) {
+    const {connectExpedition} = await import('./the-expedition.js?v=expedition-trophy-v1');
+    connectExpedition(client, user);
+  }
   if (document.getElementById('practice-tables')) {
     const {connectPractice} = await import('./tabeltraening.js?v=mastery-v1');
     void connectPractice(client, user);

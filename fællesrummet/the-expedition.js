@@ -2,13 +2,15 @@ import {questions} from './expedition-questions.js';
 
 const entryKey = 'faellesrummet-expedition-entry';
 const progressKey = 'faellesrummet-expedition-progress';
-if (sessionStorage.getItem(entryKey) === 'open') {
-  start();
-} else {
-  location.replace('index.html');
+export function connectExpedition(client, user) {
+  if (!user || sessionStorage.getItem(entryKey) !== 'open') {
+    location.replace('index.html');
+    return;
+  }
+  start(client, user.id);
 }
 
-function start() {
+function start(client, playerId) {
   const page = document.querySelector('#expedition');
   const round = document.querySelector('#expedition-round');
   const progress = document.querySelector('#expedition-progress');
@@ -20,11 +22,43 @@ function start() {
   const finished = document.querySelector('#expedition-finished');
   const review = document.querySelector('#expedition-review');
   const steps = document.querySelector('#expedition-steps');
+  const trophyStatus = document.querySelector('#expedition-trophy-status');
+  const retry = document.querySelector('#expedition-trophy-retry');
+  const playerProgress = progressKey + ':' + playerId;
+  let trophySaved = false;
+  let savingTrophy = false;
+
+  async function saveTrophy() {
+    if (trophySaved || savingTrophy || unlocked !== questions.length) return;
+    savingTrophy = true;
+    retry.hidden = true;
+    trophyStatus.textContent = 'Gemmer trofæet …';
+    try {
+      const {error} = await client.rpc('complete_expedition');
+      if (error) throw error;
+      trophySaved = true;
+      trophyStatus.textContent = 'Trofæet er gemt på din spillerkonto.';
+    } catch (error) {
+      trophyStatus.textContent = 'Trofæet kunne ikke gemmes lige nu.';
+      retry.hidden = false;
+      console.error('Kunne ikke gemme The Expedition-trofæet.', error);
+    } finally {
+      savingTrophy = false;
+    }
+  }
+
+  retry.addEventListener('click', saveTrophy);
 
   let unlocked = 0;
   try {
-    const saved = Number(localStorage.getItem(progressKey));
+    const current = localStorage.getItem(playerProgress);
+    const legacy = current === null ? localStorage.getItem(progressKey) : null;
+    const saved = Number(current ?? legacy);
     if (Number.isInteger(saved) && saved >= 0 && saved <= questions.length) unlocked = saved;
+    if (legacy !== null) {
+      localStorage.setItem(playerProgress, String(unlocked));
+      localStorage.removeItem(progressKey);
+    }
   } catch {
     // Progress is still available for the current page.
   }
@@ -55,8 +89,9 @@ function start() {
       answer.value = '';
       feedback.textContent = '';
       if (focus) answer.focus();
-    } else if (focus) {
-      finished.querySelector('h2').focus();
+    } else {
+      if (focus) finished.querySelector('h2').focus();
+      void saveTrophy();
     }
   }
 
@@ -65,7 +100,7 @@ function start() {
         answer.value.trim().toLowerCase() !== questions[index].answer.trim().toLowerCase()) return false;
     unlocked = Math.max(unlocked, index + 1);
     try {
-      localStorage.setItem(progressKey, String(unlocked));
+      localStorage.setItem(playerProgress, String(unlocked));
     } catch {
       // Continue even if the browser blocks storage.
     }

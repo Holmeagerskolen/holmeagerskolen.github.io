@@ -9,8 +9,7 @@
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css?v=tools-menu-v2">
   <link rel="stylesheet" href="the-expedition.css?v=space-flight-v1">
-  <script type="module" src="the-expedition.js?v=space-flight-v1"></script>
-  <script type="module" src="account.js?v=table-mastery-v1"></script>
+  <script type="module" src="account.js?v=expedition-trophy-v1"></script>
 </head>
 <body class="expedition-page">
   <header class="top">
@@ -45,7 +44,10 @@
         <div id="expedition-finished" hidden>
           <img src="assets/trophies/theexpedition.png" alt="The Expedition-trofæet" width="120" height="120">
           <h2 tabindex="-1">The Expedition gennemført!</h2>
-          <p>Du løste alle 49 gåder og låste op for trofæet.</p>
+          <p>Du løste alle 49 gåder.</p>
+          <p id="expedition-trophy-status" role="status"></p>
+          <button id="expedition-trophy-retry" type="button" hidden>Prøv at gemme igen</button>
+          <a href="trofaerum.html">Se Trofærummet</a>
         </div>
         <details id="expedition-review" hidden>
           <summary>Spil en tidligere gåde igen</summary>
