@@ -34,7 +34,15 @@ giftButton?.addEventListener('click', () => {
 });
 
 giftText?.addEventListener('input', () => {
-  if (user && giftText.value.trim().toLowerCase() === 'barbara') {
+  if (!user) return;
+  const word = giftText.value.trim().toLocaleLowerCase('da-DK');
+  if (word === 'gåde') {
+    sessionStorage.setItem('faellesrummet-expedition-entry', 'open');
+    giftText.value = '';
+    window.location.assign('the-expedition.html');
+    return;
+  }
+  if (word === 'barbara') {
     setBarbaraTheme(true);
     const unlockingUser = user;
     void unlockBarbaraTrophy(giftText.value, unlockingUser).catch(error => {
