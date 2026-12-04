@@ -1,3 +1,4 @@
+import {fetchExpeditionTrophy} from './expedition-progress.js';
 import {bindAccountLogout, renderAccountHeader} from './account-header.js?v=barbara-v4';
 
 const status = document.getElementById('trophy-status');
@@ -93,7 +94,7 @@ async function connect() {
     client.rpc('my_barbara_trophy'),
     client.rpc('my_hundred_trophy'),
     client.rpc('my_table_practice_trophy'),
-    client.rpc('my_expedition_trophy')
+    fetchExpeditionTrophy(client, user.id)
   ]);
   if (error) throw error;
   if (barbaraError) throw barbaraError;

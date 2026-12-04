@@ -1,7 +1,7 @@
 import {questions} from './expedition-questions.js';
+import {readExpeditionProgress, saveExpeditionProgress} from './expedition-progress.js';
 
 const entryKey = 'faellesrummet-expedition-entry';
-const progressKey = 'faellesrummet-expedition-progress';
 export function connectExpedition(client, user) {
   if (!user || sessionStorage.getItem(entryKey) !== 'open') {
     location.replace('index.html');
@@ -24,7 +24,6 @@ function start(client, playerId) {
   const steps = document.querySelector('#expedition-steps');
   const trophyStatus = document.querySelector('#expedition-trophy-status');
   const retry = document.querySelector('#expedition-trophy-retry');
-  const playerProgress = progressKey + ':' + playerId;
   let trophySaved = false;
   let savingTrophy = false;
 
@@ -49,19 +48,7 @@ function start(client, playerId) {
 
   retry.addEventListener('click', saveTrophy);
 
-  let unlocked = 0;
-  try {
-    const current = localStorage.getItem(playerProgress);
-    const legacy = current === null ? localStorage.getItem(progressKey) : null;
-    const saved = Number(current ?? legacy);
-    if (Number.isInteger(saved) && saved >= 0 && saved <= questions.length) unlocked = saved;
-    if (legacy !== null) {
-      localStorage.setItem(playerProgress, String(unlocked));
-      localStorage.removeItem(progressKey);
-    }
-  } catch {
-    // Progress is still available for the current page.
-  }
+  let unlocked = readExpeditionProgress(playerId);
   let index = unlocked;
 
   function show(next, focus = false) {
@@ -99,11 +86,7 @@ function start(client, playerId) {
     if (index >= questions.length ||
         answer.value.trim().toLowerCase() !== questions[index].answer.trim().toLowerCase()) return false;
     unlocked = Math.max(unlocked, index + 1);
-    try {
-      localStorage.setItem(playerProgress, String(unlocked));
-    } catch {
-      // Continue even if the browser blocks storage.
-    }
+    saveExpeditionProgress(playerId, unlocked);
     show(index + 1, true);
     return true;
   }

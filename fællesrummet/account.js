@@ -182,7 +182,7 @@ async function connect() {
   user = data.session?.user;
   showAccount();
   if (document.getElementById('expedition')) {
-    const {connectExpedition} = await import('./the-expedition.js?v=expedition-trophy-v1');
+    const {connectExpedition} = await import('./the-expedition.js?v=expedition-trophy-v2');
     connectExpedition(client, user);
   }
   if (document.getElementById('practice-tables')) {
