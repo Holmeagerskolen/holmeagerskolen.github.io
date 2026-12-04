@@ -3,6 +3,7 @@ import {barbaraThemeKey, bindAccountLogout, renderAccountHeader} from './account
 const form = document.getElementById('account-form');
 const accountPanel = document.getElementById('account-panel');
 const accountStatus = document.getElementById('account-status');
+const scoreGame = document.body.dataset.variant === 'division' ? 'divisionsdyst' : 'gangeklar';
 const leaderboardStatus = document.getElementById('leaderboard-status');
 const leaderboard = document.getElementById('leaderboard-list');
 const trophyAwardStatus = document.getElementById('trophy-award-status');
@@ -154,7 +155,7 @@ async function connect() {
       leaderboardStatus.replaceChildren(link, ' for at se ranglisten.');
       return;
     }
-    const {data, error} = await client.rpc('gangeklar_top_five');
+    const {data, error} = await client.rpc(scoreGame + '_top_five');
     if (error) {
       leaderboardStatus.textContent = 'Ranglisten er ikke tilgængelig lige nu.';
       return;
@@ -224,7 +225,7 @@ async function connect() {
   if (leaderboard) {
     document.addEventListener('gangeklar:finished', async event => {
       if (!user) return;
-      const {error} = await client.rpc('gangeklar_submit_score', {
+      const {error} = await client.rpc(scoreGame + '_submit_score', {
         p_milliseconds: event.detail.milliseconds, p_errors: 0
       });
       if (error) leaderboardStatus.textContent = 'Resultatet kunne ikke gemmes på ranglisten.';

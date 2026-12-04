@@ -13,12 +13,20 @@ const watchMatch = byId('duel-watch-match');
 const watchStatus = byId('duel-watch-status');
 const ratingStatus = byId('gangeklar-rating-status');
 const ratingList = byId('gangeklar-rating-list');
-const storageKey = 'gangeklar-match-room';
+const divisionMode = document.body.dataset.variant === 'division';
+const gameName = divisionMode ? 'divisionsdyst' : 'gangeklar';
+const matchRpc = gameName + '_match';
+const listRpc = gameName + '_match_list';
+const storageKey = gameName + '-match-room';
+
+function expression(table, factor) {
+  return divisionMode ? table * factor + ' ÷ ' + table : table + ' × ' + factor;
+}
 
 function prepareBoard(board) {
   for (let index = 0; index < 81; index++) {
     const cell = document.createElement('span');
-    cell.textContent = (Math.floor(index / 9) + 1) + ' × ' + (index % 9 + 1);
+    cell.textContent = expression(Math.floor(index / 9) + 1, index % 9 + 1);
     board.append(cell);
   }
   return (solved, active) => {
@@ -50,7 +58,7 @@ async function connect() {
   client.auth.onAuthStateChange((_event, session) => { accessToken = session?.access_token; });
 
   async function refreshRating() {
-    const {data, error} = await client.rpc('game_rating_board', {p_game:'gangeklar'});
+    const {data, error} = await client.rpc('game_rating_board', {p_game:gameName});
     if (error) {
       ratingStatus.textContent = 'Gangeklar-rating kunne ikke hentes.';
       return;
@@ -126,7 +134,7 @@ async function connect() {
     if (room || watchBusy || location.hash !== '#duel') return;
     watchBusy = true;
     try {
-      const {data, error} = await client.rpc('gangeklar_match_list', {list_type:'watch', watched_code:watchedCode ?? null});
+      const {data, error} = await client.rpc(listRpc, {list_type:'watch', watched_code:watchedCode ?? null});
       if (error) throw error;
       liveRooms = data;
       if (watchedCode && !data.some(item => item.code === watchedCode)) {
@@ -165,7 +173,7 @@ async function connect() {
     if (room || challengesBusy || document.hidden || location.hash !== '#duel') return;
     challengesBusy = true;
     try {
-      const {data, error} = await client.rpc('gangeklar_match_list', {list_type:'open'});
+      const {data, error} = await client.rpc(listRpc, {list_type:'open'});
       if (error) throw error;
       challengeStatus.textContent = data.length ? '' : 'Der er ingen åbne udfordringer lige nu.';
       const codes = data.map(item => item.code + ':' + matchup(item)).join(',');
@@ -207,7 +215,7 @@ async function connect() {
     const focus = canAnswer && (form.hidden || changed);
     form.hidden = !canAnswer;
     drawPlayer(room.solved ?? [], canAnswer ? (room.table - 1) * 9 + room.factor - 1 : undefined);
-    byId('duel-question').textContent = canAnswer ? room.table + ' × ' + room.factor + ' = ?' : '';
+    byId('duel-question').textContent = canAnswer ? expression(room.table, room.factor) + ' = ?' : '';
     if (room.waiting) status.textContent = room.open
       ? 'Din udfordring er åben. Du kan også dele holdkoden.' : 'Del holdkoden med din modstander.';
     else if (room.awaiting_ready) status.textContent = (room.winner ? room.winner + ' vandt! ' : '')
@@ -230,7 +238,7 @@ async function connect() {
     busy = true;
     const generation = roomGeneration;
     try {
-      const {data, error} = await client.rpc('gangeklar_match', {action, ...params});
+      const {data, error} = await client.rpc(matchRpc, {action, ...params});
       if (generation !== roomGeneration) return;
       if (error) {
         if (action === 'read' && error.code === 'P0001'
@@ -270,7 +278,7 @@ async function connect() {
 
   form.addEventListener('submit', event => { event.preventDefault(); sendAnswer(); });
   input.addEventListener('input', () => {
-    if (room && Number(input.value) === room.table * room.factor) sendAnswer();
+    if (room && Number(input.value) === (divisionMode ? room.factor : room.table * room.factor)) sendAnswer();
   });
   byId('duel-create').addEventListener('click', () => {
     void request(byId('duel-open').checked ? 'create_open' : 'create');
@@ -346,7 +354,7 @@ async function connect() {
           if (!room) status.textContent = 'Duellen kunne ikke forlades med det samme. Du fjernes efter cirka 20 sekunder uden forbindelse.';
           console.error('Duellen kunne ikke forlades.', error);
         };
-        void client.rpc('gangeklar_match', {action:'leave', room_code:code}).then(({error}) => {
+        void client.rpc(matchRpc, {action:'leave', room_code:code}).then(({error}) => {
           if (error) reportLeaveError(error);
           else void refreshRating();
         }).catch(reportLeaveError);
@@ -364,7 +372,7 @@ async function connect() {
   window.addEventListener('hashchange', resume);
   window.addEventListener('pagehide', () => {
     if (!room || !accessToken) return;
-    void fetch(url + '/rest/v1/rpc/gangeklar_match', {
+    void fetch(url + '/rest/v1/rpc/' + matchRpc, {
       method:'POST', keepalive:true,
       headers:{apikey:key, Authorization:'Bearer ' + accessToken, 'Content-Type':'application/json'},
       body:JSON.stringify({action:'leave', room_code:room.code})

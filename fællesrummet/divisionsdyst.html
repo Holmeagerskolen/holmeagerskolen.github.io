@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#123d32">
+  <title>Divisionsdysten · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=divisionsdyst-v1">
+  <link rel="stylesheet" href="regnearter.css?v=1">
+  <script defer src="game.js?v=divisionsdyst-v1"></script>
+  <script type="module" src="account.js?v=divisionsdyst-v1"></script>
+  <script type="module" src="duel.js?v=divisionsdyst-v1"></script>
+</head>
+<body data-variant="division">
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">÷</span> Divisionsdysten</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="divisionsdyst.html" aria-current="page">Divisionsdysten</a><a href="regnearter.html">De 4 regnearter</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a></nav>
+    <div class="top-actions">
+      <p>Holmeagerskolen</p>
+      <div id="account-session" class="account-session" hidden>
+        <span id="account-user"></span>
+        <a class="account-trophies" href="trofaerum.html">🏆 Trofærummet</a>
+        <button id="account-logout" type="button">Log ud</button>
+        <span id="logout-status" role="status"></span>
+      </div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <div class="christmas-decor" aria-hidden="true">
+    <span class="christmas-left">🎄</span>
+    <span class="christmas-right">🔔</span>
+  </div>
+  <main>
+    <section id="gangeklar-home" class="arithmetic-home" aria-labelledby="gangeklar-title">
+      <h1 id="gangeklar-title">Divisionsdysten</h1>
+      <p>Vælg divisorer, og øv division med heltal alene eller i en duel.</p>
+      <div class="arithmetic-games">
+        <a href="#spil"><span aria-hidden="true">÷</span><strong>Spil alene</strong></a>
+        <a href="#duel"><span aria-hidden="true">÷</span><strong>Duel og livevisning</strong></a>
+      </div>
+    </section>
+    <section id="spil" aria-labelledby="game-title" hidden>
+      <h1 id="game-title" class="sr-only">Spil alene</h1>
+      <div class="layout">
+        <aside class="settings" aria-labelledby="tables-title">
+          <h2 id="tables-title">Vælg divisorer</h2>
+          <p class="table-hint">Klik på tabellerne for at vælge dem til eller fra.</p>
+          <div class="tables" id="tables"></div>
+          <button type="button" class="start" id="start">Start runde <span aria-hidden="true">↗</span></button>
+          <a class="stats-link duel-link" href="#duel">Spil en duel</a>
+          <a class="stats-link duel-link" href="divisionsdyst.html">← Divisionsdysten</a>
+        </aside>
+        <section class="game" aria-labelledby="round-title">
+          <div class="round-top"><h2 id="round-title">Din runde</h2><span id="counter"></span><button type="button" class="stats-link" id="stop-round">Stop runde</button><a class="stats-link" href="#statistik">Min statistik</a></div>
+          <progress id="progress" value="0" max="1" aria-label="Spørgsmål besvaret"></progress>
+          <div class="board-space"><div id="board" class="board" aria-label="Gangetabel fra 1 til 9"></div></div>
+          <div class="problem" id="problem" aria-live="polite">Klar?</div>
+          <p class="round-status" id="round-status"></p>
+          <form id="answer-form" hidden>
+            <label class="sr-only" for="answer">Dit svar</label>
+            <input id="answer" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="Dit svar" required>
+            <button type="submit">Svar <span aria-hidden="true">↵</span></button>
+          </form>
+          <p id="feedback" role="status"></p>
+          <a id="result-link" class="game-action" href="#statistik" hidden>Se min statistik <span aria-hidden="true">→</span></a>
+        </section>
+        <aside class="leaderboard" aria-labelledby="leaderboard-title">
+          <h2 id="leaderboard-title">Top 5</h2>
+          <p>Alle ni tabeller · hurtigste tid</p>
+          <p id="leaderboard-status" role="status">Henter ranglisten …</p>
+          <ol id="leaderboard-list"></ol>
+          <section class="rating-panel" aria-labelledby="gangeklar-rating-title">
+            <h3 id="gangeklar-rating-title">Rating i Divisionsdysten</h3>
+            <p id="gangeklar-rating-status" role="status">Henter rating …</p>
+            <ol id="gangeklar-rating-list"></ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="duel" class="duel" aria-labelledby="duel-title" hidden>
+      <h1 id="duel-title">Divisionsdysten-duel</h1>
+      <p>Forlader du en startet runde, taber du point. Deltager du efter starten, kan du kun vinde point i den runde. Efter runden kan du forlade spillet uden ekstra pointtab eller vælge at spille videre. Mistet forbindelse tæller som at forlade duellen efter cirka 20 sekunder.</p>
+      <p id="duel-status" role="status">Forbinder …</p>
+      <div id="duel-lobby" hidden>
+        <div class="duel-create-options">
+          <button id="duel-create" type="button">Opret duel</button>
+          <label><input id="duel-open" type="checkbox"> Vis som åben udfordring</label>
+        </div>
+        <form id="duel-join">
+          <label>Holdkode <input name="code" required maxlength="4" pattern="[A-Fa-f0-9]{4}" autocomplete="off"></label>
+          <button>Deltag</button>
+        </form>
+      </div>
+      <section id="duel-challenges" hidden aria-labelledby="duel-challenges-title">
+        <h2 id="duel-challenges-title">Åbne udfordringer</h2>
+        <p id="duel-challenges-status"></p>
+        <ul id="duel-challenges-list"></ul>
+      </section>
+      <section id="duel-watch" hidden aria-labelledby="duel-watch-title">
+        <h2 id="duel-watch-title">Live-dueller</h2>
+        <p id="duel-watch-status"></p>
+        <div id="duel-watch-list"></div>
+        <section id="duel-watch-match" hidden aria-label="Valgt live-duel">
+          <div class="duel-watch-heading">
+            <h3 id="duel-watch-name"></h3>
+            <button type="button" id="duel-fullscreen" hidden>Fuldskærm</button>
+          </div>
+          <p id="duel-watch-result" role="status"></p>
+          <p id="duel-fullscreen-status" role="status"></p>
+          <div id="duel-watch-boards" class="duel-watch-boards"></div>
+        </section>
+      </section>
+      <div id="duel-room" hidden>
+        <p>Holdkode <strong id="duel-code"></strong></p>
+        <div class="duel-progress">
+          <label>Dig <progress id="duel-mine" value="0" max="81"></progress></label>
+          <div id="duel-opponents"></div>
+        </div>
+        <div class="duel-board-space"><div id="duel-board" class="board" aria-label="Dit 9 × 9-gitter"></div></div>
+        <p id="duel-question" class="problem"></p>
+        <form id="duel-answer-form" hidden>
+          <label class="sr-only" for="duel-answer">Dit svar</label>
+          <input id="duel-answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Dit svar">
+          <button>Svar</button>
+        </form>
+        <button id="duel-ready" type="button" hidden>Bliv i spillet</button>
+        <button id="duel-leave" type="button">Tilbage til duellobbyen</button>
+      </div>
+      <a href="#spil">Tilbage til Spil alene</a>
+    </section>
+    <section id="statistik" aria-labelledby="stats-title" hidden>
+      <div class="stats-header">
+        <h1 id="stats-title">Min <em>statistik</em></h1>
+        <label id="stats-filter" hidden>Tabelvalg <select id="stats-choice"></select></label>
+      </div>
+      <p id="stats-empty">Gennemfør en runde for at få din første tid på grafen.</p>
+      <svg id="stats-chart" viewBox="0 0 640 360" role="img" aria-label="Tid pr. gennemført spil" hidden></svg>
+      <a href="#spil">Tilbage til Spil alene</a>
+    </section>
+    <p class="storage-notice" id="storage-notice" hidden role="status">Browseren kunne ikke gemme din statistik. Du kan se tallene, indtil du lukker siden.</p>
+  </main>
+  <footer>Divisionsdysten · Holmeagerskolen</footer>
+</body>
+</html>

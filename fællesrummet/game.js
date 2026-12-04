@@ -1,8 +1,9 @@
 const byId = id => document.getElementById(id);
 const tableNumbers = Array.from({length: 9}, (_, index) => index + 1);
+const divisionMode = document.body.dataset.variant === 'division';
 const isGangebara = document.body.dataset.variant === 'gangebara';
 const selected = new Set(isGangebara ? [1] : tableNumbers);
-const storageKey = isGangebara ? 'holmeagerskolen-gangebara-v1' : 'holmeagerskolen-gangeklar-v1';
+const storageKey = isGangebara ? 'holmeagerskolen-gangebara-v1' : divisionMode ? 'holmeagerskolen-divisionsdyst-v1' : 'holmeagerskolen-gangeklar-v1';
 const form = byId('answer-form');
 const answer = byId('answer');
 const roundStatus = byId('round-status');
@@ -11,6 +12,14 @@ const feedback = byId('feedback');
 const resultLink = byId('result-link');
 let stats = {bestStreak: 0, tables: {}};
 let round;
+
+function expression(table, factor) {
+  return divisionMode ? table * factor + ' ÷ ' + table : table + ' × ' + factor;
+}
+
+function correctAnswer(table, factor) {
+  return divisionMode ? factor : table * factor;
+}
 
 function elapsed() {
   const seconds = Math.floor(((round.ended ?? performance.now()) - round.started) / 1000);
@@ -34,7 +43,7 @@ const cells = new Map();
 for (const table of tableNumbers) {
   for (const factor of tableNumbers) {
     const cell = document.createElement('span');
-    cell.textContent = table + ' × ' + factor;
+    cell.textContent = expression(table, factor);
     cells.set(table + '-' + factor, cell);
     byId('board').append(cell);
   }
@@ -47,7 +56,7 @@ function renderSelection() {
   const highlightedTables = round && !round.ended ? round.tables : selected;
   for (const [key, cell] of cells) {
     const [table, factor] = key.split('-').map(Number);
-    const highlighted = highlightedTables.has(table) || (!isGangebara && highlightedTables.has(factor));
+    const highlighted = highlightedTables.has(table) || (!isGangebara && !divisionMode && highlightedTables.has(factor));
     cell.classList.toggle('inactive', !highlighted);
   }
   byId('start').disabled = selected.size === 0;
@@ -92,7 +101,7 @@ function renderQuestion() {
   const {table, factor} = round.questions[round.index];
   byId('counter').textContent = (round.index + 1) + ' af ' + round.questions.length;
   cells.get(table + '-' + factor).setAttribute('aria-current', 'true');
-  problem.textContent = table + ' × ' + factor + ' = ?';
+  problem.textContent = expression(table, factor) + ' = ?';
   answer.value = '';
   feedback.textContent = '';
   form.hidden = false;
@@ -108,13 +117,13 @@ form.addEventListener('submit', event => {
 answer.addEventListener('input', () => {
   if (form.hidden) return;
   const {table, factor} = round.questions[round.index];
-  if (Number(answer.value) === table * factor) checkAnswer();
+  if (Number(answer.value) === correctAnswer(table, factor)) checkAnswer();
 });
 
 function checkAnswer() {
   if (form.hidden || !/^[0-9]+$/.test(answer.value)) return;
   const {table, factor} = round.questions[round.index];
-  const expected = table * factor;
+  const expected = correctAnswer(table, factor);
   if (Number(answer.value) !== expected) {
     feedback.textContent = 'Prøv igen.';
     answer.select();

@@ -33,6 +33,12 @@ and deploy the updated duel client at the same time. After a completed round,
 players may leave without an additional rating loss; the next round starts only
 when at least two remaining players have all chosen to continue.
 
+Run `supabase/divisionsdyst.sql` after `supabase/gangeklar_round_choice.sql`
+and before publishing Divisionsdysten. The migration keeps existing Gangeklar
+rooms, adds separately listed division rooms and ratings, and creates a separate
+solo leaderboard. Run `supabase/test_divisionsdyst.sql` to verify room isolation,
+division answers, live progress, and rating.
+
 Run `supabase/trophies.sql` after `supabase/ratings.sql` to enable the account
 trophy room and its rating milestones.
 

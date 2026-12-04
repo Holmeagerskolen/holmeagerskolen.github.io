@@ -609,3 +609,5 @@ body.barbara-theme,[data-theme="dark"] body.barbara-theme { color:#64104c; backg
 .number-hunt button { border:0; border-radius:.6rem; background:var(--yellow); color:#172e28; padding:.55rem .85rem; font-weight:800; }
 .hunt-game { padding:clamp(.85rem,4vw,1.35rem); border-radius:1rem; background:var(--white); border:1px solid var(--line); }
 .hunt-progress { align-items:center; font-weight:700; }
+
+[data-variant="division"] .board span { font-size:clamp(.45rem, 2.8cqw, 1rem); }
