@@ -1,4 +1,4 @@
-import {parse, integer, binary, combineTerms, join, movable, terms, factors, splitSign, transfer, distribute, simplify, inverse, notation, rationalValue, improperFraction, practiceEquations, isSolved} from './ligningsregning.js?v=sign-v2';
+import {parse, integer, binary, combineTerms, join, movable, terms, factors, splitSign, transfer, distribute, simplify, inverse, notation, rationalValue, improperFraction, practiceEquations, isSolved} from './ligningsregning.js?v=drop-fraction-v1';
 
 const form = document.querySelector('#equation-form');
 const panels = [document.querySelector('#equation-left'),document.querySelector('#equation-right')];
@@ -105,14 +105,16 @@ function select(move) {
   }
   selected=selected===move ? undefined : move;
   refreshSelection();
-  if (selected) status.textContent='Valgt: '+notation(selected.value)+'. Vælg, hvor det skal flyttes hen, eller klik på det udtryk, du vil regne videre med.';
+  if (selected) status.textContent='Valgt: '+notation(selected.value)+'. Klik på kassen på den anden side af lighedstegnet for at flytte leddet.';
   else status.textContent='';
 }
 function refreshSelection() {
   for (const [index,panel] of panels.entries()) {
-    panel.classList.toggle('is-target',Boolean(selected && index!==selected.from));
-    const target=panel.querySelector('.equation-transfer');
-    target.hidden=!selected || index===selected.from;
+    const isTarget=Boolean(selected && index!==selected.from);
+    panel.classList.toggle('is-target',isTarget);
+    panel.tabIndex=isTarget ? 0 : -1;
+    panel.setAttribute('aria-label',(index===0?'Venstre side':'Højre side')+
+      (isTarget ? ', tryk Enter for at flytte det valgte led hertil' : ''));
   }
   for (const move of options) {
     if (move.control.tagName==='BUTTON') move.control.setAttribute('aria-pressed',String(move===selected));
@@ -340,8 +342,8 @@ function renderSide(panel,expression,from) {
       else status.textContent=action.description;
     }));
   }
-  tools.append(button('Flyt hertil',()=>moveAcross(selected),'equation-transfer'));
-  panel.replaceChildren(line,tools);
+  if (tools.childElementCount) panel.replaceChildren(line,tools);
+  else panel.replaceChildren(line);
 }
 
 function cancelNextPractice() {
@@ -385,6 +387,18 @@ function render() {
 }
 
 for (const [index,panel] of panels.entries()) {
+  panel.addEventListener('click',event=>{
+    if (!selected || selected.from===index) return;
+    event.preventDefault();
+    event.stopPropagation();
+    moveAcross(selected);
+  },true);
+  panel.addEventListener('keydown',event=>{
+    if (event.target!==panel || !selected || selected.from===index ||
+        (event.key!=='Enter' && event.key!==' ')) return;
+    event.preventDefault();
+    moveAcross(selected);
+  });
   panel.addEventListener('dragover',event=>{
     if (dragged && dragged.from!==index) event.preventDefault();
   });

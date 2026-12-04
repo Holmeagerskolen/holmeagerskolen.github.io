@@ -271,6 +271,25 @@ export function isSolved(sides) {
   return sides.some((side,index)=>side.kind==='variable' && isFinalValue(sides[1-index]));
 }
 
+function simplifyAlgebraicFraction(numerator,denominator) {
+  if (numerator.kind!=='sum') return null;
+  const parts=terms(numerator);
+  const entries=parts.map(monomial);
+  if (isInteger(denominator) && Math.abs(denominator.value)>1 &&
+      entries.every(entry=>entry && entry.coefficient%denominator.value===0)) {
+    return join(entries.map(({coefficient,name})=>fromMonomial(coefficient/denominator.value,name)),'sum');
+  }
+  if (denominator.kind==='variable') {
+    const canCancel=entries.map(entry=>entry?.name===denominator.name);
+    // Keep an explicit denominator when cancelling would remove the domain restriction.
+    if (canCancel.some(Boolean) && !canCancel.every(Boolean)) {
+      return join(parts.map((part,index)=>canCancel[index]
+        ? integer(entries[index].coefficient) : binary('fraction',part,denominator)),'sum');
+    }
+  }
+  return null;
+}
+
 function reduceHere(node) {
   const {kind,left,right,value} = node;
   if (kind === 'sum') {
@@ -285,6 +304,10 @@ function reduceHere(node) {
       }
     }
     if (parts.some(part=>isInteger(part,0))) return join(parts.filter(part=>!isInteger(part,0)),'sum') ?? zero;
+  }
+  if (kind==='fraction') {
+    const reduced=simplifyAlgebraicFraction(left,right);
+    if (reduced) return reduced;
   }
   if (kind==='fraction' || kind==='product') {
     const value=rationalValue(node);

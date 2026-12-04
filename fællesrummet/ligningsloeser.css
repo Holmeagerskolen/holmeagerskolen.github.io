@@ -41,7 +41,7 @@
   color:var(--ink);
   font-weight:700;
 }
-.equation-tools [type="submit"], #equation-new, .equation-workspace .equation-transfer {
+.equation-tools [type="submit"], #equation-new {
   background:var(--yellow);
   color:#172e28;
 }
@@ -55,7 +55,7 @@
   border-radius:1rem;
   background:var(--white);
 }
-.equation-side.is-target { outline:2px dashed #7b9b76; outline-offset:2px; }
+.equation-side.is-target { outline:2px dashed #7b9b76; outline-offset:2px; cursor:pointer; }
 .equation-math {
   display:flex;
   align-items:center;
