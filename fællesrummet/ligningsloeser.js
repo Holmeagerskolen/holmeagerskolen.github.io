@@ -1,4 +1,4 @@
-import {parse, integer, binary, combineTerms, join, movable, terms, factors, splitSign, transfer, distribute, simplify, inverse, notation, rationalValue, improperFraction, practiceEquations, isSolved} from './ligningsregning.js?v=drop-fraction-v1';
+import {parse, integer, binary, combineTerms, join, movable, terms, factors, splitSign, transfer, distribute, simplify, inverse, notation, rationalValue, improperFraction, practiceEquations, isSolved} from './ligningsregning.js?v=level-three-v1';
 
 const form = document.querySelector('#equation-form');
 const panels = [document.querySelector('#equation-left'),document.querySelector('#equation-right')];
@@ -17,7 +17,7 @@ let editing = false;
 let nextTimer;
 const newEquation = document.querySelector('#equation-new');
 const level = document.querySelector('#equation-level');
-const practiceByLevel = {1:practiceEquations(1),2:practiceEquations(2)};
+const practiceByLevel = {1:practiceEquations(1),2:practiceEquations(2),3:practiceEquations(3)};
 
 function element(tag, text, className) {
   const node=document.createElement(tag);
@@ -105,12 +105,16 @@ function select(move) {
   }
   selected=selected===move ? undefined : move;
   refreshSelection();
-  if (selected) status.textContent='Valgt: '+notation(selected.value)+'. Klik på kassen på den anden side af lighedstegnet for at flytte leddet.';
-  else status.textContent='';
+  if (!selected) status.textContent='';
+  else if (selected.scope!==undefined) status.textContent='Klik på parentesen for at gange faktoren ind.';
+  else {
+    status.textContent='Valgt: '+notation(selected.value)+'. Klik på den modsatte kasse for at flytte leddet.';
+    if (selected.kind==='term' && simplify(selected.value)) status.textContent+=' Klik igen på leddet for at beregne det.';
+  }
 }
 function refreshSelection() {
   for (const [index,panel] of panels.entries()) {
-    const isTarget=Boolean(selected && index!==selected.from);
+    const isTarget=Boolean(selected && selected.scope===undefined && index!==selected.from);
     panel.classList.toggle('is-target',isTarget);
     panel.tabIndex=isTarget ? 0 : -1;
     panel.setAttribute('aria-label',(index===0?'Venstre side':'Højre side')+
@@ -243,25 +247,28 @@ function calculation(expression, reduced, from) {
   return control;
 }
 
-function applyDistribution(from,index,move) {
-  if (move?.from!==from || move.kind!=='factor') return false;
-  const reduced=distribute(current()[from],move.index,index);
-  if (!reduced) return false;
+function applyDistribution(from,index,move,scope) {
+  if (move?.from!==from || move.kind!=='factor' || move.scope!==scope) return false;
   const next=current().slice();
-  next[from]=reduced;
+  const parts=scope===undefined ? [next[from]] : terms(next[from]);
+  const termIndex=scope ?? 0;
+  const reduced=distribute(parts[termIndex],move.index,index);
+  if (!reduced) return false;
+  parts[termIndex]=reduced;
+  next[from]=join(parts,'sum');
   save(next,'Gang '+notation(move.value)+' med hvert led i parentesen.',from,move.control);
   panels[from].querySelector('.equation-math').focus();
   return true;
 }
 
-function groupTarget(part,from,index) {
+function groupTarget(part,from,index,scope) {
   const control=button(undefined,()=>{
-    if (!applyDistribution(from,index,selected)) status.textContent='Vælg en faktor, og træk den ind i parentesen.';
+    if (!applyDistribution(from,index,selected,scope)) status.textContent='Vælg en faktor, og træk den ind i parentesen.';
   },'equation-chip equation-group');
   control.append(math(part,true));
   control.setAttribute('aria-label','Gang den valgte faktor ind i '+notation(part));
   control.addEventListener('dragover',event=>{
-    if (dragged?.from===from && dragged.kind==='factor') {
+    if (dragged?.from===from && dragged.kind==='factor' && dragged.scope===scope) {
       event.preventDefault();
       control.classList.add('is-hovered');
     }
@@ -271,9 +278,26 @@ function groupTarget(part,from,index) {
     event.preventDefault();
     event.stopPropagation();
     control.classList.remove('is-hovered');
-    if (applyDistribution(from,index,dragged)) dragged=undefined;
+    if (applyDistribution(from,index,dragged,scope)) dragged=undefined;
   });
   return control;
+}
+
+function displayProduct(line,expression,possible,from,scope) {
+  const parts=factors(expression);
+  parts.forEach((part,index)=>{
+    if (index>0) line.append(productSign(parts[index-1],part));
+    const move=possible.find(option=>option.kind==='factor' && option.index===index);
+    const wholeTerm=(part.kind==='variable'||part.kind==='power') && possible.find(option=>option.kind==='term');
+    const grouped=part.kind==='sum';
+    if (grouped && possible.length) line.append(groupTarget(part,from,index,scope));
+    else if (wholeTerm) {
+      const control=moveChip(wholeTerm,part);
+      control.title='Flyt hele leddet '+notation(wholeTerm.value);
+      control.setAttribute('aria-label',control.title);
+      line.append(control);
+    } else line.append(move ? moveChip(move,part,grouped) : math(part,grouped));
+  });
 }
 
 function renderSide(panel,expression,from) {
@@ -287,26 +311,24 @@ function renderSide(panel,expression,from) {
     terms(expression).forEach((term,index)=>{
       const sign=splitSign(term);
       const prefix=sign.negative?'−':index>0?'+':'';
+      if (term.kind==='product' && factors(term).some(part=>part.kind==='sum')) {
+        const inner=movable(term).filter(move=>move.kind==='factor').map(move=>({...move,from,scope:index}));
+        if (inner.length) {
+          if (index>0 && !sign.negative) line.append('+');
+          const product=element('span',undefined,'equation-product');
+          displayProduct(product,term,inner,from,index);
+          line.append(product);
+          return;
+        }
+      }
       line.append(moveChip(possible[index],sign.value,sign.value.kind==='sum',prefix));
     });
   } else if (expression.kind==='product' && simplified &&
-      factors(expression).every(part=>rationalValue(part))) {
+      (factors(expression).every(part=>rationalValue(part)) ||
+       (expression.left.kind==='sum' && expression.right.kind==='sum'))) {
     line.append(calculation(expression,simplified,from));
   } else if (expression.kind==='product') {
-    const parts=factors(expression);
-    parts.forEach((part,index)=>{
-      if (index>0) line.append(productSign(parts[index-1],part));
-      const move=possible.find(option=>option.kind==='factor' && option.index===index);
-      const wholeTerm=part.kind==='variable' && possible.find(option=>option.kind==='term');
-      const grouped=part.kind==='sum';
-      if (grouped && possible.length) line.append(groupTarget(part,from,index));
-      else if (wholeTerm) {
-        const control=moveChip(wholeTerm,part);
-        control.title='Flyt hele leddet '+notation(wholeTerm.value);
-        control.setAttribute('aria-label',control.title);
-        line.append(control);
-      } else line.append(move ? moveChip(move,part,grouped) : math(part,grouped));
-    });
+    displayProduct(line,expression,possible,from);
   } else if (expression.kind==='fraction') {
     if (simplified) {
       const control=calculation(expression,simplified,from);
@@ -388,22 +410,22 @@ function render() {
 
 for (const [index,panel] of panels.entries()) {
   panel.addEventListener('click',event=>{
-    if (!selected || selected.from===index) return;
+    if (!selected || selected.scope!==undefined || selected.from===index) return;
     event.preventDefault();
     event.stopPropagation();
     moveAcross(selected);
   },true);
   panel.addEventListener('keydown',event=>{
-    if (event.target!==panel || !selected || selected.from===index ||
+    if (event.target!==panel || !selected || selected.scope!==undefined || selected.from===index ||
         (event.key!=='Enter' && event.key!==' ')) return;
     event.preventDefault();
     moveAcross(selected);
   });
   panel.addEventListener('dragover',event=>{
-    if (dragged && dragged.from!==index) event.preventDefault();
+    if (dragged && dragged.scope===undefined && dragged.from!==index) event.preventDefault();
   });
   panel.addEventListener('drop',event=>{
-    if (!dragged || dragged.from===index) return;
+    if (!dragged || dragged.scope!==undefined || dragged.from===index) return;
     event.preventDefault();
     moveAcross(dragged);
     dragged=undefined;

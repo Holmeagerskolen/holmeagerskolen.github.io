@@ -124,3 +124,10 @@
   color:#103c24;
   font-weight:800;
 }
+
+#equation-level { max-width:100%; }
+.equation-product {
+  display:inline-flex;
+  align-items:center;
+  gap:.15em;
+}

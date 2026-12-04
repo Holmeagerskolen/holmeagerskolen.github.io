@@ -122,7 +122,7 @@ export function movable(node) {
   if (node.kind === 'fraction' && isInteger(node.right) && node.right.value !== 0) {
     return [{kind:'denominator',value:node.right}];
   }
-  if (node.kind === 'variable' || node.kind === 'negative' || (isInteger(node) && node.value!==0)) {
+  if (variablePower(node) || node.kind === 'negative' || (isInteger(node) && node.value!==0)) {
     return [{kind:'term',value:node,index:0}];
   }
   return [];
@@ -202,26 +202,65 @@ export function improperFraction(node) {
   return value ? fromRational(value) : null;
 }
 
+function variablePower(node) {
+  if (node.kind==='variable') return {name:node.name,degree:1};
+  if (node.kind==='power' && node.left.kind==='variable' && isInteger(node.right,2)) {
+    return {name:node.left.name,degree:2};
+  }
+  return null;
+}
 function monomial(node) {
-  const {negative,value} = splitSign(node);
-  const sign = negative ? -1 : 1;
-  if (value.kind === 'integer') return {coefficient:sign*value.value, name:''};
-  if (value.kind === 'variable') return {coefficient:sign,name:value.name};
-  if (value.kind === 'product') {
-    const parts = factors(value);
-    const letters = parts.filter(part=>part.kind==='variable');
-    if (letters.length===1 && parts.every(part=>part.kind==='integer'||part.kind==='variable')) {
-      const coefficient = parts.filter(part=>part.kind==='integer').reduce((n,part)=>n*part.value,sign);
-      if (Number.isSafeInteger(coefficient)) return {coefficient,name:letters[0].name};
+  const {negative,value}=splitSign(node);
+  const sign=negative ? -1 : 1;
+  if (isInteger(value)) return {coefficient:sign*value.value,name:'',degree:0};
+  const power=variablePower(value);
+  if (power) return {coefficient:sign,...power};
+  if (value.kind==='product') {
+    const parts=factors(value);
+    const symbolic=parts.filter(part=>!isInteger(part));
+    const term=symbolic.length===1 ? variablePower(symbolic[0]) : null;
+    if (term) {
+      const coefficient=parts.filter(part=>isInteger(part)).reduce((n,part)=>n*part.value,sign);
+      if (Number.isSafeInteger(coefficient)) return {coefficient,...term};
     }
   }
   return null;
 }
-function fromMonomial(coefficient,name) {
+function fromMonomial(coefficient,name,degree=1) {
   if (!name || coefficient===0) return integer(coefficient);
-  if (coefficient===1) return variable(name);
-  if (coefficient===-1) return negate(variable(name));
-  return binary('product',integer(coefficient),variable(name));
+  const base=degree===2 ? binary('power',variable(name),integer(2)) : variable(name);
+  if (coefficient===1) return base;
+  if (coefficient===-1) return negate(base);
+  return binary('product',integer(coefficient),base);
+}
+function binomial(node) {
+  const parts=terms(node).map(monomial);
+  if (parts.length!==2) return null;
+  const x=parts.find(part=>part?.degree===1 && part.coefficient===1);
+  const constant=parts.find(part=>part?.degree===0);
+  return x && constant ? {name:x.name,constant:constant.coefficient} : null;
+}
+function expandIdentity(node) {
+  if (node.kind==='power' && isInteger(node.right,2)) {
+    const base=binomial(node.left);
+    if (!base) return null;
+    const {name,constant}=base;
+    const squared=safe(constant*constant);
+    if (!squared || !Number.isSafeInteger(2*constant)) return null;
+    const parts=[fromMonomial(1,name,2)];
+    if (constant!==0) parts.push(fromMonomial(2*constant,name),squared);
+    return join(parts,'sum');
+  }
+  if (node.kind==='product') {
+    const left=binomial(node.left);
+    const right=binomial(node.right);
+    if (left && right && left.name===right.name && left.constant===-right.constant) {
+      const constant=safe(-left.constant*left.constant);
+      if (constant) return left.constant===0 ? fromMonomial(1,left.name,2)
+        : binary('sum',fromMonomial(1,left.name,2),constant);
+    }
+  }
+  return null;
 }
 export function combineTerms(left,right) {
   const leftNumber=rationalValue(left);
@@ -234,9 +273,9 @@ export function combineTerms(left,right) {
   }
   const a=monomial(left);
   const b=monomial(right);
-  if (!a || !b || a.name!==b.name) return null;
+  if (!a || !b || a.name!==b.name || a.degree!==b.degree) return null;
   const coefficient=a.coefficient+b.coefficient;
-  return Number.isSafeInteger(coefficient) ? fromMonomial(coefficient,a.name) : null;
+  return Number.isSafeInteger(coefficient) ? fromMonomial(coefficient,a.name,a.degree) : null;
 }
 
 function simplifyRoot(value) {
@@ -277,10 +316,10 @@ function simplifyAlgebraicFraction(numerator,denominator) {
   const entries=parts.map(monomial);
   if (isInteger(denominator) && Math.abs(denominator.value)>1 &&
       entries.every(entry=>entry && entry.coefficient%denominator.value===0)) {
-    return join(entries.map(({coefficient,name})=>fromMonomial(coefficient/denominator.value,name)),'sum');
+    return join(entries.map(({coefficient,name,degree})=>fromMonomial(coefficient/denominator.value,name,degree)),'sum');
   }
   if (denominator.kind==='variable') {
-    const canCancel=entries.map(entry=>entry?.name===denominator.name);
+    const canCancel=entries.map(entry=>entry?.name===denominator.name && entry.degree===1);
     // Keep an explicit denominator when cancelling would remove the domain restriction.
     if (canCancel.some(Boolean) && !canCancel.every(Boolean)) {
       return join(parts.map((part,index)=>canCancel[index]
@@ -291,6 +330,8 @@ function simplifyAlgebraicFraction(numerator,denominator) {
 }
 
 function reduceHere(node) {
+  const expanded=expandIdentity(node);
+  if (expanded) return expanded;
   const {kind,left,right,value} = node;
   if (kind === 'sum') {
     const parts=terms(node);
@@ -419,8 +460,22 @@ const levelTwoPatterns = [
   ({a,c,b}) => ['x + '+a+'/'+c,b+'/'+c]
 ];
 
+const levelThreePatterns = [
+  ({x,a,c,b}) => [a+'('+withConstant('x',b)+') + '+c+'('+withConstant('x',-b)+')',
+    String((a+c)*x+(a-c)*b)],
+  ({x,a,c,b}) => [a+'('+withConstant(c+'('+withConstant('x',b)+')',-b)+')',
+    String(a*(c*(x+b)-b))],
+  ({x,a,c,b}) => [a+'('+withConstant('x',b)+')',
+    withConstant(c+'('+withConstant('x',-b)+')',(a-c)*x+(a+c)*b)],
+  ({x,b}) => ['('+withConstant('x',b)+')²',withConstant('x²',2*b*x+b*b)],
+  ({x,a,b}) => ['('+withConstant('x',b)+')('+withConstant('x',-b)+')',
+    withConstant('x² + '+xTerm(a),-b*b-a*x)],
+  ({x,a,c}) => ['('+withConstant('x',a)+')²',
+    withConstant('('+withConstant('x',c)+')²',2*(a-c)*x+a*a-c*c)]
+];
+
 export function practiceEquations(level=1) {
-  const practicePatterns=level===2 ? levelTwoPatterns : levelOnePatterns;
+  const practicePatterns=[levelOnePatterns,levelTwoPatterns,levelThreePatterns][level-1] ?? levelOnePatterns;
   let remaining=[];
   let previousPattern;
 
