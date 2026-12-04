@@ -64,13 +64,28 @@ export function parse(source) {
 
 const isInteger = (node, value) => node.kind === 'integer' && (value === undefined || node.value === value);
 export function negate(node) {
-  if (isInteger(node)) return integer(-node.value);
-  if (node.kind==='mixed') return {...node,whole:-node.whole};
-  return node.kind === 'negative' ? node.value : unary('negative', node);
+  const {negative,value}=splitSign(node);
+  if (negative) return value;
+  if (isInteger(value)) return integer(value.value===0 ? 0 : -value.value);
+  if (value.kind==='mixed') return {...value,whole:-value.whole};
+  if (value.kind==='product') return binary('product',negate(value.left),value.right);
+  return unary('negative',value);
 }
 export function splitSign(node) {
-  return node.kind === 'negative' || (isInteger(node) && node.value < 0) || (node.kind==='mixed' && node.whole<0)
-    ? {negative:true, value:negate(node)} : {negative:false,value:node};
+  if (isInteger(node) && node.value<0) return {negative:true,value:integer(-node.value)};
+  if (node.kind==='mixed' && node.whole<0) return {negative:true,value:{...node,whole:-node.whole}};
+  if (node.kind==='negative') {
+    const {negative,value}=splitSign(node.value);
+    return {negative:!negative,value};
+  }
+  if (node.kind==='product') {
+    const left=splitSign(node.left);
+    const right=splitSign(node.right);
+    if (left.value!==node.left || right.value!==node.right) {
+      return {negative:left.negative!==right.negative,value:binary('product',left.value,right.value)};
+    }
+  }
+  return {negative:false,value:node};
 }
 function flatten(node, kind) {
   return node.kind === kind ? [...flatten(node.left,kind), ...flatten(node.right,kind)] : [node];

@@ -1,4 +1,4 @@
-import {parse, integer, binary, combineTerms, join, movable, terms, factors, splitSign, transfer, distribute, simplify, inverse, notation, rationalValue, improperFraction, practiceEquations, isSolved} from './ligningsregning.js';
+import {parse, integer, binary, combineTerms, join, movable, terms, factors, splitSign, transfer, distribute, simplify, inverse, notation, rationalValue, improperFraction, practiceEquations, isSolved} from './ligningsregning.js?v=sign-v2';
 
 const form = document.querySelector('#equation-form');
 const panels = [document.querySelector('#equation-left'),document.querySelector('#equation-right')];
