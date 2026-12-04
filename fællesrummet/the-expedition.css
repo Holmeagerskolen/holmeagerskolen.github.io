@@ -1,49 +1,166 @@
+.expedition-page {
+  background:#080d22;
+  color:#f0f3ff;
+}
 .expedition {
-  max-width:42rem;
-  margin:clamp(2rem, 6vw, 4rem) auto;
-  padding:0 clamp(1rem, 4vw, 2rem);
+  --space-ink:#f0f3ff;
+  --space-muted:#c1d0f0;
+  --space-line:#566d9e;
+  --space-panel:#152347;
+  --space-edge:#9ebae0;
+  position:relative;
+  isolation:isolate;
+  flex:1;
+  min-height:calc(100dvh - 5rem);
+  padding:clamp(2rem, 7vw, 5rem) clamp(.55rem, 4vw, 2rem) 4.75rem;
+  overflow:hidden;
+}
+.expedition::before, .expedition-flight {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.expedition::before {
+  background:
+    linear-gradient(#080d2240,#080d2222),
+    url("assets/expedition-space-pixel.png") center / cover no-repeat,
+    #0d1636;
+  image-rendering:pixelated;
+}
+.expedition-flight {
+  background:
+    linear-gradient(#c9eeff 0 0) 8% 12% / 2px 6px no-repeat,
+    linear-gradient(#9cbbff 0 0) 83% 23% / 2px 9px no-repeat,
+    linear-gradient(#e9dbff 0 0) 94% 53% / 3px 8px no-repeat,
+    linear-gradient(#b1c7ff 0 0) 14% 70% / 2px 7px no-repeat,
+    linear-gradient(#ffffef 0 0) 72% 91% / 2px 6px no-repeat,
+    linear-gradient(#a6d9fc 0 0) 36% 4% / 2px 8px no-repeat;
+  animation:expedition-stars 7s linear infinite;
 }
 .expedition h1 {
-  margin-bottom:1.4rem;
-  font-size:clamp(2.5rem, 8vw, 4.8rem);
-  line-height:.98;
+  margin:0 auto 1.15rem;
+  color:var(--space-ink);
+  text-align:center;
+  text-shadow:3px 3px #162553;
+  font-size:clamp(2.4rem, 7.5vw, 4.35rem);
+  line-height:1;
 }
+.expedition-ship {
+  --ship-shape:polygon(
+    36% 0,64% 0,64% 4%,78% 4%,78% 8%,84% 8%,84% 16%,89% 16%,89% 63%,
+    94% 63%,94% 73%,100% 73%,100% 92%,92% 92%,92% 98%,78% 98%,78% 100%,
+    22% 100%,22% 98%,8% 98%,8% 92%,0 92%,0 73%,6% 73%,6% 63%,11% 63%,
+    11% 16%,16% 16%,16% 8%,22% 8%,22% 4%,36% 4%
+  );
+  position:relative;
+  isolation:isolate;
+  width:min(100%, 48rem);
+  margin:0 auto;
+  padding:clamp(2rem, 6vw, 4rem) 15% clamp(1.7rem, 4vw, 2.8rem);
+}
+.expedition-ship::before, .expedition-ship::after {
+  content:"";
+  position:absolute;
+  clip-path:var(--ship-shape);
+  pointer-events:none;
+}
+.expedition-ship::before {
+  inset:0;
+  z-index:-1;
+  background:#9db7d2;
+}
+.expedition-ship::after {
+  inset:4px;
+  z-index:-1;
+  background:
+    linear-gradient(#f8c872 0 0) 5% 85% / 8% 5px no-repeat,
+    linear-gradient(#f8c872 0 0) 95% 85% / 8% 5px no-repeat,
+    linear-gradient(#99e0e5 0 0) 48% 5% / 5% 5px no-repeat,
+    linear-gradient(#4b9cab 0 0) 57% 5% / 3% 5px no-repeat,
+    linear-gradient(90deg,#2c4264 0 13%,#54759b 13% 17%,#354e73 17% 83%,#54759b 83% 87%,#2c4264 87%);
+}
+.expedition-engines {
+  position:absolute;
+  z-index:-2;
+  bottom:-2.3rem;
+  left:26%;
+  right:26%;
+  display:flex;
+  justify-content:space-between;
+  pointer-events:none;
+}
+.expedition-engines span {
+  width:29%;
+  height:3rem;
+  background:linear-gradient(#fff4b1 0 26%,#ffb35b 26% 52%,#cb62e1 52% 75%,#6577ef 75%);
+  clip-path:polygon(0 0,100% 0,100% 38%,83% 38%,83% 68%,65% 68%,65% 100%,35% 100%,35% 68%,17% 68%,17% 38%,0 38%);
+  transform-origin:top;
+  animation:expedition-thrust .42s steps(3,end) infinite alternate;
+}
+.expedition-engines span:last-child { animation-delay:-.21s; }
 .expedition-card {
-  padding:clamp(1rem, 4vw, 2rem);
-  border:1px solid var(--line);
-  border-top:4px solid var(--berry);
-  border-radius:1rem;
-  background:var(--white);
+  min-width:0;
+  padding:clamp(.65rem, 3vw, 1.6rem);
+  border:3px solid var(--space-edge);
+  outline:3px solid #1c3154;
+  background:var(--space-panel);
+  color:var(--space-ink);
+  box-shadow:inset 0 0 0 3px #0e1936;
 }
-#expedition-progress { color:var(--muted); font-weight:750; }
-#expedition-hint { margin:1rem 0 0; color:var(--muted); line-height:1.5; }
+#expedition-progress { color:#b5edee; font-weight:750; }
+#expedition-hint { margin:1rem 0 0; color:var(--space-muted); line-height:1.55; }
 #expedition-question {
   margin:1rem 0;
-  font-size:clamp(1.6rem, 5vw, 2.5rem);
+  font-size:clamp(1.45rem, 5vw, 2.5rem);
   overflow-wrap:anywhere;
 }
 #expedition-form label { display:block; margin-bottom:.35rem; font-weight:700; }
 #expedition-answer {
   width:100%;
   font:inherit;
-  border:1px solid var(--line);
-  border-radius:.55rem;
-  padding:.55rem .7rem;
-  background:var(--paper);
-  color:var(--ink);
+  border:1px solid var(--space-line);
+  border-radius:.2rem;
+  padding:.55rem .65rem;
+  background:#0a1430;
+  color:var(--space-ink);
 }
 .expedition button {
-  border:1px solid var(--line);
-  border-radius:.55rem;
-  padding:.5rem .75rem;
+  border:1px solid var(--space-line);
+  border-radius:.2rem;
+  padding:.45rem .6rem;
   font-weight:750;
-  background:var(--paper);
-  color:var(--ink);
+  background:#253e66;
+  color:var(--space-ink);
 }
-#expedition-feedback { min-height:1.5em; margin-top:.5rem; color:var(--berry); }
-#expedition-review { margin-top:.9rem; padding-top:.7rem; border-top:1px solid var(--line); }
+.expedition :focus-visible { outline-color:#b5edee; }
+#expedition-feedback { min-height:1.35em; margin-top:.45rem; color:#ffb6c4; }
+#expedition-review { margin-top:.75rem; padding-top:.7rem; border-top:1px solid var(--space-line); }
 #expedition-review summary { cursor:pointer; font-weight:700; }
-#expedition-steps { display:flex; flex-wrap:wrap; gap:.35rem; margin:.6rem 0; }
+#expedition-steps { display:flex; flex-wrap:wrap; gap:.3rem; margin:.6rem 0; }
 #expedition-finished { text-align:center; }
 #expedition-finished img { border-radius:50%; }
 #expedition-finished p { margin:.6rem 0; }
+@keyframes expedition-stars {
+  from { transform:translateY(-13%); opacity:0; }
+  16%, 70% { opacity:.9; }
+  to { transform:translateY(25%); opacity:0; }
+}
+@keyframes expedition-thrust {
+  from { transform:scaleY(.75); }
+  to { transform:scaleY(1.13); }
+}
+@media (min-width:50rem) {
+  .expedition-ship { padding-inline:7rem; }
+}
+@media (max-width:29rem) {
+  .expedition-ship { padding-inline:12%; }
+  .expedition-card { padding:.65rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .expedition-flight, .expedition-engines span { animation:none; }
+}
+@media (max-width:38rem) {
+  .expedition::before { background-position:center, right top, center; }
+}
