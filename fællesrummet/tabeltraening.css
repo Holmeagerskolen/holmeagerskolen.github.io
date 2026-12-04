@@ -23,9 +23,9 @@
 .practice-back { display:inline-block; font-weight:700; }
 
 .table-practice .tables button.is-mastered {
-  background:#19593d;
-  border-color:#287e57;
-  color:#fffdf7;
+  background:#aef0bd;
+  border-color:#4b9d65;
+  color:#103c24;
 }
 .table-practice .tables button.is-mastered[aria-pressed="true"] {
   outline:2px solid #d59b28;
