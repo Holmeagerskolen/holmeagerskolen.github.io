@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>Ligningsløser · Holmeagerskolen</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=tools-menu-v2">
+  <link rel="stylesheet" href="ligningsloeser.css">
+  <script type="module" src="ligningsloeser.js"></script>
+  <script type="module" src="account.js?v=barbara-v4"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="regnearter.html">De 4 regnearter</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a><details class="nav-tools"><summary>Værktøjer</summary><div class="nav-tools-menu"><a href="ligningsloeser.html" aria-current="page">Ligningsløser</a></div></details></nav>
+    <div class="top-actions">
+      <p>Holmeagerskolen</p>
+      <div id="account-session" class="account-session" hidden><span id="account-user"></span><a class="account-trophies" href="trofaerum.html">🏆 Trofærummet</a><button id="account-logout" type="button">Log ud</button><span id="logout-status" role="status"></span></div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <main class="equation-workspace">
+    <h1>Ligningsløser</h1>
+    <p>Skriv ligningen. Træk et led over lighedstegnet eller en faktor ind i en parentes. Du kan også vælge med klik. Klik på en brøk for at forkorte den. Du kan også klikke for at skifte mellem en uægte brøk og et blandet tal.</p>
+    <form id="equation-form">
+      <div class="equation-line">
+        <label><span class="sr-only">Venstre side</span><input name="left" required autocomplete="off" spellcheck="false"></label>
+        <span aria-hidden="true">=</span>
+        <label><span class="sr-only">Højre side</span><input name="right" required autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="equation-tools">
+        <button type="button" data-insert="()">( )</button>
+        <button type="button" data-insert="^" aria-label="Indsæt potens">xⁿ</button>
+        <button type="button" data-insert="√()" aria-label="Indsæt kvadratrod">√</button>
+        <button type="button" data-insert="/" aria-label="Indsæt brøk">a/b</button>
+        <button type="submit">Vis ligning</button>
+        <label for="equation-level" class="sr-only">Niveau for træningsligninger</label>
+        <select id="equation-level">
+          <option value="1">Niveau 1 · Hele tal</option>
+          <option value="2">Niveau 2 · Brøker</option>
+        </select>
+        <button type="button" id="equation-new">Ny ligning</button>
+      </div>
+    </form>
+    <section aria-label="Arbejd med ligningen">
+      <div class="equation-line equation-board">
+        <div class="equation-side" id="equation-left" data-side="0"></div>
+        <span aria-hidden="true">=</span>
+        <div class="equation-side" id="equation-right" data-side="1"></div>
+      </div>
+      <p id="equation-status" role="status"></p>
+      <p id="equation-solved" role="status" hidden></p>
+      <details class="equation-history" open>
+        <summary>Dine trin</summary>
+        <button id="equation-undo" type="button" disabled>Fortryd sidste trin</button>
+        <ol id="equation-steps"></ol>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
