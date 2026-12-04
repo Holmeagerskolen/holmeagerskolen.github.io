@@ -19,6 +19,11 @@ are rated as losses when the round ends; late joiners cannot lose rating in
 that round. Disconnected players are removed after 20 seconds without a
 heartbeat, using a five-second `pg_cron` job as a fallback.
 
+Run `supabase/gangeklar_round_choice.sql` after `supabase/gangeklar_forfeit.sql`
+and deploy the updated duel client at the same time. After a completed round,
+players may leave without an additional rating loss; the next round starts only
+when at least two remaining players have all chosen to continue.
+
 Run `supabase/trophies.sql` after `supabase/ratings.sql` to enable the account
 trophy room and its rating milestones.
 

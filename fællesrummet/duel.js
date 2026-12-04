@@ -73,6 +73,7 @@ async function connect() {
   let room;
   let roomGeneration = 0;
   let busy = false;
+  let controlPending = false;
   let pendingAnswer = false;
   let watchBusy = false;
   let challengesBusy = false;
@@ -209,8 +210,14 @@ async function connect() {
     byId('duel-question').textContent = canAnswer ? room.table + ' × ' + room.factor + ' = ?' : '';
     if (room.waiting) status.textContent = room.open
       ? 'Din udfordring er åben. Du kan også dele holdkoden.' : 'Del holdkoden med din modstander.';
+    else if (room.awaiting_ready) status.textContent = (room.winner ? room.winner + ' vandt! ' : '')
+      + (room.ready ? 'Du er klar. Venter på de andre spillere.' : 'Vil du spille videre eller forlade spillet?');
     else if (!canAnswer) status.textContent = (room.winner ? room.winner + ' vandt! ' : '') + 'Runde ' + room.round + ' starter om ' + room.countdown + ' sek.';
     else status.textContent = 'Runde ' + room.round + ' · Dig ' + room.mine + '/' + room.total;
+    byId('duel-ready').hidden = !room.awaiting_ready;
+    byId('duel-ready').disabled = !!room.ready || controlPending;
+    byId('duel-ready').textContent = room.ready ? 'Du er klar' : 'Bliv i spillet';
+    byId('duel-leave').textContent = room.awaiting_ready ? 'Forlad spillet' : 'Tilbage til duellobbyen';
     if (roundCompleted) void refreshRating();
     if (focus) {
       input.value = '';
@@ -219,7 +226,7 @@ async function connect() {
   }
 
   async function request(action, params = {}) {
-    if (busy) return;
+    if (busy || (controlPending && action === 'read')) return;
     busy = true;
     const generation = roomGeneration;
     try {
@@ -282,15 +289,35 @@ async function connect() {
     challenges.hidden = false;
   }
 
-  byId('duel-leave').addEventListener('click', async () => {
-    if (busy) return;
-    if (room && !await request('leave', {room_code:room.code})) return;
-    showLobby();
-    void refreshSpectators();
-    void refreshChallenges();
-    void refreshRating();
-    status.textContent = 'Opret en duel, eller deltag med en holdkode.';
-  });
+  async function roomAction(action) {
+    if (controlPending || !room) return;
+    controlPending = true;
+    const generation = roomGeneration;
+    const code = room.code;
+    const round = room.round;
+    byId('duel-ready').disabled = true;
+    byId('duel-leave').disabled = true;
+    try {
+      while (busy && generation === roomGeneration) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+      }
+      if (generation !== roomGeneration || !room || room.code !== code) return;
+      if (!await request(action, {room_code:code, ...(action === 'ready' ? {round_index:round} : {})})) return;
+      if (action === 'leave') {
+        showLobby();
+        void refreshSpectators();
+        void refreshChallenges();
+        void refreshRating();
+        status.textContent = 'Opret en duel, eller deltag med en holdkode.';
+      }
+    } finally {
+      controlPending = false;
+      byId('duel-ready').disabled = !!room?.ready;
+      byId('duel-leave').disabled = false;
+    }
+  }
+  byId('duel-ready').addEventListener('click', () => void roomAction('ready'));
+  byId('duel-leave').addEventListener('click', () => void roomAction('leave'));
   const fullscreen = byId('duel-fullscreen');
   fullscreen.hidden = typeof watchMatch.requestFullscreen !== 'function';
   fullscreen.addEventListener('click', async () => {

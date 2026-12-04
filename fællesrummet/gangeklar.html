@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="style.css?v=regnearter-v1">
   <script defer src="game.js?v=gangebara-v1"></script>
   <script type="module" src="account.js?v=barbara-v4"></script>
-  <script type="module" src="duel.js?v=forfeit-v1"></script>
+  <script type="module" src="duel.js?v=round-choice-v1"></script>
 </head>
 <body>
   <header class="top">
@@ -74,7 +74,7 @@
     </section>
     <section id="duel" class="duel" aria-labelledby="duel-title" hidden>
       <h1 id="duel-title">Gangeklar-duel</h1>
-      <p>Forlader du en startet runde, taber du point. Deltager du efter starten, kan du kun vinde point i den runde. Mistet forbindelse tæller som at forlade duellen efter cirka 20 sekunder.</p>
+      <p>Forlader du en startet runde, taber du point. Deltager du efter starten, kan du kun vinde point i den runde. Efter runden kan du forlade spillet uden ekstra pointtab eller vælge at spille videre. Mistet forbindelse tæller som at forlade duellen efter cirka 20 sekunder.</p>
       <p id="duel-status" role="status">Forbinder …</p>
       <div id="duel-lobby" hidden>
         <div class="duel-create-options">
@@ -118,6 +118,7 @@
           <input id="duel-answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Dit svar">
           <button>Svar</button>
         </form>
+        <button id="duel-ready" type="button" hidden>Bliv i spillet</button>
         <button id="duel-leave" type="button">Tilbage til duellobbyen</button>
       </div>
       <a href="#spil">Tilbage til Gangeklar</a>
