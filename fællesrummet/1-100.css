@@ -51,3 +51,6 @@
 #hundred-feedback:not(:empty), #hundred-start {
   margin-top:.75rem;
 }
+.hundred .leaderboard {
+  margin-top:1.25rem;
+}

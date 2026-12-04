@@ -25,6 +25,11 @@ trophy room and its rating milestones.
 Run `supabase/barbara_unicorn_trophy.sql` before deploying the unicorn trophy.
 It is stored per account and is absent from the trophy room until unlocked.
 
+Run `supabase/hundred_scores_and_trophy.sql` before deploying the 1–100
+leaderboard. It stores each signed-in player's fastest successful time and
+awards the 1–100 trophy for a completion under five minutes. Earlier versions
+did not save 1–100 results, so previous completions cannot be recovered.
+
 ## De 4 regnearter and Barbaras hjørne
 
 The four arithmetic games are available from De 4 regnearter in the main menu

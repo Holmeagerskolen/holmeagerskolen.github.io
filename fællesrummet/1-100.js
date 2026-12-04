@@ -32,8 +32,8 @@ function hasConsecutiveNeighbors(values) {
   });
 }
 
-function updateClock() {
-  const remaining = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+function updateClock(now = performance.now()) {
+  const remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
   const minutes = Math.floor(remaining / 60);
   const seconds = String(remaining % 60).padStart(2, '0');
   clock.textContent = minutes + ':' + seconds;
@@ -41,7 +41,7 @@ function updateClock() {
   return remaining;
 }
 
-function finish(won) {
+function finish(won, milliseconds) {
   playing = false;
   clearInterval(interval);
   for (const button of grid.children) {
@@ -53,20 +53,22 @@ function finish(won) {
   start.textContent = 'Spil igen';
   start.hidden = false;
   start.focus();
+  if (won) document.dispatchEvent(new CustomEvent('hundred:finished', {detail: {milliseconds}}));
 }
 
 grid.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!playing || !button || button.hasAttribute('data-found')) return;
-  if (deadline !== null && !updateClock()) return;
+  const now = performance.now();
+  if (deadline !== null && !updateClock(now)) return;
   if (Number(button.textContent) !== target) {
     feedback.textContent = 'Find ' + target + ' først.';
     return;
   }
 
   if (deadline === null) {
-    deadline = performance.now() + duration;
-    updateClock();
+    deadline = now + duration;
+    updateClock(now);
     interval = setInterval(updateClock, 100);
   }
 
@@ -76,7 +78,7 @@ grid.addEventListener('click', event => {
   target++;
   feedback.textContent = '';
   if (target > total) {
-    finish(true);
+    finish(true, Math.max(1, Math.floor(now - (deadline - duration))));
   } else {
     next.textContent = 'Find ' + target;
   }
