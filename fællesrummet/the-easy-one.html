@@ -8,7 +8,7 @@
   <title>The Easy One · Fællesrummet</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css?v=tools-menu-v2">
-  <link rel="stylesheet" href="the-easy-one.css?v=christmas-gate-v1">
+  <link rel="stylesheet" href="the-easy-one.css?v=snow-panel-v1">
   <script type="module" src="account.js?v=easy-one-gate-v1"></script>
 </head>
 <body class="easy-one-page">
@@ -35,10 +35,12 @@
       <div class="easy-puzzle">
         <div id="easy-lights" aria-hidden="true"></div>
         <section class="easy-bench" aria-label="Juleportens gåder">
-          <p id="easy-progress" role="status"></p>
           <div id="easy-round">
-            <p>Løs gåderne for at åbne juleporten. Hvad kommer som det næste?</p>
-            <h2 id="easy-question"></h2>
+            <div class="easy-prompt">
+              <p id="easy-progress" role="status"></p>
+              <p class="sr-only">Hvad kommer som det næste?</p>
+              <h2 id="easy-question"></h2>
+            </div>
             <form id="easy-form">
               <label for="easy-answer">Dit svar</label>
               <input id="easy-answer" required autocomplete="off" spellcheck="false">
@@ -49,14 +51,15 @@
             <h2 tabindex="-1">Juleporten er åben!</h2>
             <p>Du har løst alle 24 gåder. Velkommen til julelandet!</p>
           </div>
-          <details id="easy-review" hidden>
-            <summary>Spil en tidligere gåde igen</summary>
-            <div id="easy-steps"></div>
-            <button id="easy-resume" type="button">Fortsæt hvor du slap</button>
-          </details>
+
         </section>
       </div>
     </div>
+    <details id="easy-review" hidden>
+      <summary>Spil en tidligere gåde igen</summary>
+      <div id="easy-steps"></div>
+      <button id="easy-resume" type="button">Fortsæt hvor du slap</button>
+    </details>
   </main>
 </body>
 </html>
