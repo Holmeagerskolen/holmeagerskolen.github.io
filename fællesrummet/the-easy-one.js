@@ -2,11 +2,11 @@ const puzzles = [
   ['Hint: A', 'b'], ['Hint: 2', '3'], ['Hint: Three', 'Four'],
   ['firkant', 'femkant'], ['So', 'La'], ['Lørdag', 'Søndag'],
   ['Uranus', 'Neptun'], ['Holland', 'Danmark'], ['Skytte', 'Stenbuk'],
-  ['100', '121'], ['Knægt', 'Dronning'], ['Mu', 'Nu'], ['s', 'd'],
-  ['Kakuna', 'Beedrill'], ['Sudan', 'Libya'], ['Abraham Lincoln', 'Andrew Johnson'],
+  ['100', '121'], ['Knægt', 'Dame'], ['Mu', 'Nu'], ['s', 'd'],
+  ['Kakuna', 'Beedrill'], ['Sudan', 'Libyen'], ['Abraham Lincoln', 'Andrew Johnson'],
   ['Siebzehn', 'Achtzehn'], ['Octadecan', 'Nonadecan'], ['Junglebogen', 'Aristocats'],
   ['210', '231'], ['10101', '10110'], ['Titan', 'Vanadium'],
-  ['Lille Juleaften', 'Juleaften'], ['Opal', 'Silver']
+  ['Lille Juleaften', 'Juleaften'], ['Opal', 'Sølv']
 ];
 
 export function connectEasyOne(user) {
