@@ -1,15 +1,15 @@
 .easy-one {
   --workshop-ink:#fff1cf;
-  max-width:55rem;
+  max-width:90rem;
   margin:0 auto;
-  padding:clamp(2rem,7vw,5rem) 1rem 3rem;
+  padding:clamp(.65rem,2vw,1.35rem) .5rem 1.5rem;
   color:var(--workshop-ink);
 }
 .easy-one h1 {
-  margin-bottom:1.75rem;
+  margin-bottom:.65rem;
   text-align:center;
   text-shadow:4px 4px #0f251f;
-  font-size:clamp(2.55rem,9vw,5.25rem);
+  font-size:clamp(2.1rem,6vw,4rem);
 }
 #easy-lights {
   display:grid;
@@ -55,12 +55,29 @@
 #easy-steps { display:flex; flex-wrap:wrap; gap:.3rem; padding:.45rem 0; }
 .easy-one button { padding:.3rem .55rem; background:#ffe08c; color:#392818; border:1px solid #4d3424; font-weight:750; }
 @media (min-width:42rem) { #easy-lights { grid-template-columns:repeat(24,minmax(0,1fr)); } }
+
 body.easy-one-page {
-  background:#17352f url("assets/easy-one-workshop.png") center top / cover no-repeat fixed;
+  background:radial-gradient(ellipse at center,#1d3b3c,#101e2b 82%);
+}
+.easy-stage { display:grid; gap:.55rem; }
+.easy-scenery {
+  display:grid;
+  place-items:center;
+  min-width:0;
+}
+.easy-scenery img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:72svh;
+  object-fit:contain;
+  image-rendering:pixelated;
 }
 .easy-one h1 { text-shadow:3px 3px #14271e,0 0 1.25rem #102018; }
-#easy-lights, .easy-bench { max-width:26rem; margin-inline:auto; }
-.easy-bench { box-shadow:0 12px 0 -7px #241811, 0 20px 40px #100c08a0; }
-@media (max-width:45rem) {
-  body.easy-one-page { background-position:42% center; background-attachment:scroll; }
+.easy-puzzle { width:min(100%,24rem); justify-self:center; min-width:0; }
+.easy-bench { margin-top:.4rem; box-shadow:0 12px 0 -7px #241811, 0 20px 40px #100c08a0; }
+@media (min-width:52rem) and (min-height:45rem) {
+  .easy-stage > * { grid-area:1/1; }
+  .easy-scenery { align-self:start; }
+  .easy-puzzle { align-self:end; margin-bottom:clamp(.65rem,2vw,1.4rem); }
 }

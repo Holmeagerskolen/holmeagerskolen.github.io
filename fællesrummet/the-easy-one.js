@@ -38,6 +38,9 @@ export function connectEasyOne(user) {
     const complete = index === puzzles.length;
     get('easy-round').hidden = complete;
     finished.hidden = !complete;
+    const gateIsOpen = progress === puzzles.length;
+    get('easy-gate').hidden = gateIsOpen;
+    get('easy-village').hidden = !gateIsOpen;
     get('easy-progress').textContent = complete ? '' : 'Gåde ' + (index + 1) + ' af ' + puzzles.length;
     lights.forEach((light, i) => light.classList.toggle('is-lit', i < progress));
     review.hidden = progress === 0;
