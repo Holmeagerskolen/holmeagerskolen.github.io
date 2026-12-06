@@ -32,20 +32,22 @@ export function connectEasyOne(user) {
     // The game remains available without browser storage.
   }
   let index;
+  let replayProgress = null;
 
   function show(next, focus = false) {
     index = next;
     const complete = index === puzzles.length;
     get('easy-round').hidden = complete;
     finished.hidden = !complete;
-    const gateIsOpen = progress === puzzles.length;
+    const visibleProgress = replayProgress ?? progress;
+    const gateIsOpen = visibleProgress === puzzles.length;
     get('easy-gate').hidden = gateIsOpen;
     get('easy-village').hidden = !gateIsOpen;
     get('easy-progress').textContent = complete ? '' : 'Gåde ' + (index + 1) + ' af ' + puzzles.length;
-    lights.forEach((light, i) => light.classList.toggle('is-lit', i < progress));
-    review.hidden = progress === 0;
+    lights.forEach((light, i) => light.classList.toggle('is-lit', i < visibleProgress));
+    review.hidden = visibleProgress === 0 && progress === 0;
     review.open = false;
-    steps.replaceChildren(...puzzles.slice(0, progress).map((_, i) => {
+    steps.replaceChildren(...puzzles.slice(0, visibleProgress).map((_, i) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = i + 1;
@@ -66,6 +68,7 @@ export function connectEasyOne(user) {
   const normalize = value => value.trim().normalize('NFC').toLocaleLowerCase('da-DK');
   function advance() {
     if (index >= puzzles.length || normalize(input.value) !== normalize(puzzles[index][1])) return false;
+    if (replayProgress !== null) replayProgress = Math.max(replayProgress, index + 1);
     if (index === progress) {
       progress++;
       try {
@@ -87,17 +90,26 @@ export function connectEasyOne(user) {
     event.preventDefault();
     if (input.value.trim() && !advance()) feedback.textContent = 'Prøv igen.';
   });
-  get('easy-resume').addEventListener('click', () => show(progress, true));
-  get('easy-one').hidden = false;
-  show(progress);
-  if (progress === 0) {
-    const welcome = get('easy-welcome');
-    const puzzle = get('easy-one').querySelector('.easy-puzzle');
+  const welcome = get('easy-welcome');
+  const puzzle = get('easy-one').querySelector('.easy-puzzle');
+  function showWelcome() {
+    show(0);
     puzzle.hidden = true;
-    welcome.addEventListener('close', () => {
-      puzzle.hidden = false;
-      input.focus();
-    }, {once:true});
     welcome.showModal();
   }
+  welcome.addEventListener('close', () => {
+    puzzle.hidden = false;
+    input.focus();
+  });
+  get('easy-restart').addEventListener('click', () => {
+    replayProgress = 0;
+    showWelcome();
+  });
+  get('easy-resume').addEventListener('click', () => {
+    replayProgress = null;
+    show(progress, true);
+  });
+  get('easy-one').hidden = false;
+  if (progress === 0) showWelcome();
+  else show(progress);
 }

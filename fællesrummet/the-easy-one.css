@@ -97,3 +97,8 @@ body.easy-one-page {
 #easy-welcome h2 { font-size:clamp(1.3rem,4vw,1.8rem); line-height:1.15; }
 #easy-welcome p { margin:.75rem 0; line-height:1.5; }
 #easy-welcome button { padding:.55rem .85rem; }
+
+.easy-controls {
+  width:min(100%,36rem);
+  margin:.75rem auto 0;
+}

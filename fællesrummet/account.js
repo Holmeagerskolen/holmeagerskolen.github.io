@@ -188,7 +188,7 @@ async function connect() {
   user = data.session?.user;
   showAccount();
   if (document.getElementById('easy-one')) {
-    const {connectEasyOne} = await import('./the-easy-one.js?v=welcome-v1');
+    const {connectEasyOne} = await import('./the-easy-one.js?v=replay-v1');
     connectEasyOne(user);
   }
   if (document.getElementById('expedition')) {
