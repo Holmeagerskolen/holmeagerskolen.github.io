@@ -31,15 +31,16 @@
 #easy-lights span.is-lit:nth-child(3n + 1) { background:#a7ead1; box-shadow:0 -.2rem #3c8767,0 0 .55rem #7bdeb5; }
 .easy-bench {
   margin:1rem auto 0;
-  padding:clamp(1rem,4vw,2rem);
+  padding:clamp(.65rem,2vw,1rem);
   border:5px solid #ae7545;
-  border-bottom-width:12px;
+  border-bottom-width:8px;
   outline:3px solid #0e2420;
   background:repeating-linear-gradient(#543629 0 32px,#593a2c 32px 35px);
 }
 #easy-progress { font-weight:800; color:#ffe08c; }
-#easy-round > p, #easy-finished > p { margin:.6rem 0; }
-#easy-question { margin:.9rem 0; font-size:clamp(1.7rem,6vw,2.7rem); overflow-wrap:anywhere; }
+#easy-round > p, #easy-finished > p { margin:.35rem 0; }
+#easy-feedback:empty { display:none; }
+#easy-question { margin:.45rem 0; font-size:clamp(1.45rem,5vw,2.15rem); overflow-wrap:anywhere; }
 #easy-form label { display:block; font-weight:700; margin-bottom:.35rem; }
 #easy-answer {
   width:100%;
@@ -58,7 +59,7 @@ body.easy-one-page {
   background:#17352f url("assets/easy-one-workshop.png") center top / cover no-repeat fixed;
 }
 .easy-one h1 { text-shadow:3px 3px #14271e,0 0 1.25rem #102018; }
-#easy-lights, .easy-bench { max-width:42rem; margin-inline:auto; }
+#easy-lights, .easy-bench { max-width:26rem; margin-inline:auto; }
 .easy-bench { box-shadow:0 12px 0 -7px #241811, 0 20px 40px #100c08a0; }
 @media (max-width:45rem) {
   body.easy-one-page { background-position:42% center; background-attachment:scroll; }
