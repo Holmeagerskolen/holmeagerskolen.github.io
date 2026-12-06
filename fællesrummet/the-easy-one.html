@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#123d32">
+  <meta name="robots" content="noindex">
+  <title>The Easy One · Fællesrummet</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=tools-menu-v2">
+  <link rel="stylesheet" href="the-easy-one.css?v=workshop-v2">
+  <script type="module" src="account.js?v=easy-one-v1"></script>
+</head>
+<body class="easy-one-page">
+  <header class="top">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Fællesrummet</a>
+    <nav aria-label="Hovedmenu"><a href="index.html">Fællesrummet</a><a href="gangeklar.html">Gangeklar</a><a href="regnearter.html">De 4 regnearter</a><a href="kakooma.html">Kakooma</a><a href="1-100.html">1–100</a><details class="nav-tools"><summary>Værktøjer</summary><div class="nav-tools-menu"><a href="ligningsloeser.html">Ligningsløser</a></div></details></nav>
+    <div class="top-actions">
+      <p>Holmeagerskolen</p>
+      <div id="account-session" class="account-session" hidden><span id="account-user"></span><a class="account-trophies" href="trofaerum.html">🏆 Trofærummet</a><button id="account-logout" type="button">Log ud</button><span id="logout-status" role="status"></span></div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Mørkt tema</button>
+    </div>
+    <div class="christmas-lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+  <main id="easy-one" class="easy-one" hidden>
+    <h1>The Easy One</h1>
+    <div id="easy-lights" aria-hidden="true"></div>
+    <section class="easy-bench" aria-label="Gådebord">
+      <p id="easy-progress" role="status"></p>
+      <div id="easy-round">
+        <p>Hvad kommer som det næste?</p>
+        <h2 id="easy-question"></h2>
+        <form id="easy-form">
+          <label for="easy-answer">Dit svar</label>
+          <input id="easy-answer" required autocomplete="off" spellcheck="false">
+        </form>
+        <p id="easy-feedback" role="status"></p>
+      </div>
+      <div id="easy-finished" hidden>
+        <h2 tabindex="-1">Alle julelys er tændt!</h2>
+        <p>Du har løst alle 24 gåder.</p>
+      </div>
+      <details id="easy-review" hidden>
+        <summary>Spil en tidligere gåde igen</summary>
+        <div id="easy-steps"></div>
+        <button id="easy-resume" type="button">Fortsæt hvor du slap</button>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

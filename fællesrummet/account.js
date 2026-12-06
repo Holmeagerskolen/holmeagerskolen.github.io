@@ -42,6 +42,12 @@ giftText?.addEventListener('input', () => {
     window.location.assign('the-expedition.html');
     return;
   }
+  if (word === 'julegåde') {
+    sessionStorage.setItem('faellesrummet-easy-one-entry', 'open');
+    giftText.value = '';
+    window.location.assign('the-easy-one.html');
+    return;
+  }
   if (word === 'barbara') {
     setBarbaraTheme(true);
     const unlockingUser = user;
@@ -181,6 +187,10 @@ async function connect() {
   const {data} = await client.auth.getSession();
   user = data.session?.user;
   showAccount();
+  if (document.getElementById('easy-one')) {
+    const {connectEasyOne} = await import('./the-easy-one.js');
+    connectEasyOne(user);
+  }
   if (document.getElementById('expedition')) {
     const {connectExpedition} = await import('./the-expedition.js?v=expedition-trophy-v2');
     connectExpedition(client, user);

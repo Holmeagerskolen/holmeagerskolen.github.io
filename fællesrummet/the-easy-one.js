@@ -1,0 +1,90 @@
+const puzzles = [
+  ['Hint: A', 'b'], ['Hint: 2', '3'], ['Hint: Three', 'Four'],
+  ['firkant', 'femkant'], ['So', 'La'], ['Lørdag', 'Søndag'],
+  ['Uranus', 'Neptun'], ['Holland', 'Danmark'], ['Skytte', 'Stenbuk'],
+  ['100', '121'], ['Knægt', 'Dronning'], ['Mu', 'Nu'], ['s', 'd'],
+  ['Kakuna', 'Beedrill'], ['Sudan', 'Libya'], ['Abraham Lincoln', 'Andrew Johnson'],
+  ['Siebzehn', 'Achtzehn'], ['Octadecan', 'Nonadecan'], ['Junglebogen', 'Aristocats'],
+  ['210', '231'], ['10101', '10110'], ['Titan', 'Vanadium'],
+  ['Lille Juleaften', 'Juleaften'], ['Opal', 'Silver']
+];
+
+export function connectEasyOne(user) {
+  if (!user || sessionStorage.getItem('faellesrummet-easy-one-entry') !== 'open') {
+    location.replace('index.html');
+    return;
+  }
+
+  const get = id => document.getElementById(id);
+  const input = get('easy-answer');
+  const feedback = get('easy-feedback');
+  const review = get('easy-review');
+  const steps = get('easy-steps');
+  const finished = get('easy-finished');
+  const key = 'faellesrummet-easy-one-progress:' + user.id;
+  const lights = puzzles.map(() => document.createElement('span'));
+  get('easy-lights').append(...lights);
+  let progress = 0;
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (Number.isInteger(saved) && saved >= 0 && saved <= puzzles.length) progress = saved;
+  } catch {
+    // The game remains available without browser storage.
+  }
+  let index;
+
+  function show(next, focus = false) {
+    index = next;
+    const complete = index === puzzles.length;
+    get('easy-round').hidden = complete;
+    finished.hidden = !complete;
+    get('easy-progress').textContent = complete ? '' : 'Gåde ' + (index + 1) + ' af ' + puzzles.length;
+    lights.forEach((light, i) => light.classList.toggle('is-lit', i < progress));
+    review.hidden = progress === 0;
+    review.open = false;
+    steps.replaceChildren(...puzzles.slice(0, progress).map((_, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = i + 1;
+      button.setAttribute('aria-label', 'Gåde ' + (i + 1));
+      button.addEventListener('click', () => show(i, true));
+      return button;
+    }));
+    if (complete) {
+      if (focus) finished.querySelector('h2').focus();
+    } else {
+      get('easy-question').textContent = puzzles[index][0];
+      input.value = '';
+      feedback.textContent = '';
+      if (focus) input.focus();
+    }
+  }
+
+  const normalize = value => value.trim().normalize('NFC').toLocaleLowerCase('da-DK');
+  function advance() {
+    if (index >= puzzles.length || normalize(input.value) !== normalize(puzzles[index][1])) return false;
+    if (index === progress) {
+      progress++;
+      try {
+        localStorage.setItem(key, String(progress));
+      } catch {
+        // Keep playing if browser storage is unavailable.
+      }
+    }
+    show(index + 1, true);
+    return true;
+  }
+
+  input.addEventListener('input', event => {
+    feedback.textContent = '';
+    if (!event.isComposing) advance();
+  });
+  input.addEventListener('compositionend', advance);
+  get('easy-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (input.value.trim() && !advance()) feedback.textContent = 'Prøv igen.';
+  });
+  get('easy-resume').addEventListener('click', () => show(progress, true));
+  get('easy-one').hidden = false;
+  show(progress);
+}
