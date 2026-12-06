@@ -90,4 +90,14 @@ export function connectEasyOne(user) {
   get('easy-resume').addEventListener('click', () => show(progress, true));
   get('easy-one').hidden = false;
   show(progress);
+  if (progress === 0) {
+    const welcome = get('easy-welcome');
+    const puzzle = get('easy-one').querySelector('.easy-puzzle');
+    puzzle.hidden = true;
+    welcome.addEventListener('close', () => {
+      puzzle.hidden = false;
+      input.focus();
+    }, {once:true});
+    welcome.showModal();
+  }
 }

@@ -83,3 +83,17 @@ body.easy-one-page {
 }
 
 @media (max-width:22rem) { #easy-round { grid-template-columns:minmax(0,1fr); } }
+
+#easy-welcome {
+  width:min(calc(100% - 1.5rem),34rem);
+  margin:auto;
+  padding:clamp(1rem, 4vw, 2rem);
+  border:3px solid #ae7545;
+  background:#34251e;
+  color:var(--workshop-ink);
+  box-shadow:0 .7rem 2rem #100c08a0;
+}
+#easy-welcome::backdrop { background:#09171d9c; }
+#easy-welcome h2 { font-size:clamp(1.3rem,4vw,1.8rem); line-height:1.15; }
+#easy-welcome p { margin:.75rem 0; line-height:1.5; }
+#easy-welcome button { padding:.55rem .85rem; }
