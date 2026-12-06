@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#123d32">
   <meta name="robots" content="noindex">
   <title>Indgangen til julemandens værksted</title>
-  <link rel="stylesheet" href="style.css?v=standalone-v1">
-  <script type="module" src="game.js?v=standalone-v1"></script>
+  <link rel="stylesheet" href="style.css?v=standalone-v2">
+  <script type="module" src="game.js?v=standalone-v2"></script>
 </head>
 <body class="easy-one-page">
   <main id="easy-one" class="easy-one" hidden>
@@ -46,7 +46,9 @@
         </section>
       </div>
     </div>
+    <audio id="easy-music" src="jingle-bells.wav" preload="none" loop></audio>
     <div class="easy-controls">
+      <button id="easy-music-toggle" type="button" aria-label="Musik" aria-pressed="true">Musik til</button>
       <button id="easy-restart" type="button">Start forfra</button>
     </div>
     <details id="easy-review" hidden>

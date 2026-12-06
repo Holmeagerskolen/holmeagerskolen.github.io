@@ -18,7 +18,19 @@ function start() {
   }
 
   const get = id => document.getElementById(id);
+  const welcome = get('easy-welcome');
+  const puzzle = get('easy-one').querySelector('.easy-puzzle');
   const input = get('easy-answer');
+  const music = get('easy-music');
+  const musicToggle = get('easy-music-toggle');
+  const musicKey = 'juleporten-music';
+  music.volume = 0.35;
+  let musicEnabled = true;
+  try {
+    musicEnabled = localStorage.getItem(musicKey) !== 'off';
+  } catch {
+    // The sound control remains available without browser storage.
+  }
   const feedback = get('easy-feedback');
   const review = get('easy-review');
   const steps = get('easy-steps');
@@ -36,10 +48,33 @@ function start() {
   let index;
   let replayProgress = null;
 
+  function updateMusic() {
+    musicToggle.textContent = musicEnabled ? 'Musik til' : 'Musik fra';
+    musicToggle.setAttribute('aria-pressed', String(musicEnabled));
+    if (musicEnabled && !puzzle.hidden && index < puzzles.length) {
+      // A returning player may need to interact with the page before playback is allowed.
+      if (music.paused) music.play().catch(() => {});
+    } else {
+      music.pause();
+    }
+  }
+
+  musicToggle.addEventListener('click', () => {
+    musicEnabled = !musicEnabled;
+    try {
+      localStorage.setItem(musicKey, musicEnabled ? 'on' : 'off');
+    } catch {
+      // Keep the choice for this visit.
+    }
+    updateMusic();
+  });
+  input.addEventListener('click', updateMusic);
+
   function show(next, focus = false) {
     index = next;
     const complete = index === puzzles.length;
     get('easy-round').hidden = complete;
+    updateMusic();
     finished.hidden = !complete;
     const visibleProgress = replayProgress ?? progress;
     const gateIsOpen = visibleProgress === puzzles.length;
@@ -85,6 +120,7 @@ function start() {
 
   input.addEventListener('input', event => {
     feedback.textContent = '';
+    updateMusic();
     if (!event.isComposing) advance();
   });
   input.addEventListener('compositionend', advance);
@@ -92,15 +128,14 @@ function start() {
     event.preventDefault();
     if (input.value.trim() && !advance()) feedback.textContent = 'Prøv igen.';
   });
-  const welcome = get('easy-welcome');
-  const puzzle = get('easy-one').querySelector('.easy-puzzle');
   function showWelcome() {
-    show(0);
     puzzle.hidden = true;
+    show(0);
     welcome.showModal();
   }
   welcome.addEventListener('close', () => {
     puzzle.hidden = false;
+    updateMusic();
     input.focus();
   });
   get('easy-restart').addEventListener('click', () => {
