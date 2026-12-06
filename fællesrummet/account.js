@@ -43,9 +43,13 @@ giftText?.addEventListener('input', () => {
     return;
   }
   if (word === 'julegåde') {
-    sessionStorage.setItem('faellesrummet-easy-one-entry', 'open');
+    try {
+      sessionStorage.setItem('juleporten-player', user.id);
+    } catch {
+      // The standalone game can still open without browser storage.
+    }
     giftText.value = '';
-    window.location.assign('the-easy-one.html');
+    window.location.assign('../juleporten/');
     return;
   }
   if (word === 'barbara') {
@@ -187,10 +191,6 @@ async function connect() {
   const {data} = await client.auth.getSession();
   user = data.session?.user;
   showAccount();
-  if (document.getElementById('easy-one')) {
-    const {connectEasyOne} = await import('./the-easy-one.js?v=replay-v1');
-    connectEasyOne(user);
-  }
   if (document.getElementById('expedition')) {
     const {connectExpedition} = await import('./the-expedition.js?v=expedition-trophy-v2');
     connectExpedition(client, user);

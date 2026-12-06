@@ -9,10 +9,12 @@ const puzzles = [
   ['Lille Juleaften', 'Juleaften'], ['Opal', 'Sølv']
 ];
 
-export function connectEasyOne(user) {
-  if (!user || sessionStorage.getItem('faellesrummet-easy-one-entry') !== 'open') {
-    location.replace('index.html');
-    return;
+function start() {
+  let player = 'guest';
+  try {
+    player = sessionStorage.getItem('juleporten-player') || player;
+  } catch {
+    // Embedded visitors can still play when browser storage is blocked.
   }
 
   const get = id => document.getElementById(id);
@@ -21,7 +23,7 @@ export function connectEasyOne(user) {
   const review = get('easy-review');
   const steps = get('easy-steps');
   const finished = get('easy-finished');
-  const key = 'faellesrummet-easy-one-progress:' + user.id;
+  const key = 'faellesrummet-easy-one-progress:' + player;
   const lights = puzzles.map(() => document.createElement('span'));
   get('easy-lights').append(...lights);
   let progress = 0;
@@ -113,3 +115,5 @@ export function connectEasyOne(user) {
   if (progress === 0) showWelcome();
   else show(progress);
 }
+
+start();

@@ -1,6 +1,26 @@
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { color-scheme:dark; }
+body {
+  min-height:100svh;
+  margin:0;
+  font:1rem/1.45 system-ui,sans-serif;
+}
+h1,h2,p { margin:0; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid #ffe08c; outline-offset:3px; }
+.sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
 .easy-one {
   --workshop-ink:#fff1cf;
-  max-width:90rem;
+  max-width:none;
   margin:0 auto;
   padding:clamp(.65rem,2vw,1.35rem) .5rem 1.5rem;
   color:var(--workshop-ink);
@@ -69,7 +89,7 @@ body.easy-one-page {
   display:block;
   width:100%;
   height:auto;
-  max-height:72svh;
+  max-height:calc(100svh - 8rem);
   object-fit:contain;
   image-rendering:pixelated;
 }
@@ -101,4 +121,8 @@ body.easy-one-page {
 .easy-controls {
   width:min(100%,36rem);
   margin:.75rem auto 0;
+}
+
+@media (max-width:51.99rem), (max-height:35.99rem) {
+  .easy-scenery img { max-height:none; }
 }
